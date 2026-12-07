@@ -1,0 +1,6 @@
+.DS_Store
+_backups/
+*.pdf
+*.mp4
+node_modules/
+.env

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services — ADL Facility Services</title>
+<style>
+:root{--n:#1a1f52;--g:#5aaa6d;--gb:#73b584;--muted:#566075}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--n);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.srv-story{position:relative;height:480vh;background:#0b1328}
+.srv-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b1328}
+.srv-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.srv-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.15) 14%,rgba(11,19,40,.42) 34%,rgba(11,19,40,.72) 100%)}
+.srv-plate{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
+.story-loader{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:rgba(26,31,82,.15);pointer-events:none;transition:opacity .4s ease}
+.story-loader span{display:block;height:100%;width:0%;background:var(--g);transition:width .12s linear}
+.story-loader.done{opacity:0}
+.srv-hero{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:130px 6% 44px;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.srv-hero.active{opacity:1;transform:none;pointer-events:auto}
+.srv-hero h1{font-size:clamp(36px,5.2vw,68px);line-height:1.02;letter-spacing:-.025em;margin:0;max-width:14ch;font-weight:700}
+.srv-hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.srv-hero-pts{display:grid;gap:10px;max-width:42ch;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.88)}
+.srv-hero-pts div{display:flex;gap:10px;align-items:flex-start}
+.srv-hero-pts b{color:#7cf7a0}
+.ph-box{position:absolute;inset:0;background:linear-gradient(135deg,#1a2642 0%,#264b3b 100%);display:grid;place-items:center;color:rgba(255,255,255,.35);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.srv-hero-mini{width:220px;height:124px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 36px rgba(0,0,0,.35);position:relative}
+.srv-mid-copy{position:absolute;left:6%;bottom:14%;z-index:3;max-width:34ch;color:#fff;opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.srv-mid-copy.active{opacity:1;transform:none}
+.srv-mid-copy h2{font-size:clamp(28px,4vw,52px);line-height:1.06;margin:0 0 10px;font-weight:700}
+.srv-mid-copy p{font-size:15px;line-height:1.55;margin:0;color:rgba(255,255,255,.84)}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev,.srv-hero,.srv-mid-copy{opacity:1;transform:none;transition:none}}
+/* 2. Editorial Intro + 3 Tall Cards */
+.sec{max-width:1240px;margin:0 auto;padding:72px 6%}
+.ed-lead{font-size:clamp(24px,3.1vw,40px);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:30ch;margin:0 0 42px;color:var(--n)}
+.ed-lead span{color:#8c95ad}
+.photo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pcard{position:relative;height:380px;border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-decoration:none}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.pcard:hover img{transform:scale(1.04)}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,40,.08) 35%,rgba(11,19,40,.82) 100%)}
+.pcard>*:not(img){position:relative;z-index:2}
+.pcard small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7cf7a0;font-weight:700;margin-bottom:6px}
+.pcard h3{margin:0 0 6px;font-size:22px;font-weight:700}
+.pcard p{margin:0;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.82)}
+/* 4. Why ADL Circular Section */
+.why-sec{text-align:center;padding:64px 6% 80px;background:#f8fafc}
+.why-grid{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 340px 1fr;gap:28px;align-items:center}
+.why-col{display:grid;gap:28px;text-align:left}
+.why-item span{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--g);margin-bottom:4px}
+.why-item h4{margin:0 0 4px;font-size:16px;color:var(--n)}
+.why-item p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.why-circle{position:relative;width:320px;height:320px;border-radius:50%;overflow:hidden;margin:0 auto;box-shadow:0 24px 60px rgba(26,31,82,.16)}
+.why-circle img{width:100%;height:100%;object-fit:cover;display:block}
+.why-circle::after{content:"";position:absolute;inset:0;background:rgba(11,19,40,.42)}
+.why-circle h2{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;color:#fff;font-size:30px;font-weight:700}
+/* 5. Service Journey Band */
+.journey{position:relative;padding:80px 6%;color:#fff;overflow:hidden}
+.journey img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.journey::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,40,.72) 0%,rgba(11,19,40,.86) 100%);z-index:1}
+.journey-in{position:relative;z-index:2;max-width:1240px;margin:0 auto}
+.journey h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 36px;font-weight:700}
+.jsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid rgba(255,255,255,.22);padding-top:26px}
+.jstep span{font-size:11px;letter-spacing:.2em;color:#7cf7a0;font-weight:700}
+.jstep h3{margin:8px 0;font-size:18px}
+.jstep p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.78)}
+/* 6. FAQ */
+.faq-wrap{max-width:1240px;margin:0 auto;padding:80px 6%;display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
+.faq-img{width:100%;height:460px;border-radius:18px;position:relative;overflow:hidden}
+.faq-list h2{font-size:clamp(26px,3vw,38px);margin:0 0 22px}
+.faq-list details{border-bottom:1px solid rgba(26,31,82,.14);padding:16px 0}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq-list summary::after{content:"+";font-size:20px;color:var(--g)}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+/* 7. Closing CTA Band */
+.close-cta{position:relative;min-height:380px;display:flex;align-items:center;padding:64px 6%;color:#fff;overflow:hidden}
+.close-cta img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.close-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,40,.82) 0%,rgba(11,19,40,.42) 100%);z-index:1}
+.close-cta-in{position:relative;z-index:2;max-width:620px}
+.close-cta h2{font-size:clamp(30px,4vw,52px);line-height:1.05;margin:0 0 18px}
+.btn{display:inline-block;background:var(--g);color:#fff;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.btn:hover{background:#48965b}
+@media(max-width:900px){
+  .photo-cards,.jsteps,.why-grid,.faq-wrap{grid-template-columns:1fr}
+  .why-circle{width:240px;height:240px}
+  .faq-img{height:300px}
+}
+</style>
+</head>
+<body>
+<header class="nav"></header>
+
+<section class="srv-story" id="srvStory">
+  <div class="story-loader" id="storyLoader" aria-hidden="true"><span></span></div>
+  <div class="srv-sticky">
+    <canvas class="srv-canvas" id="srvSequence" aria-label="Cleaners transforming an office"></canvas>
+    <div class="srv-shade" aria-hidden="true"></div>
+    <div class="srv-plate" id="srvPlate" aria-hidden="true"></div>
+    <div class="srv-hero active" data-range="0,0.40">
+      <h1>Services that keep every corner cared for.</h1>
+      <div class="srv-hero-bot">
+        <div class="srv-hero-pts">
+          <div><b>01</b><span>Written cleaning scopes, trained crews, and supervisor sign-off on every site.</span></div>
+          <div><b>02</b><span>WHS &amp; SWMS compliant across commercial, healthcare, and industrial facilities.</span></div>
+          <div><b>03</b><span>Adelaide and regional South Australia, backed by $20M public liability.</span></div>
+        </div>
+        <div class="srv-hero-mini"><div class="ph-box">Facility Preview</div></div>
+      </div>
+    </div>
+    <div class="srv-mid-copy" data-range="0.45,0.82">
+      <h2>Transformed, every shift.</h2>
+      <p>From daily office care to clinical sanitisation and industrial handover, our specialists deliver a tailored scope for your site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <p class="ed-lead">Whether you need daily office care, clinical sanitisation, or industrial handover, <span>our specialists deliver a tailored cleaning scope for your site.</span></p>
+  <div class="photo-cards">
+    <a class="pcard" href="quote.html?service=commercial-office">
+      <div class="ph-box">Service Photo</div>
+      <small>01 · Daily / Weekly</small>
+      <h3>Commercial &amp; Office</h3>
+      <p>Offices, lobbies, boardrooms and shared workspaces.</p>
+    </a>
+    <a class="pcard" href="quote.html?service=specialist">
+      <div class="ph-box">Service Photo</div>
+      <small>02 · Clinical Grade</small>
+      <h3>Specialist &amp; Healthcare</h3>
+      <p>Medical centres, clinics, laboratories and sensitive rooms.</p>
+    </a>
+    <a class="pcard" href="quote.html?service=industrial-construction">
+      <div class="ph-box">Service Photo</div>
+      <small>03 · SWMS Ready</small>
+      <h3>Industrial &amp; Construction</h3>
+      <p>Warehouses, factories and builders’ final handover cleans.</p>
+    </a>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <p class="ed-lead">Care that protects <span>every environment.</span></p>
+  <div class="photo-cards">
+    <a class="pcard" href="quote.html?service=childcare-education">
+      <div class="ph-box">Service Photo</div>
+      <small>04 · Eco-Certified</small>
+      <h3>Childcare &amp; Education</h3>
+      <p>Schools, early learning centres and campuses.</p>
+    </a>
+    <a class="pcard" href="quote.html?service=healthcare-washroom">
+      <div class="ph-box">Service Photo</div>
+      <small>05 · Hygiene Compliance</small>
+      <h3>Washroom Hygiene</h3>
+      <p>Consumables, deep sanitisation and compliance.</p>
+    </a>
+    <a class="pcard" href="quote.html?service=residential">
+      <div class="ph-box">Service Photo</div>
+      <small>06 · Upkeep &amp; Home</small>
+      <h3>Maintenance &amp; Residential</h3>
+      <p>Preventative building upkeep and recurring home care.</p>
+    </a>
+  </div>
+</section>
+
+<section class="why-sec">
+  <div class="why-grid">
+    <div class="why-col">
+      <div class="why-item"><span>01</span><h4>Consistent Standards</h4><p>Every visit follows a clear written scope so quality never drifts.</p></div>
+      <div class="why-item"><span>02</span><h4>Police-Cleared Staff</h4><p>Vetted, uniformed cleaners trained on your specific site.</p></div>
+      <div class="why-item"><span>03</span><h4>Eco-Certified Products</h4><p>Safe for staff, children, patients and sensitive surfaces.</p></div>
+    </div>
+    <div class="why-circle">
+      <div class="ph-box">ADL</div>
+      <h2>Why ADL</h2>
+    </div>
+    <div class="why-col">
+      <div class="why-item"><span>04</span><h4>WHS &amp; SWMS</h4><p>Full safety documentation and site-specific risk controls.</p></div>
+      <div class="why-item"><span>05</span><h4>$20M Public Liability</h4><p>Comprehensive coverage for commercial and council sites.</p></div>
+      <div class="why-item"><span>06</span><h4>Local SA Team</h4><p>Responsive Adelaide management and direct communication.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="journey">
+  <div class="ph-box"></div>
+  <div class="journey-in">
+    <h2>Service journey</h2>
+    <div class="jsteps">
+      <div class="jstep"><span>01</span><h3>Site Walkthrough</h3><p>We inspect your floors, amenities and access requirements.</p></div>
+      <div class="jstep"><span>02</span><h3>Written Scope</h3><p>You receive a clear schedule, checklist and transparent quote.</p></div>
+      <div class="jstep"><span>03</span><h3>Trained Crew</h3><p>Inducted ADL cleaners arrive with the right equipment.</p></div>
+      <div class="jstep"><span>04</span><h3>Supervisor Check</h3><p>Regular quality audits keep standards consistent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-wrap">
+  <div class="faq-img"><div class="ph-box">ADL Facility Care</div></div>
+  <div class="faq-list">
+    <h2>Frequently asked questions</h2>
+    <details open><summary>Which areas of South Australia do you service?</summary><p>We service Adelaide CBD, metropolitan suburbs, and regional South Australia.</p></details>
+    <details><summary>Are your cleaners police-cleared and insured?</summary><p>Yes. All ADL staff are police-cleared, WHS-inducted, and covered by $20M public liability insurance.</p></details>
+    <details><summary>Do you provide after-hours or weekend cleaning?</summary><p>Yes, we schedule cleans around your operating hours, including early mornings, evenings, and weekends.</p></details>
+    <details><summary>Can you supply washroom consumables?</summary><p>Yes, we can manage and restock paper products, soap, sanitisers, and bin liners as part of your scope.</p></details>
+  </div>
+</section>
+
+<section class="close-cta">
+  <div class="ph-box"></div>
+  <div class="close-cta-in">
+    <h2>Cleanliness isn’t just appearance. It’s care.</h2>
+    <a class="btn" href="quote.html">Get a Quote ↗</a>
+  </div>
+</section>
+
+<script src="nav.js?v=10"></script>
+<script src="footer.js?v=1"></script>
+<script>
+(function(){
+  var section=document.getElementById('srvStory'),canvas=document.getElementById('srvSequence');
+  if(!section||!canvas)return;
+  var ctx=canvas.getContext('2d'),plate=document.getElementById('srvPlate'),loader=document.getElementById('storyLoader'),bar=loader?loader.querySelector('span'):null;
+  var overlays=[].slice.call(section.querySelectorAll('[data-range]'));
+  var count=190,frames=new Array(count),loaded=0,current=-1,raf=0,targetP=0,smoothP=0;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(var i=1;i<=count;i++){
+    (function(idx){
+      var img=new Image();img.decoding='async';
+      img.onload=function(){loaded++;if(bar)bar.style.width=Math.round((loaded/count)*100)+'%';if(loaded>=count&&loader)loader.classList.add('done');if(idx===0&&current<0)draw(0)};
+      img.onerror=function(){loaded++;if(bar)bar.style.width=Math.round((loaded/count)*100)+'%';if(loaded>=count&&loader)loader.classList.add('done')};
+      img.src='Cleaners_transforming_office_42f55fcc_1080p-jpg-frames/ezgif-frame-'+String(idx+1).padStart(3,'0')+'.jpg';
+      frames[idx]=img;
+    })(i-1);
+  }
+  function resize(){var r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);if(current>=0)draw(current,true)}
+  function findFrame(index){for(var j=index;j>=0;j--){var im=frames[j];if(im&&im.complete&&im.naturalWidth)return im}return null}
+  function draw(index,force){if(!force&&index===current)return;var img=findFrame(index);if(!img)return;var r=canvas.getBoundingClientRect(),cw=r.width,ch=r.height,scale=Math.max(cw/img.naturalWidth,ch/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;ctx.clearRect(0,0,cw,ch);ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);current=index}
+  function apply(p){
+    var idx=Math.min(count-1,Math.floor(Math.min(1,p/0.86)*(count-1)));
+    draw(idx);
+    if(plate)plate.style.opacity=p>=0.86?Math.min(1,(p-0.86)/0.14).toFixed(3):'0';
+    overlays.forEach(function(el){var parts=el.getAttribute('data-range').split(',');el.classList.toggle('active',p>=parseFloat(parts[0])&&p<=parseFloat(parts[1]))});
+  }
+  function update(){
+    raf=0;
+    if(reduced){draw(0);return}
+    var rect=section.getBoundingClientRect(),range=Math.max(1,section.offsetHeight-window.innerHeight);
+    targetP=Math.max(0,Math.min(1,-rect.top/range));
+    smoothP+=(targetP-smoothP)*0.16;
+    if(Math.abs(targetP-smoothP)<0.0005)smoothP=targetP;
+    apply(smoothP);
+    if(smoothP!==targetP)raf=requestAnimationFrame(update);
+  }
+  function tick(){if(!raf)raf=requestAnimationFrame(update)}
+  addEventListener('resize',resize);
+  if(!reduced)addEventListener('scroll',tick,{passive:true});
+  resize();update();
+  var revEls=document.querySelectorAll('.pcard,.why-item,.jstep,.faq-wrap,.close-cta');
+  revEls.forEach(function(el,i){el.classList.add('rev');el.style.transitionDelay=((i%3)*90)+'ms'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  revEls.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

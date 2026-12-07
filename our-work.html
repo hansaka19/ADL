@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Work — ADL Facility Services</title>
+<style>
+:root{--n:#1a1f52;--g:#5aaa6d;--gb:#73b584}
+*{box-sizing:border-box}
+body{margin:0;background:#0b101d;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+.stage{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 4% 40px;overflow:hidden}
+.bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.52) saturate(.9);pointer-events:none}
+.bg-shade{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(115,181,132,.08) 0%,rgba(90,170,109,.72) 100%),linear-gradient(180deg,rgba(115,181,132,.68) 0%,transparent 22%);pointer-events:none}
+.work-head{position:relative;z-index:3;text-align:center;margin-bottom:22px}
+.work-head h1{margin:0;font-size:clamp(26px,3.2vw,40px);font-weight:700;letter-spacing:-.01em}
+.work-head p{margin:4px 0 0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.deck-wrap{position:relative;z-index:3;width:min(1120px,100%);height:440px;display:flex;align-items:center;justify-content:center}
+.deck-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background .2s ease}
+.deck-btn:hover{background:rgba(255,255,255,.24)}
+.deck-prev{left:8px}.deck-next{right:8px}
+.deck-card{position:absolute;width:270px;height:390px;border-radius:24px;overflow:hidden;cursor:pointer;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease,filter .45s ease;box-shadow:0 24px 60px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);background:#141a2e}
+.deck-card img{width:100%;height:100%;object-fit:cover;display:block}
+.deck-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.78) 100%)}
+.deck-num{position:absolute;top:12px;right:14px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff}
+.deck-info{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;text-align:left}
+.deck-info h2{margin:0 0 4px;font-size:20px;font-weight:700;line-height:1.15;color:#fff}
+.deck-info span{font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.04em}
+.deck-card[data-pos="0"]{transform:translateX(0) scale(1.08);z-index:5;opacity:1;filter:none}
+.deck-card[data-pos="-1"]{transform:translateX(-210px) scale(.88);z-index:4;opacity:.92;filter:brightness(.82)}
+.deck-card[data-pos="1"]{transform:translateX(210px) scale(.88);z-index:4;opacity:.92;filter:brightness(.82)}
+.deck-card[data-pos="-2"]{transform:translateX(-375px) scale(.76);z-index:3;opacity:.75;filter:brightness(.65)}
+.deck-card[data-pos="2"]{transform:translateX(375px) scale(.76);z-index:3;opacity:.75;filter:brightness(.65)}
+.work-pills{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.work-pill{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff}
+@media(max-width:760px){
+  .deck-wrap{height:380px}
+  .deck-card{width:220px;height:320px}
+  .deck-card[data-pos="-1"]{transform:translateX(-115px) scale(.84)}
+  .deck-card[data-pos="1"]{transform:translateX(115px) scale(.84)}
+  .deck-card[data-pos="-2"],.deck-card[data-pos="2"]{opacity:0;pointer-events:none}
+}
+</style>
+</head>
+<body>
+<header class="nav"></header>
+<video class="bg-video" src="Cleaning_service_website_video_c…_87cd67f6_1080p (1).mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+<div class="bg-shade" aria-hidden="true"></div>
+<main class="stage">
+  <div class="work-head">
+    <h1>Our Work</h1>
+    <p>Adelaide · South Australia</p>
+  </div>
+  <div class="deck-wrap" id="workDeck">
+    <button class="deck-btn deck-prev" type="button" aria-label="Previous project">‹</button>
+    <article class="deck-card" data-index="0"><img src="drive-assets/Corporate/IMG_4217.jpeg" alt="Commercial office cleaning"><span class="deck-num">1 / 5</span><div class="deck-info"><h2>Commercial &amp; Office</h2><span>Adelaide CBD</span></div></article>
+    <article class="deck-card" data-index="1"><img src="drive-assets/Corporate/IMG_4218.jpeg" alt="Specialist healthcare cleaning"><span class="deck-num">2 / 5</span><div class="deck-info"><h2>Healthcare &amp; Clinics</h2><span>Clinical Sanitisation</span></div></article>
+    <article class="deck-card" data-index="2"><img src="drive-assets/Corporate/IMG_4219.jpeg" alt="Industrial floor scrubbing"><span class="deck-num">3 / 5</span><div class="deck-info"><h2>Industrial &amp; Floors</h2><span>Adelaide &amp; Regional SA</span></div></article>
+    <article class="deck-card" data-index="3"><img src="drive-assets/Services/IMG_4205.jpeg" alt="Education and childcare cleaning"><span class="deck-num">4 / 5</span><div class="deck-info"><h2>Education &amp; Childcare</h2><span>Eco-Certified Care</span></div></article>
+    <article class="deck-card" data-index="4"><img src="drive-assets/additional_Features/IMG_4153.jpeg" alt="Facility maintenance and handover"><span class="deck-num">5 / 5</span><div class="deck-info"><h2>Facility Maintenance</h2><span>End-of-Lease &amp; Upkeep</span></div></article>
+    <button class="deck-btn deck-next" type="button" aria-label="Next project">›</button>
+  </div>
+  <div class="work-pills">
+    <span class="work-pill">WHS Compliant</span>
+    <span class="work-pill">SWMS Documented</span>
+    <span class="work-pill">Police-Cleared</span>
+    <span class="work-pill">$20M Liability</span>
+  </div>
+</main>
+<script src="nav.js?v=9"></script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.deck-card')),active=2,n=cards.length;
+  function render(){
+    cards.forEach(function(c,i){
+      var d=i-active;
+      if(d>2)d-=n;
+      if(d<-2)d+=n;
+      c.setAttribute('data-pos',d);
+    });
+  }
+  document.querySelector('.deck-prev').addEventListener('click',function(){active=(active-1+n)%n;render()});
+  document.querySelector('.deck-next').addEventListener('click',function(){active=(active+1)%n;render()});
+  cards.forEach(function(c,i){c.addEventListener('click',function(){active=i;render()})});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){active=(active-1+n)%n;render()}
+    if(e.key==='ArrowRight'){active=(active+1)%n;render()}
+  });
+  var lock=0;
+  window.addEventListener('wheel',function(e){
+    var now=Date.now();
+    if(now-lock<320)return;
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if(Math.abs(d)<12)return;
+    lock=now;
+    active=(active+(d>0?1:-1)+n)%n;
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused=false,timer=0;
+  function startAuto(){
+    if(reduced)return;
+    clearInterval(timer);
+    timer=setInterval(function(){if(!paused){active=(active+1)%n;render()}},3500);
+  }
+  var deck=document.getElementById('workDeck');
+  deck.addEventListener('mouseenter',function(){paused=true});
+  deck.addEventListener('mouseleave',function(){paused=false});
+  render();startAuto();
+  },{passive:true});
+  var tx=0;
+  document.getElementById('workDeck').addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  document.getElementById('workDeck').addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>35){active=(active+(dx<0?1:-1)+n)%n;render()}
+  },{passive:true});
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused=false,timer=0;
+  function startAuto(){
+    if(reduced)return;
+    clearInterval(timer);
+    timer=setInterval(function(){if(!paused){active=(active+1)%n;render()}},3500);
+  }
+  var deck=document.getElementById('workDeck');
+  deck.addEventListener('mouseenter',function(){paused=true});
+  deck.addEventListener('mouseleave',function(){paused=false});
+  render();startAuto();
+})();
+</script>
+<script src="footer.js?v=1"></script></body>
+</html>

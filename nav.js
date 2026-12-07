@@ -1,0 +1,97 @@
+(function () {
+  var css = [
+    '.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:transparent!important;border-bottom:0!important;gap:0!important;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:env(safe-area-inset-top,0px) 4% 0;min-height:108px;transition:min-height .28s ease,padding .28s ease}',
+    '.nl,.nr{display:flex;align-items:center;gap:0;font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.01em;font-weight:500;color:#1a1f52}',
+    '.nl{justify-content:flex-end;padding-right:clamp(14px,3vw,48px);--divider-angle:-21deg}',
+    '.nr{justify-content:flex-start;padding-left:clamp(14px,3vw,48px);--divider-angle:21deg}',
+    '.nl a,.nr a{position:relative;padding:10px clamp(9px,1.3vw,20px);text-decoration:none;white-space:nowrap;color:#1a1f52!important;font-weight:500!important}',
+    '.nl a::before,.nl a:last-child::after,.nr a::before,.nr a:last-child::after{content:"";position:absolute;top:50%;width:1px;height:32px;background:linear-gradient(transparent,rgba(26,31,82,.26),transparent);transform:translateY(-50%) rotate(var(--divider-angle));pointer-events:none}',
+    '.nl a::before,.nr a::before{left:0}',
+    '.nl a:last-child::after,.nr a:last-child::after{right:0}',
+    '.nav a:hover{text-decoration:underline;text-underline-offset:6px}',
+    '.logo{padding:0 14px}.logo img{display:block;height:92px!important;width:auto!important;object-fit:contain;transition:height .28s ease}',
+    '.q{background:transparent;color:inherit;border-radius:0;font-weight:500}.q:hover{text-decoration:underline!important;background:transparent}',
+    '.mb,.dr{display:none}',
+    '.navbg{position:fixed;left:0;right:0;top:0;height:calc(108px + env(safe-area-inset-top,0px));background:transparent;z-index:35;transition:height .28s ease,background .3s ease}',
+    'body.nav-light .navbg{height:calc(108px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.14) 58%,rgba(255,255,255,0) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}',
+    'body.nav-dark .navbg{height:calc(108px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,rgba(11,19,40,.88) 0%,rgba(11,19,40,.45) 60%,rgba(11,19,40,0) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}',
+    'body.nav-dark .nl a,body.nav-dark .nr a,body.nav-dark .nav .q#mq,body.nav-dark .mb{color:#fff!important;border-color:#fff}',
+    'body.nav-dark .nl a::before,body.nav-dark .nl a:last-child::after,body.nav-dark .nr a::before,body.nav-dark .nr a:last-child::after{background:linear-gradient(transparent,rgba(255,255,255,.45),transparent)}',
+    'body.nav-scrolled .nav{min-height:64px}',
+    'body.nav-scrolled .navbg{height:calc(68px + env(safe-area-inset-top,0px))}',
+    'body.nav-scrolled .logo img{height:52px!important}',
+    'body.nav-scrolled .nl,body.nav-scrolled .nr{font-size:13.5px}',
+    'body.nav-scrolled .nav .quote-cta{padding:7px 16px;font-size:11px}',
+    '@media(max-width:900px){.nl,.nr,.quote-cta{display:none}.nav{grid-template-columns:1fr auto 1fr;padding:env(safe-area-inset-top,0px) 9% 0}.nav .q#mq{grid-column:1;grid-row:1;display:inline-block!important;justify-self:start;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;color:#1a1f52}.logo{grid-column:2;grid-row:1}.mb{grid-column:3;grid-row:1;display:block;justify-self:end;background:none;border:1.5px solid #1a1f52;color:#1a1f52;padding:8px 14px;border-radius:30px;font:600 13px inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.dr{position:absolute;left:0;right:0;top:100%;background:#5aaa6d;padding:10px 9% 22px;flex-direction:column;gap:4px;box-shadow:0 18px 30px rgba(26,31,82,.12)}.dr.o{display:flex}.dr a{padding:12px 0;border-bottom:1px solid rgba(26,31,82,.2);font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:none;color:#1a1f52}}',
+    '@keyframes nav-neon-flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1;box-shadow:0 0 8px rgba(124,247,160,.7),0 0 20px rgba(90,170,109,.55),inset 0 0 8px rgba(124,247,160,.35)}19%,21%{opacity:.45;box-shadow:0 0 2px rgba(124,247,160,.2)}24%,55%{opacity:.65;box-shadow:0 0 4px rgba(124,247,160,.35)}54%{opacity:.3;box-shadow:none}}',
+    '@media(min-width:901px){.nl,.nr{padding:0;font-size:15px}.nl a,.nr a{padding-inline:clamp(12px,1.8vw,30px)}.nav .quote-cta{display:inline-block;position:absolute;right:3%;top:50%;transform:translateY(-50%);background:transparent;border:2px solid #7cf7a0;color:#7cf7a0!important;padding:9px 20px;border-radius:30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700!important;text-decoration:none;text-shadow:0 0 8px rgba(124,247,160,.8);animation:nav-neon-flicker 4.5s infinite;transition:background .25s ease,color .25s ease,box-shadow .25s ease}.nav .quote-cta:hover{animation:none;opacity:1;background:#7cf7a0;border-color:#7cf7a0;color:#fff!important;box-shadow:0 0 14px rgba(124,247,160,.95),0 0 32px rgba(90,170,109,.8);text-decoration:none}}',
+    '@media(prefers-reduced-motion:reduce){.nav,.navbg,.nav .quote-cta{transition:none;animation:none}}'
+  ].join('');
+
+  var style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  var bg = document.querySelector('.navbg');
+  if (!bg) {
+    bg = document.createElement('div');
+    bg.className = 'navbg';
+    bg.setAttribute('aria-hidden', 'true');
+    document.body.prepend(bg);
+  }
+
+  var header = document.querySelector('header.nav') || document.querySelector('header');
+  if (!header) {
+    header = document.createElement('header');
+    document.body.prepend(header);
+  }
+  header.className = 'nav';
+  var isHome = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
+  var careersHref = isHome ? '#careers' : 'index.html#careers';
+  var careersAttr = isHome ? ' data-career-open' : '';
+
+  header.innerHTML =
+    '<nav class="nl" aria-label="Services and industries">' +
+      '<a href="services.html">Services</a>' +
+      '<a href="industries.html">Industries</a>' +
+      '<a href="our-work.html">Our Work</a>' +
+    '</nav>' +
+    '<a class="logo" href="index.html" aria-label="ADL Facility Services, home"' + (isHome ? ' aria-current="page"' : '') + '>' +
+      '<img src="adl-logo-transparent.png" alt="ADL Facility Services logo" width="64" height="64">' +
+    '</a>' +
+    '<nav class="nr" aria-label="Safety, contact and careers">' +
+      '<a href="safety.html">Safety</a>' +
+      '<a href="contact.html">Contact</a>' +
+      '<a href="' + careersHref + '"' + careersAttr + '>Careers</a>' +
+    '</nav>' +
+    '<a class="quote-cta" href="quote.html">Get a Quote</a>' +
+    '<a class="q" href="quote.html" style="display:none" id="mq">Get a Quote</a>' +
+    '<button class="mb" id="mb" aria-expanded="false" aria-controls="dr">Menu</button>' +
+    '<nav class="dr" id="dr" aria-label="Additional navigation">' +
+      '<a class="mobile-only" href="index.html">Home</a>' +
+      '<a class="mobile-only" href="services.html">Services</a>' +
+      '<a class="mobile-only" href="industries.html">Industries</a>' +
+      '<a href="our-work.html">Our Work</a>' +
+      '<a href="safety.html">Safety</a>' +
+      '<a href="' + careersHref + '"' + careersAttr + '>Careers</a>' +
+      '<a class="mobile-only" href="contact.html">Contact</a>' +
+    '</nav>';
+
+  var b = document.getElementById('mb'), d = document.getElementById('dr');
+  function toggleMenu(open) {
+    d.classList.toggle('o', open);
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Close' : 'Menu';
+  }
+  b.onclick = function () { toggleMenu(!d.classList.contains('o')); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && d.classList.contains('o')) { toggleMenu(false); b.focus(); }
+  });
+  d.addEventListener('click', function (e) { if (e.target.tagName === 'A') toggleMenu(false); });
+
+  function onScroll() {
+    document.body.classList.toggle('nav-scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();

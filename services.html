@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Services — ADL Facility Services</title>
 <style>
-:root{--n:#1a1f52;--g:#5aaa6d;--gb:#73b584;--muted:#566075}
+:root{--n:#1a1f52;--g:#8CC63F;--gb:#8CC63F;--muted:#2c3556}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--n);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+body{margin:0;background:#8CC63F;color:var(--n);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
 a{color:inherit}
 .srv-story{position:relative;height:480vh;background:#0b1328}
 .srv-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b1328}
 .srv-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.srv-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.15) 14%,rgba(11,19,40,.42) 34%,rgba(11,19,40,.72) 100%)}
-.srv-plate{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
+.srv-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,90,48,.85) 0%,rgba(31,138,76,.35) 14%,rgba(11,19,40,.42) 34%,rgba(11,19,40,.72) 100%)}
+.srv-plate{position:absolute;inset:0;z-index:2;background:#8CC63F;opacity:0;pointer-events:none}
 .story-loader{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:rgba(26,31,82,.15);pointer-events:none;transition:opacity .4s ease}
 .story-loader span{display:block;height:100%;width:0%;background:var(--g);transition:width .12s linear}
 .story-loader.done{opacity:0}
@@ -36,7 +36,7 @@ a{color:inherit}
 /* 2. Editorial Intro + 3 Tall Cards */
 .sec{max-width:1240px;margin:0 auto;padding:72px 6%}
 .ed-lead{font-size:clamp(24px,3.1vw,40px);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:30ch;margin:0 0 42px;color:var(--n)}
-.ed-lead span{color:#8c95ad}
+.ed-lead span{color:rgba(26,31,82,.65)}
 .photo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pcard{position:relative;height:380px;border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-decoration:none}
 .pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
@@ -47,7 +47,7 @@ a{color:inherit}
 .pcard h3{margin:0 0 6px;font-size:22px;font-weight:700}
 .pcard p{margin:0;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.82)}
 /* 4. Why ADL Circular Section */
-.why-sec{text-align:center;padding:64px 6% 80px;background:#f8fafc}
+.why-sec{text-align:center;padding:64px 6% 80px;background:#8CC63F}
 .why-grid{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 340px 1fr;gap:28px;align-items:center}
 .why-col{display:grid;gap:28px;text-align:left}
 .why-item span{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--g);margin-bottom:4px}
@@ -217,8 +217,8 @@ a{color:inherit}
   </div>
 </section>
 
-<script src="nav.js?v=11"></script>
-<script src="footer.js?v=1"></script>
+<script src="nav.js?v=34"></script>
+<script src="footer.js?v=6"></script>
 <script>
 (function(){
   var section=document.getElementById('srvStory'),canvas=document.getElementById('srvSequence');
@@ -265,5 +265,5 @@ a{color:inherit}
   revEls.forEach(function(el){io.observe(el)});
 })();
 </script>
-</body>
+<script src="quote-drawer.js?v=1"></script></body>
 </html>

@@ -1,1 +1,97 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industries — ADL Facility Services</title><style>body{margin:0;background:#f7f8f3;color:#1a1f52;font:16px Arial}header{background:#73b584;padding:14px;display:flex;gap:25px;justify-content:center;align-items:center;flex-wrap:wrap}header a{color:#1a1f52;text-decoration:none;font-weight:bold}header img{height:56px}main{max-width:1000px;margin:auto;padding:9vh 7%}h1{font-size:clamp(50px,8vw,100px);line-height:.9}p{line-height:1.7;color:#566075}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid #1a1f5233;border-radius:16px;padding:25px}.card h2{margin-top:0}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style></head><body><header><a href="index.html">Home</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="our-work.html">Our Work</a><img src="adl-logo-transparent.png" alt="ADL"><a href="safety.html">Safety</a><a href="contact.html">Contact</a><a href="careers.html">Careers</a></header><main><small>ADL FACILITY SERVICES</small><h1>Industries we care for.</h1><p>Flexible cleaning systems for spaces where presentation, safety and consistency matter.</p><section class="grid"><article class="card"><h2>Commercial offices</h2><p>Pristine, productive workplaces for teams and visitors.</p></article><article class="card"><h2>Healthcare</h2><p>Controlled cleaning for clinics, medical centres and sensitive spaces.</p></article><article class="card"><h2>Education</h2><p>Child-safe, healthy environments for schools and early learning.</p></article><article class="card"><h2>Industrial</h2><p>Warehouses, factories and construction handovers.</p></article><article class="card"><h2>Retail &amp; venues</h2><p>Welcoming public spaces and event-ready presentation.</p></article><article class="card"><h2>Community</h2><p>Libraries, recreation spaces and public facilities.</p></article></section></main><script src="nav.js?v=11"></script><script src="footer.js?v=1"></script></body></html>
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industries — ADL Facility Services</title>
+<style>
+:root{--n:#1a1f52;--g:#8CC63F;--muted:#4e5870}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--n);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;padding-top:96px;position:relative}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:140px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,90,48,.85) 0%,rgba(31,138,76,.35) 55%,transparent 100%)}
+.wrap{max-width:1160px;margin:auto;padding:5vh 6% 8vh}
+.eyebrow{font-size:11.5px;letter-spacing:.25em;text-transform:uppercase;font-weight:700;margin:0 0 12px}
+.hero h1{font-size:clamp(42px,7vw,86px);line-height:.95;max-width:820px;margin:0 0 18px;letter-spacing:-.025em}
+.hero p{max-width:62ch;line-height:1.68;color:rgba(26,31,82,.85);margin:0 0 22px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;border:1.5px solid var(--n);padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.card{background:#fff;border:1px solid rgba(26,31,82,.14);border-radius:20px;padding:28px;box-shadow:0 14px 36px rgba(26,31,82,.08);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.card small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#5aaa6d;margin-bottom:8px}
+.card h2{margin:0 0 10px;font-size:22px;line-height:1.15}
+.card p{margin:0;line-height:1.65;color:var(--muted);font-size:14.5px}
+.card a{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--n)}
+.card a:hover{color:#5aaa6d}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">ADL Facility Services · Sectors</p>
+    <h1>Industries we care for.</h1>
+    <p>Flexible cleaning systems for Adelaide and regional South Australia—tailored to workplaces where presentation, hygiene compliance, and reliability matter.</p>
+    <div class="pills">
+      <span class="pill">Commercial</span>
+      <span class="pill">Healthcare</span>
+      <span class="pill">Education</span>
+      <span class="pill">Industrial</span>
+      <span class="pill">Retail &amp; Venues</span>
+      <span class="pill">Council</span>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Industries served">
+    <article class="card">
+      <div><small>01 · Corporate</small><h2>Commercial Offices</h2><p>Pristine, productive workplaces, boardrooms, lobbies, and shared amenities for teams and visitors.</p></div>
+      <a href="quote.html?service=commercial-office">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>02 · Clinical</small><h2>Healthcare &amp; Clinics</h2><p>Controlled clinical-grade sanitisation and washroom hygiene for medical centres, labs, and aged care.</p></div>
+      <a href="quote.html?service=specialist">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>03 · Child-Safe</small><h2>Education &amp; Childcare</h2><p>Non-toxic, eco-certified cleaning for schools, early learning centres, and outdoor play areas.</p></div>
+      <a href="quote.html?service=childcare-education">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>04 · Heavy-Duty</small><h2>Industrial &amp; Construction</h2><p>Warehouses, factories, floor scrubbing, and builders’ final handover cleans with full SWMS.</p></div>
+      <a href="quote.html?service=industrial-construction">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>05 · High-Traffic</small><h2>Retail &amp; Major Venues</h2><p>Welcoming shopping centres, showrooms, and large-scale event venues kept spotless 24/7.</p></div>
+      <a href="quote.html?service=commercial-office">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>06 · Public Spaces</small><h2>Community &amp; Council</h2><p>Libraries, recreation hubs, and council facilities maintained to strict WHS compliance frameworks.</p></div>
+      <a href="quote.html?service=facility-maintenance">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>07 · Aged Care</small><h2>Aged Care &amp; Nursing Homes</h2><p>Respectful, infection-control led cleaning for resident rooms, dining areas, and shared clinical spaces.</p></div>
+      <a href="quote.html?service=specialist">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>08 · Active Spaces</small><h2>Fitness Centres &amp; Gyms</h2><p>High-touch equipment sanitisation, change rooms, and odour-free floor care for daily member traffic.</p></div>
+      <a href="quote.html?service=commercial-office">Request a Quote ↗</a>
+    </article>
+    <article class="card">
+      <div><small>09 · Hospitality</small><h2>Hotels &amp; Food Service</h2><p>Five-star presentation for lobbies, guest suites, restaurants, and commercial kitchen degreasing.</p></div>
+      <a href="quote.html?service=commercial-office">Request a Quote ↗</a>
+    </article>
+  </section>
+
+  <section class="card" style="margin-top:24px" aria-label="Service coverage area">
+    <small>FR-017 · Service Coverage Area</small>
+    <h2>Adelaide Metropolitan &amp; Regional South Australia</h2>
+    <p>Operating across the Adelaide CBD, inner suburbs, northern and southern industrial corridors, and regional South Australia—with flexible after-hours, weekend, and 24/7 shift scheduling.</p>
+  </section>
+</main>
+<footer></footer>
+<script src="nav.js?v=34"></script>
+<script src="footer.js?v=6"></script>
+<script src="neon-btn.js?v=12"></script>
+<script src="quote-drawer.js?v=1"></script>
+</body>
+</html>

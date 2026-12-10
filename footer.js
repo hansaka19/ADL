@@ -2,7 +2,7 @@
    Data sourced from ADL SRS v1.0 & Drive inventory (FR-001, FR-006, FR-013, FR-021, FR-029). */
 (function () {
   var css = [
-    'footer.site-footer{position:relative;width:100%;min-height:84vh;margin:32px 0 0!important;padding:0!important;background:#050b18!important;color:#fff;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;border-top:1px solid rgba(140,198,63,.18);box-sizing:border-box}',
+    'footer.site-footer{position:relative;width:100%;min-height:84vh;margin:0!important;padding:0!important;background:#050b18!important;color:#fff;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;border-top:1px solid rgba(140,198,63,.18);box-sizing:border-box}',
     '.site-footer *{box-sizing:border-box}',
     /* Moody monochrome Adelaide skyline emerging from pure dark top, like the evolve reference */
     '.ft-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}',
@@ -45,8 +45,11 @@
     '.ft-miniform button{align-self:flex-start;background:none;border:0;padding:0;color:#fff;font:700 11.5px inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .2s ease,transform .2s ease}',
     '.ft-miniform button:hover{color:#8CC63F;transform:translateX(3px)}',
     '.ft-trust-line{margin-top:10px;font-size:11px;color:rgba(140,198,63,.78);letter-spacing:.03em}',
+    '.ft-ack{position:relative;z-index:2;padding:24px clamp(20px,4.5vw,64px);border-top:1px solid rgba(255,255,255,.08);background:rgba(5,11,24,.92);display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}',
+    '.ft-ack-title{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8CC63F}',
+    '.ft-ack-copy{margin:0;font-size:12px;line-height:1.65;color:rgba(255,255,255,.68);max-width:78ch}',
     '@media(max-width:1024px){.ft-topbar{grid-template-columns:1fr 1fr;gap:16px}.ft-cols{grid-template-columns:1fr 1fr;gap:28px 24px}}',
-    '@media(max-width:640px){footer.site-footer{min-height:0}.ft-lines{background-image:repeating-linear-gradient(90deg,rgba(140,198,63,.06) 0,rgba(140,198,63,.06) 1px,transparent 1px,transparent calc(100% / 8))}.ft-topbar{grid-template-columns:1fr;align-items:flex-start;padding:24px 6%}.ft-stage{padding:56px 6%}.ft-cols{grid-template-columns:1fr 1fr;gap:26px 16px;padding:28px 6% calc(34px + env(safe-area-inset-bottom,0px))}.ft-nav-grid{grid-template-columns:1fr}}',
+    '@media(max-width:640px){footer.site-footer{min-height:0}.ft-ack{grid-template-columns:1fr;gap:10px;padding:22px 6%}.ft-lines{background-image:repeating-linear-gradient(90deg,rgba(140,198,63,.06) 0,rgba(140,198,63,.06) 1px,transparent 1px,transparent calc(100% / 8))}.ft-topbar{grid-template-columns:1fr;align-items:flex-start;padding:24px 6%}.ft-stage{padding:56px 6%}.ft-cols{grid-template-columns:1fr 1fr;gap:26px 16px;padding:28px 6% calc(34px + env(safe-area-inset-bottom,0px))}.ft-nav-grid{grid-template-columns:1fr}}',
     '@media(max-width:400px){.ft-cols{grid-template-columns:1fr}}',
     '@media(prefers-reduced-motion:reduce){.site-footer *{transition:none!important}}'
   ].join('');
@@ -127,5 +130,9 @@
           '<a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>' +
         '</div>' +
       '</div>' +
+    '</div>' +
+    '<div class="ft-ack">' +
+      '<h3 class="ft-ack-title">Acknowledgement of Country</h3>' +
+      '<p class="ft-ack-copy">ADL Facility Services acknowledges the connection of people, land and communities within the areas that we work. We pay our respects to Elders past, present and emerging. We seek to maintain meaningful partnerships by undertaking appropriate engagement practices within ADL and our communities.</p>' +
     '</div>';
 })();

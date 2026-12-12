@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a Quote — ADL Facility Services</title>
+<style>
+:root{--n:#1a1f52;--g:#5aaa6d;--gb:#73b584}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fc;color:var(--n);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;padding-top:96px}
+.wrap{max-width:860px;margin:0 auto;padding:4vh 6% 8vh}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--g);margin:0 0 10px}
+h1{font-size:clamp(38px,6vw,72px);line-height:.95;margin:0 0 14px;letter-spacing:-.025em;text-transform:uppercase}
+.lead{line-height:1.65;color:#4a5270;margin:0 0 28px;max-width:56ch}
+.qcard{background:#fff;border:1px solid rgba(26,31,82,.12);border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 44px rgba(26,31,82,.07)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px;margin-bottom:16px}
+.field label{font-size:13px;font-weight:700;letter-spacing:.03em}
+.field input,.field textarea,.field select{padding:13px 14px;border:1.5px solid #d4d8e2;border-radius:12px;font:inherit;background:#fff;color:var(--n)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--g)}
+.field textarea{min-height:110px;resize:vertical}
+.btn{border:0;background:var(--n);color:#fff;padding:15px 28px;border-radius:999px;font:700 13px inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--g)}
+.qdone{display:none;padding:24px;border-radius:14px;background:rgba(90,170,109,.12);border:1px solid var(--g);color:var(--n);line-height:1.6}
+.qdone.show{display:block}
+footer{text-align:center;background:var(--n);color:#fff;padding:30px;font-size:13px}
+@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"></header>
+<main class="wrap">
+  <p class="eyebrow">Start a conversation</p>
+  <h1>Get a quote.</h1>
+  <p class="lead">Share a few details about your site and our Adelaide team will follow up with a practical, tailored cleaning scope.</p>
+  <form class="qcard" id="quoteForm">
+    <div class="qgrid">
+      <div class="field"><label for="qname">Name / Organisation</label><input id="qname" required placeholder="e.g. Jane Smith, Acme Corp"></div>
+      <div class="field"><label for="qphone">Phone</label><input id="qphone" type="tel" required placeholder="04XX XXX XXX"></div>
+    </div>
+    <div class="qgrid">
+      <div class="field"><label for="qemail">Email</label><input id="qemail" type="email" required placeholder="you@company.com.au"></div>
+      <div class="field"><label for="qsuburb">Suburb / Location</label><input id="qsuburb" placeholder="e.g. Adelaide CBD, Norwood"></div>
+    </div>
+    <div class="qgrid">
+      <div class="field"><label for="qservice">Service</label>
+        <select id="qservice">
+          <option value="commercial-office">Commercial &amp; Office Cleaning</option>
+          <option value="specialist">Specialist &amp; Healthcare Cleaning</option>
+          <option value="industrial-construction">Industrial &amp; Construction Cleaning</option>
+          <option value="childcare-education">Childcare &amp; Education Facilities</option>
+          <option value="healthcare-washroom">Healthcare &amp; Washroom Hygiene</option>
+          <option value="facility-maintenance">Facility Maintenance</option>
+          <option value="residential">Residential Cleaning</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field"><label for="qfreq">Frequency</label>
+        <select id="qfreq">
+          <option>Daily</option>
+          <option>Weekly / Scheduled</option>
+          <option>One-off / Handover</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label for="qmessage">Tell us about the site</label><textarea id="qmessage" placeholder="Approximate size, hours, or any specific requirements..."></textarea></div>
+    <button class="btn" type="submit">Request a Quote ↗</button>
+    <div class="qdone" id="qdone" role="status"><strong>Quote request ready.</strong> Thank you — our team will review your details and get back to you shortly, or call us directly on <a href="tel:0452342956">0452 342 956</a>.</div>
+  </form>
+</main>
+<footer>ADL Facility Services Pty Ltd · ABN 94 694 260 994 · <a href="tel:0452342956" style="color:#fff">0452 342 956</a></footer>
+<script src="nav.js?v=36"></script>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search),svc=params.get('service'),sel=document.getElementById('qservice');
+  if(svc&&sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===svc){sel.selectedIndex=i;break}}}
+  var form=document.getElementById('quoteForm'),done=document.getElementById('qdone');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    form.querySelector('.btn').style.display='none';
+    done.classList.add('show');
+  });
+})();
+</script>
+<script src="footer.js?v=8"></script><script src="quote-drawer.js?v=1"></script></body>
+</html>

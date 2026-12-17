@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V4 · 03 — Salesmore Bold Split | ADL Facility Services</title>
+  <link rel="icon" type="image/png" href="../adl-logo-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#FBFDD8; --lime:#CFD661; --sky:#53A2C7; --navy:#324E90; --ink:#142244; }
+    html { scroll-behavior:smooth; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Poppins",sans-serif; background:#F7F9FC; color:var(--ink); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    .back-bar { position:fixed; bottom:20px; left:20px; z-index:100; background:var(--cream); color:var(--ink); padding:8px 16px; border-radius:999px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 10px 24px rgba(6,12,28,0.35); }
+    .back-bar:hover { background:var(--lime); }
+
+    header.top-center { position:fixed; top:18px; left:0; right:0; z-index:60; height:66px; display:flex; justify-content:center; padding:0 clamp(18px,4vw,56px); pointer-events:none; }
+    .pill-dock { pointer-events:auto; position:relative; display:flex; align-items:center; justify-content:space-between; gap:clamp(10px,1.5vw,24px); width:min(100%,1280px); height:100%; padding:0 18px; border-radius:22px; background:rgba(251,253,216,.90); border:1px solid rgba(50,78,144,.16); box-shadow:0 12px 36px rgba(20,34,68,.16), inset 0 1px 0 rgba(255,255,255,.96), inset 0 -2px 5px rgba(20,34,68,.10); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+
+    .hero-sec {
+      position:relative; min-height:100vh;
+      padding:82px 4.5% 44px;
+      display:flex; flex-direction:column; justify-content:center;
+      background:
+        linear-gradient(180deg, transparent 68%, rgba(247, 249, 252, 0.32) 82%, rgba(247, 249, 252, 0.78) 92%, #F7F9FC 100%),
+        linear-gradient(90deg, rgba(20,34,68,0.32) 0%, transparent 48%),
+        url('images/v4-3-seamless-scrubber.jpg') 65% center / cover no-repeat;
+    }
+    .hero-sec::after {
+      content:""; position:absolute; left:0; right:0; bottom:0; height:180px; z-index:2; pointer-events:none;
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 100%);
+      mask-image:linear-gradient(180deg, transparent 0%, #000 100%);
+    }
+    .pd-logo { width:38px; height:38px; border-radius:50%; background:#FFF; border:1px solid rgba(50,78,144,0.16); display:grid; place-items:center; padding:3px; margin-right:clamp(4px,1vw,14px); flex:none; box-shadow:0 3px 10px rgba(20,34,68,.10); }
+    .pd-logo img { width:100%; height:100%; object-fit:contain; }
+    .pd-link { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:0; height:42px; padding:0 clamp(7px,.9vw,14px); border-radius:13px; color:rgba(20,34,68,.72); text-decoration:none; font-size:11px; font-weight:600; letter-spacing:.055em; text-transform:uppercase; white-space:nowrap; transition:color .22s,background .22s,transform .22s; }
+    .pd-link svg { display:none; }
+    .pd-link span { max-width:none; opacity:1; }
+    .pd-link:hover,.pd-link:focus-visible { color:var(--ink); }
+    .pd-link::after { content:none; }
+    .pd-link:hover,.pd-link:focus-visible { background:rgba(50,78,144,.09); transform:translateY(-1px); }
+    .pd-link.on { background:var(--navy); color:#FFF; padding:0 clamp(10px,1vw,15px); gap:0; box-shadow:0 5px 14px rgba(50,78,144,.20); }
+    .pd-link.on svg { color:var(--navy); }
+    .pd-link.on span { max-width:none; opacity:1; }
+    /* From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/tricky-turtle-16
+       MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+       Adapted as ambient ripple motion for ADL CTA buttons */
+    @keyframes adlCtaRipple {
+      0% { box-shadow:0 0 0 0 rgba(207, 214, 97, 0.55), 0 0 0 0 rgba(83, 162, 199, 0.40), inset 0 1.5px 0 rgba(255,255,255,0.45); transform:scale(1); }
+      50% { box-shadow:0 0 0 8px rgba(207, 214, 97, 0), 0 0 0 16px rgba(83, 162, 199, 0), inset 0 1.5px 0 rgba(255,255,255,0.65); transform:scale(1.025); }
+      100% { box-shadow:0 0 0 0 rgba(207, 214, 97, 0), 0 0 0 0 rgba(83, 162, 199, 0), inset 0 1.5px 0 rgba(255,255,255,0.45); transform:scale(1); }
+    }
+    .pd-cta { position:relative; background:var(--navy); color:#FFF; text-decoration:none; height:42px; padding:0; border-radius:14px; display:inline-flex; align-items:center; font-size:12px; font-weight:700; margin-left:clamp(2px,1vw,14px); white-space:nowrap; overflow:hidden; box-shadow:0 5px 14px rgba(50,78,144,.20); transition:transform .2s,background .2s; }
+    .pd-cta:hover { background:var(--ink); transform:translateY(-1px); }
+    .pd-cta span.txt { padding:0 10px 0 15px; }
+    .pd-cta .chev-mini { height:100%; width:32px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); display:grid; place-items:center; padding-left:4px; font-size:13px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); }
+
+    .gel-split-cta { position:relative; overflow:hidden; display:inline-flex; align-items:center; height:50px; padding:0 0 0 6px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#FFF; text-decoration:none; font-size:13.5px; font-weight:700; animation:adlCtaRipple 2.4s 0.4s infinite ease-in-out; transition:transform .24s; }
+    .gel-badge { width:38px; height:38px; border-radius:50%; background:linear-gradient(180deg,#FFF 0%,#EEF4FA 100%); color:var(--navy); display:grid; place-items:center; flex:none; box-shadow:0 4px 10px rgba(14,26,56,0.34); }
+    .gel-badge svg { width:17px; height:17px; }
+    .gel-split-cta span.lbl { padding:0 14px 0 13px; white-space:nowrap; }
+    .gel-chev-cap { height:100%; width:46px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); display:grid; place-items:center; padding-left:6px; font-size:16px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); transition:transform .25s, background .2s; }
+    .gel-split-cta:hover { transform:translateY(-2px); }
+    .gel-split-cta:hover .gel-chev-cap { transform:translateX(2px); background:var(--cream); }
+
+    .split-wrap { position:relative; z-index:3; max-width:1280px; width:100%; margin:auto; display:grid; grid-template-columns:1fr 1.05fr; gap:36px; align-items:center; padding:14px 0; }
+    .eye { font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--lime); margin-bottom:10px; display:block; }
+    h1 { font-size:clamp(34px,4.5vw,58px); line-height:1.02; font-weight:800; letter-spacing:-.035em; color:#FFF; margin-bottom:12px; }
+    h1 span { color:var(--cream); font-weight:300; }
+    p.lead { font-size:14.5px; line-height:1.58; color:rgba(251,253,216,0.9); max-width:44ch; margin-bottom:18px; }
+
+    /* Exact 1:1 Sphere Card — Color-Matched to ADL Royal-Navy, Sky & Lime Hero */
+    .sphere-card {
+      margin-top:18px; width:304px; max-width:100%;
+      background:#132347;
+      border:1px solid rgba(165, 210, 235, 0.24);
+      border-radius:26px;
+      padding:9px 9px 11px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 24px 52px rgba(9, 19, 44, 0.44);
+    }
+    .sc-art {
+      position:relative; height:168px; border-radius:19px; overflow:hidden;
+      background:radial-gradient(circle at 50% 42%, #72B9D8 0%, var(--sky) 50%, var(--navy) 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+      padding-top:11px;
+    }
+    .sc-grid-svg {
+      position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.48;
+    }
+    /* Glowing Frosted 3D Sphere + Dome Profile Stage holding ADL Logo */
+    .sc-avatar-wrap {
+      position:relative; z-index:2; width:100%; flex:1;
+      display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+    }
+    .sc-orb-logo {
+      width:76px; height:76px; border-radius:50%;
+      background:radial-gradient(circle at 32% 28%, #FFFFFF 0%, #EAF5FA 54%, #9BC8DF 100%);
+      box-shadow:
+        0 10px 26px rgba(20, 42, 92, 0.34),
+        inset -6px -8px 16px rgba(83, 162, 199, 0.38),
+        inset 3px 3px 8px #FFFFFF;
+      display:grid; place-items:center; padding:11px;
+      margin-bottom:6px; position:relative; z-index:2;
+    }
+    .sc-orb-logo img { width:100%; height:100%; object-fit:contain; display:block; }
+    .sc-dome {
+      width:186px; height:52px;
+      border-radius:100px 100px 0 0;
+      background:radial-gradient(ellipse at 50% 18%, #FFFFFF 0%, #E3F2F8 56%, #8FC0DA 100%);
+      box-shadow:0 -4px 18px rgba(20, 42, 92, 0.22), inset 0 4px 10px #FFFFFF;
+      position:relative;
+    }
+    .sc-dome::before {
+      content:""; position:absolute; top:3px; left:50%; transform:translateX(-50%);
+      width:54px; height:10px; border-radius:50%;
+      background:rgba(83, 162, 199, 0.36); filter:blur(3px);
+    }
+    /* Upward-Protruding Royal-Ink Notch Tab (exact 2.4 SOL cutout with concave fillets) */
+    .sc-notch {
+      position:absolute; bottom:0; left:50%; transform:translateX(-50%); z-index:4;
+      background:#132347; color:var(--cream);
+      font-size:11.5px; font-weight:700; letter-spacing:.06em;
+      padding:6px 18px 3px; border-radius:14px 14px 0 0;
+      white-space:nowrap;
+    }
+    .sc-notch::before, .sc-notch::after {
+      content:""; position:absolute; bottom:0; width:11px; height:11px; pointer-events:none;
+    }
+    .sc-notch::before {
+      left:-11px;
+      background:radial-gradient(circle at 0 0, transparent 11px, #132347 11.4px);
+    }
+    .sc-notch::after {
+      right:-11px;
+      background:radial-gradient(circle at 100% 0, transparent 11px, #132347 11.4px);
+    }
+    /* Middle Identity / Call Row */
+    .sc-head {
+      display:flex; align-items:center; gap:11px;
+      padding:12px 6px 12px; text-decoration:none; color:#FFF;
+    }
+    .sc-head:hover strong { color:var(--lime); }
+    .sc-ico {
+      width:38px; height:38px; border-radius:11px;
+      background:linear-gradient(145deg, #1E3568 0%, var(--ink) 100%);
+      border:1.5px solid rgba(83, 162, 199, 0.38);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);
+      display:grid; place-items:center; flex:none; color:var(--lime);
+      animation:adlIcoPulse 2.6s infinite ease-in-out;
+    }
+    .sc-ico svg { width:17px; height:17px; animation:adlPhoneRing 2.6s infinite ease-in-out; transform-origin:center; }
+    @keyframes adlIcoPulse {
+      0%, 100% { box-shadow:inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 0 rgba(207, 214, 97, 0.45); transform:scale(1); }
+      50% { box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 0 0 7px rgba(207, 214, 97, 0); transform:scale(1.05); }
+    }
+    @keyframes adlPhoneRing {
+      0%, 62%, 100% { transform:rotate(0deg); }
+      68% { transform:rotate(-14deg); }
+      74% { transform:rotate(14deg); }
+      80% { transform:rotate(-10deg); }
+      86% { transform:rotate(8deg); }
+      92% { transform:rotate(0deg); }
+    }
+    .sc-head strong { display:block; font-size:15px; font-weight:700; letter-spacing:.01em; line-height:1.15; transition:color .2s; }
+    .sc-head small { display:block; font-size:10px; font-weight:600; color:#92B4D1; letter-spacing:.07em; text-transform:uppercase; margin-top:2px; }
+    /* Bottom 2-Column Inset Pill Box */
+    .sc-stats {
+      position:relative;
+      display:grid; grid-template-columns:1fr 1fr; align-items:center;
+      background:rgba(34, 58, 112, 0.62);
+      border:1px solid rgba(130, 190, 222, 0.18);
+      border-radius:16px; padding:11px 15px;
+    }
+    .sc-stats::after {
+      content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:1px; height:24px; background:rgba(165, 210, 235, 0.18);
+    }
+    .sc-stat:first-child { padding-right:10px; text-align:left; }
+    .sc-stat:last-child { padding-left:10px; text-align:right; }
+    .sc-stat small { display:block; font-size:9px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#92B4D1; margin-bottom:3px; }
+    .sc-stat strong { display:block; font-size:12.5px; font-weight:700; color:#FFFFFF; white-space:nowrap; }
+    .sc-stat:last-child strong { color:var(--cream); }
+
+    /* ==========================================================================
+       OUR SERVICES SECTION — Light Off-White Theme (#F7F9FC) + CollectUI Motion
+       ========================================================================== */
+    .services-sec {
+      position:relative;
+      padding:88px 4.5% 110px;
+      background:
+        radial-gradient(ellipse 75% 48% at 88% 8%, rgba(83, 162, 199, 0.10), transparent 64%),
+        radial-gradient(ellipse 65% 45% at 10% 88%, rgba(207, 214, 97, 0.12), transparent 62%),
+        #F7F9FC;
+      color:var(--ink);
+    }
+    .srv-inner { max-width:1280px; margin:0 auto; }
+    .srv-head {
+      display:flex; justify-content:space-between; align-items:flex-end; gap:28px; flex-wrap:wrap;
+      margin-bottom:48px;
+    }
+    .srv-head-left { max-width:680px; }
+    .srv-kicker {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--navy); margin-bottom:12px;
+    }
+    .srv-kicker i {
+      width:7px; height:7px; border-radius:50%; background:var(--lime);
+      box-shadow:0 0 0 3px rgba(207, 214, 97, 0.35);
+    }
+    .srv-title {
+      font-size:clamp(30px, 4vw, 48px); line-height:1.06; font-weight:800;
+      letter-spacing:-.03em; color:var(--ink); margin-bottom:14px;
+    }
+    .srv-title span { color:var(--navy); font-weight:300; }
+    .srv-sub {
+      font-size:14.5px; line-height:1.65; color:#4A5D80; max-width:58ch;
+    }
+    .srv-all-link {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:11px 20px; border-radius:999px;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.16);
+      color:var(--ink); text-decoration:none; font-size:12.5px; font-weight:700;
+      box-shadow:0 8px 22px rgba(20, 34, 68, 0.06);
+      transition:background .22s ease, border-color .22s ease, transform .22s ease;
+    }
+    .srv-all-link:hover {
+      background:var(--lime); border-color:var(--lime); color:var(--ink);
+      transform:translateY(-2px);
+    }
+
+    /* 12-Column Seamless Editorial Bento: Row 1 = 3 cards (span 4), Row 2 = 4 cards (span 3) */
+    .srv-grid {
+      display:grid; grid-template-columns:repeat(12, 1fr); gap:20px;
+    }
+    .srv-bezel {
+      grid-column:span 4;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.08);
+      border-radius:24px;
+      padding:0;
+      box-shadow:0 12px 34px rgba(20, 34, 68, 0.05);
+      text-decoration:none; color:inherit;
+      display:flex; overflow:hidden;
+      opacity:0; transform:translateY(24px);
+      transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1), border-color .28s ease, box-shadow .28s ease;
+    }
+    .srv-bezel.span-3 { grid-column:span 3; }
+    .srv-bezel.is-vis { opacity:1; transform:translateY(0); }
+    .srv-bezel:hover {
+      border-color:rgba(83, 162, 199, 0.45);
+      box-shadow:0 24px 52px rgba(20, 34, 68, 0.11);
+      transform:translateY(-5px);
+    }
+
+    .srv-card {
+      position:relative;
+      flex:1; display:flex; flex-direction:column; justify-content:space-between;
+      background:#FFFFFF;
+    }
+
+    /* Full-Bleed Top 3D Video Stage with Soft Fade into #FFFFFF */
+    .srv-stage {
+      position:relative; height:228px;
+      margin:0; border-radius:0;
+      background:#EAF3FA;
+      overflow:hidden;
+    }
+    .srv-bezel.span-3 .srv-stage { height:196px; }
+    .srv-stage::after {
+      content:""; position:absolute; left:0; right:0; bottom:0; height:52px; z-index:2; pointer-events:none;
+      background:linear-gradient(180deg, transparent 0%, #FFFFFF 100%);
+    }
+    .srv-vid {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .srv-bezel:hover .srv-vid { transform:scale(1.05); }
+
+    /* Unified CollectUI-Fused Vignettes (Bartek Isometric + Polar 1px + Dawood Frosted Glass) */
+    .v-svg { position:relative; z-index:2; width:210px; height:152px; overflow:visible; }
+    .v-layer { transition:transform .52s cubic-bezier(.22,1,.36,1), opacity .4s ease, filter .4s ease; }
+
+    /* 01: Layered Isometric Glass Floorplates */
+    .srv-bezel:hover .iso-p1 { transform:translateY(-10px); filter:drop-shadow(0 12px 18px rgba(50,78,144,0.16)); }
+    .srv-bezel:hover .iso-p2 { transform:translateY(-4px); }
+    .srv-bezel:hover .iso-p3 { transform:translateY(3px); }
+
+    /* 02: Frosted Clinical Shield + Concentric Radar */
+    .srv-bezel:hover .clin-ring { transform:scale(1.1); opacity:.85; }
+    .srv-bezel:hover .clin-badge { transform:translateY(-3px) scale(1.06); }
+    .clin-ring { transform-origin:105px 76px; transition:transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
+    .clin-badge { transform-origin:105px 76px; transition:transform .45s cubic-bezier(.22,1,.36,1); }
+
+    /* 03: Isometric Scrubber Floor Grid + Sheen Sweep */
+    .scrub-sheen { transition:transform .6s cubic-bezier(.22,1,.36,1), opacity .4s ease; opacity:.45; }
+    .srv-bezel:hover .scrub-sheen { transform:translate(26px, -14px); opacity:1; }
+
+    /* 04: Eco-Safe Stacked Blocks + Polar Rings */
+    .eco-dot { transform-origin:105px 62px; transition:transform .48s cubic-bezier(.22,1,.36,1); }
+    .srv-bezel:hover .eco-dot { transform:translateY(-8px) scale(1.12); }
+
+    /* 05: Dawood Frosted Hygiene Stack */
+    .hy-stack { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
+    .hy-top-pill {
+      padding:5px 13px; border-radius:999px;
+      background:#FFFFFF; border:1px solid rgba(50,78,144,0.14);
+      box-shadow:0 8px 20px rgba(20,34,68,0.08);
+      font-size:10px; font-weight:700; color:var(--ink);
+      display:inline-flex; align-items:center; gap:6px;
+      transition:transform .45s cubic-bezier(.22,1,.36,1), background .3s ease;
+    }
+    .hy-top-pill i { width:7px; height:7px; border-radius:50%; background:var(--lime); display:inline-block; }
+    .hy-stem-line { width:1px; height:18px; background:rgba(50,78,144,0.28); transition:height .45s cubic-bezier(.22,1,.36,1); }
+    .hy-base-card {
+      padding:10px 18px; border-radius:14px;
+      background:rgba(255,255,255,0.88); backdrop-filter:blur(10px);
+      border:1px solid rgba(50,78,144,0.14);
+      box-shadow:0 12px 26px rgba(20,34,68,0.09);
+      font-size:11.5px; font-weight:700; color:var(--navy);
+      display:flex; align-items:center; gap:8px;
+    }
+    .hy-base-card span.chk {
+      width:18px; height:18px; border-radius:50%; background:var(--navy); color:var(--cream);
+      display:grid; place-items:center; font-size:10px; font-weight:800;
+    }
+    .srv-bezel:hover .hy-top-pill { transform:translateY(-4px); background:var(--lime); }
+    .srv-bezel:hover .hy-stem-line { height:24px; }
+
+    /* 06: Dawood Fanned Inspection Deck */
+    .deck-ui { position:relative; z-index:2; width:150px; height:104px; margin-top:8px; }
+    .deck-card {
+      position:absolute; left:14px; right:14px; height:58px; border-radius:10px;
+      background:#FFFFFF; border:1px solid rgba(50,78,144,0.14);
+      box-shadow:0 8px 18px rgba(20,34,68,0.07);
+      transition:transform .48s cubic-bezier(.22,1,.36,1);
+    }
+    .deck-card.d1 { top:2px; background:var(--cream); }
+    .deck-card.d2 { top:12px; }
+    .deck-sleeve {
+      position:absolute; left:0; right:0; bottom:0; height:62px; border-radius:14px;
+      background:linear-gradient(160deg, var(--sky) 0%, var(--navy) 100%);
+      border-top:1.5px solid rgba(255,255,255,0.8);
+      box-shadow:0 14px 28px rgba(20,34,68,0.16);
+      display:flex; align-items:center; justify-content:space-between; padding:0 14px;
+      color:#FFF; font-size:10px; font-weight:700; letter-spacing:.06em;
+    }
+    .deck-sleeve i { width:8px; height:8px; border-radius:50%; background:var(--lime); }
+    .srv-bezel:hover .deck-card.d1 { transform:translateY(-13px) rotate(-3deg); }
+    .srv-bezel:hover .deck-card.d2 { transform:translateY(-6px) rotate(2deg); }
+
+    /* 07: Isometric Sunlit Home Pavilion */
+    .home-roof { transition:transform .48s cubic-bezier(.22,1,.36,1); }
+    .home-glow { transition:opacity .4s ease; opacity:.35; }
+    .srv-bezel:hover .home-roof { transform:translateY(-7px); }
+    .srv-bezel:hover .home-glow { opacity:.95; }
+
+    /* Lower ~40% Editorial Copy Stack */
+    .srv-body {
+      padding:12px 22px 22px;
+      display:flex; flex-direction:column; flex:1;
+    }
+    .srv-bezel.span-3 .srv-body { padding:10px 18px 20px; }
+    .srv-idx {
+      display:inline-block; align-self:flex-start;
+      font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size:10.5px; font-weight:700; letter-spacing:.12em;
+      padding:3px 9px; border-radius:999px;
+      background:#EEF4FA;
+      border:1px solid rgba(50, 78, 144, 0.14);
+      color:var(--navy); margin-bottom:9px;
+      transition:background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .srv-bezel:hover .srv-idx { background:var(--lime); border-color:var(--lime); color:var(--ink); }
+    .srv-card h3 {
+      font-size:18.5px; font-weight:700; line-height:1.25; letter-spacing:-.015em;
+      color:var(--ink); margin-bottom:10px;
+    }
+    .srv-bezel.span-3 .srv-card h3 { font-size:16.5px; }
+    .srv-rule {
+      width:26px; height:2px; background:var(--sky);
+      border-radius:2px;
+      margin-bottom:11px;
+      transition:width .32s cubic-bezier(.22,1,.36,1), background .32s ease;
+    }
+    .srv-bezel:hover .srv-rule { width:48px; background:var(--lime); }
+    .srv-card p {
+      font-size:13px; line-height:1.6; color:#4A5D80;
+    }
+
+    /* ==========================================================================
+       OUR AREAS OF EXPERTISE SECTION — Clean Light Fanned Glass Cards (#F7F9FC)
+       ========================================================================== */
+    .exp-sec {
+      position:relative;
+      padding:36px 4.5% 110px;
+      background:#F7F9FC;
+      color:var(--ink);
+    }
+    .exp-inner { max-width:1280px; margin:0 auto; }
+
+    /* From Uiverse.io by codebykay101 - https://uiverse.io/codebykay101/ugly-lion-23
+       MIT License, Copyright (c) codebykay101 (CodeByKay) */
+    .exp-fan {
+      position:relative; display:flex; justify-content:center; align-items:center;
+      flex-wrap:wrap; padding:26px 0 12px;
+    }
+    .exp-fan .exp-glass {
+      position:relative; width:178px; height:210px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(234,243,250,0.72));
+      border:1px solid rgba(50, 78, 144, 0.14);
+      box-shadow:0 20px 40px rgba(20, 34, 68, 0.08);
+      display:flex; justify-content:center; align-items:center;
+      transition:0.5s cubic-bezier(.22,1,.36,1);
+      border-radius:16px;
+      margin:0 -26px;
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      transform:rotate(calc(var(--r) * 1deg));
+      overflow:hidden; text-decoration:none;
+    }
+    .exp-fan:hover .exp-glass {
+      transform:rotate(0deg);
+      margin:0 8px;
+    }
+    .exp-fan .exp-glass:hover {
+      border-color:rgba(83, 162, 199, 0.55);
+      box-shadow:0 24px 48px rgba(20, 34, 68, 0.14);
+      transform:translateY(-6px) rotate(0deg);
+    }
+    .exp-fan .exp-glass::before {
+      content:attr(data-text);
+      position:absolute; bottom:0; left:0; right:0; height:44px;
+      background:rgba(255, 255, 255, 0.85);
+      border-top:1px solid rgba(50, 78, 144, 0.09);
+      display:flex; justify-content:center; align-items:center;
+      color:var(--ink); font-size:12px; font-weight:700; letter-spacing:.01em;
+      transition:background .25s ease;
+    }
+    .exp-fan .exp-glass:hover::before { background:var(--lime); }
+    .exp-fan .exp-glass svg {
+      width:44px; height:44px; stroke:var(--navy); fill:none; stroke-width:1.8;
+      margin-bottom:26px; transition:transform .35s ease, stroke .35s ease;
+    }
+    .exp-fan .exp-glass:hover svg { stroke:var(--sky); transform:scale(1.1); }
+
+    /* ==========================================================================
+       HELP SEARCH BAR — Neumorphic Inset Input (#F7F9FC)
+       From Uiverse.io by coslac - https://uiverse.io/coslac/silly-grasshopper-20
+       MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati), coslac (Lucas Lacerda)
+       ========================================================================== */
+    .help-sec {
+      padding:28px 4.5% 44px;
+      background:#F7F9FC;
+    }
+    .help-neu-box {
+      max-width:680px; margin:0 auto;
+      display:flex; align-items:center;
+      border-radius:1rem;
+      background:linear-gradient(173deg, #FFFFFF 0%, #E7EEF7 100%);
+      box-shadow:10px 10px 24px rgba(20, 34, 68, 0.08), -10px -10px 24px #FFFFFF;
+      padding:0.35rem; gap:0.4rem;
+    }
+    .help-neu-box input {
+      border-radius:0.8rem;
+      background:#EFF4FA;
+      box-shadow:
+        inset 5px 5px 10px rgba(20, 34, 68, 0.08),
+        inset -5px -5px 10px #FFFFFF,
+        0 0 80px rgba(207, 214, 97, 0);
+      width:100%; flex:1;
+      padding:0.95rem 1.15rem;
+      border:1px solid transparent;
+      font-family:inherit; font-size:14px; font-weight:500;
+      color:var(--ink);
+      transition:all 0.2s ease-in-out;
+    }
+    .help-neu-box input::placeholder { color:#6A7CA0; }
+    .help-neu-box input:focus {
+      border:1px solid var(--lime);
+      outline:none;
+      background:#FFFFFF;
+      box-shadow:
+        inset 0 0 10px rgba(207, 214, 97, 0.45),
+        inset 0 0 10px rgba(83, 162, 199, 0.25),
+        0 0 42px rgba(207, 214, 97, 0.45);
+    }
+    .help-neu-btn {
+      flex:none; height:48px; padding:0 24px; border-radius:0.8rem; border:none;
+      background:var(--lime); color:var(--ink);
+      font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+      box-shadow:0 6px 16px rgba(20, 34, 68, 0.10);
+      transition:background .2s ease, transform .2s ease;
+    }
+    .help-neu-btn:hover { background:var(--cream); transform:translateY(-1px); }
+    @media (max-width:500px) {
+      .help-neu-box { flex-direction:column; }
+      .help-neu-box input, .help-neu-btn { width:100%; }
+    }
+
+    /* ==========================================================================
+       FEATURE 114 — Split Feature Section with Dual Vertical Carousels
+       ("Tell us what needs care." — Cards Matched to OUR SERVICES Design Type
+        + Full Bottom Bar + Trusted Across South Australia Dual Marquee)
+       ========================================================================== */
+    .care-sec {
+      padding:28px 4.5% 48px;
+      background:#F7F9FC;
+      color:var(--ink);
+    }
+    .care-shell {
+      max-width:1280px; margin:0 auto;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.10);
+      border-radius:32px;
+      box-shadow:0 22px 56px rgba(20, 34, 68, 0.06);
+      padding:44px 48px 34px;
+      overflow:hidden;
+    }
+    .care-top-grid {
+      display:grid; grid-template-columns:0.92fr 1.18fr; gap:44px; align-items:center;
+    }
+    .care-left { display:flex; flex-direction:column; align-items:flex-start; }
+    .care-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 14px; border-radius:999px;
+      background:rgba(207, 214, 97, 0.22);
+      border:1px solid rgba(207, 214, 97, 0.65);
+      font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--ink); margin-bottom:18px;
+    }
+    .care-badge i {
+      width:7px; height:7px; border-radius:50%; background:var(--navy);
+    }
+    .care-title {
+      font-size:clamp(32px, 4vw, 48px); line-height:1.06; font-weight:800;
+      letter-spacing:-.03em; color:var(--ink); margin-bottom:16px;
+    }
+    .care-title span {
+      color:var(--navy);
+      background:linear-gradient(120deg, var(--navy) 0%, var(--sky) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .care-sub {
+      font-size:14.5px; line-height:1.66; color:#4A5D80; max-width:44ch;
+    }
+
+    /* Right Column: Dual Counter-Scrolling Vertical Carousels — Exact OUR SERVICES Card Type */
+    .care-vcols {
+      position:relative; height:500px;
+      display:grid; grid-template-columns:1fr 1fr; gap:18px;
+      overflow:hidden; padding:0 6px;
+      -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+      mask-image:linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+    }
+    .care-vcol { overflow:hidden; position:relative; padding:4px 2px; }
+    .care-vtrack {
+      display:flex; flex-direction:column; gap:18px;
+      will-change:transform;
+    }
+    .care-vtrack.up { animation:careScrollUp 30s linear infinite; }
+    .care-vtrack.down { animation:careScrollDown 34s linear infinite; }
+    .care-vcols:hover .care-vtrack { animation-play-state:paused; }
+
+    @keyframes careScrollUp {
+      0% { transform:translateY(0); }
+      100% { transform:translateY(calc(-50% - 9px)); }
+    }
+    @keyframes careScrollDown {
+      0% { transform:translateY(calc(-50% - 9px)); }
+      100% { transform:translateY(0); }
+    }
+
+    /* Exact OUR SERVICES Card Architecture (.srv-bezel + .srv-stage + .srv-body) */
+    .care-vcard {
+      display:flex; flex-direction:column;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.09);
+      border-radius:24px;
+      box-shadow:0 12px 32px rgba(20, 34, 68, 0.06);
+      text-decoration:none; color:var(--ink);
+      overflow:hidden;
+      transition:border-color .28s ease, box-shadow .28s ease, transform .28s cubic-bezier(.22,1,.36,1);
+    }
+    .care-vcard:hover {
+      border-color:rgba(83, 162, 199, 0.5);
+      box-shadow:0 22px 46px rgba(20, 34, 68, 0.12);
+      transform:translateY(-4px);
+    }
+    .care-vstage {
+      position:relative; height:146px;
+      background:#EAF3FA;
+      overflow:hidden;
+    }
+    .care-vstage::after {
+      content:""; position:absolute; left:0; right:0; bottom:0; height:42px; z-index:2; pointer-events:none;
+      background:linear-gradient(180deg, transparent 0%, #FFFFFF 100%);
+    }
+    .care-vstage video {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .care-vcard:hover .care-vstage video { transform:scale(1.06); }
+    .care-vgo {
+      position:absolute; top:11px; right:11px; z-index:3;
+      width:28px; height:28px; border-radius:50%;
+      background:rgba(255, 255, 255, 0.86);
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      border:1px solid rgba(50, 78, 144, 0.12);
+      color:var(--navy); display:grid; place-items:center;
+      font-size:12.5px; font-weight:700;
+      transition:background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    .care-vcard:hover .care-vgo {
+      background:var(--lime); border-color:var(--lime); color:var(--ink);
+      transform:translate(2px, -2px);
+    }
+    .care-vbody {
+      position:relative; z-index:3;
+      padding:6px 18px 18px;
+      display:flex; flex-direction:column;
+    }
+    .care-vbody h3 {
+      font-size:16px; font-weight:700; line-height:1.25; letter-spacing:-.015em;
+      color:var(--ink); margin-bottom:7px;
+      transition:color .25s ease;
+    }
+    .care-vcard:hover .care-vbody h3 { color:var(--navy); }
+    .care-vrule {
+      width:24px; height:2px; background:var(--sky); border-radius:2px;
+      margin-bottom:8px;
+      transition:width .32s cubic-bezier(.22,1,.36,1), background .32s ease;
+    }
+    .care-vcard:hover .care-vrule { width:44px; background:var(--lime); }
+    .care-vbody p {
+      font-size:12.5px; line-height:1.56; color:#546789;
+    }
+
+    /* Full-Width Bottom Action & Trust Pill Footer Bar (Matches Screenshot Bottom Row) */
+    .care-foot {
+      margin-top:30px; padding-top:24px;
+      border-top:1px solid rgba(50, 78, 144, 0.10);
+      display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    }
+    .care-actions {
+      display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    }
+    .care-phone {
+      display:inline-flex; align-items:center; gap:10px;
+      padding:7px 18px 7px 9px; border-radius:999px;
+      background:#F4F7FC; border:1px solid rgba(50, 78, 144, 0.12);
+      text-decoration:none; color:var(--ink);
+      transition:border-color .22s ease, background .22s ease, transform .22s ease;
+    }
+    .care-phone:hover { background:#FFFFFF; border-color:var(--sky); transform:translateY(-2px); }
+    .care-phone-ico {
+      width:36px; height:36px; border-radius:50%;
+      background:rgba(207, 214, 97, 0.28); border:1px solid rgba(207, 214, 97, 0.7);
+      color:var(--ink); display:grid; place-items:center; flex:none;
+    }
+    .care-phone-ico svg { width:15px; height:15px; }
+    .care-phone small {
+      display:block; font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      color:#64789B; line-height:1.15;
+    }
+    .care-phone strong { display:block; font-size:13.5px; font-weight:800; color:var(--ink); }
+
+    .care-trust-pills {
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    }
+    .care-tpill {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:8px 14px; border-radius:999px;
+      background:#F6F9FD;
+      border:1px solid rgba(50, 78, 144, 0.11);
+      font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap;
+    }
+    .care-tpill i {
+      width:16px; height:16px; border-radius:50%;
+      background:rgba(207, 214, 97, 0.35); color:var(--navy);
+      display:grid; place-items:center; font-style:normal; font-size:10px; font-weight:900;
+    }
+
+    /* TRUSTED ACROSS SOUTH AUSTRALIA — illuminated ADL proof beam */
+    .trust-mq-sec {
+      --beam:#cfd661;
+      position:relative; isolation:isolate;
+      min-height:330px; padding:42px clamp(24px,5.4vw,82px);
+      display:flex; align-items:center;
+      color:#172653; background:#f8f9fb; overflow:hidden;
+    }
+    .trust-mq-sec::before {
+      content:""; position:absolute; z-index:-1; pointer-events:none;
+      width:58%; height:220px; left:28%; top:50%; transform:translateY(-50%);
+      background:radial-gradient(ellipse at 5% 50%,rgba(207,214,97,.4) 0%,rgba(135,179,202,.23) 22%,rgba(56,101,170,.12) 48%,transparent 76%);
+      filter:blur(32px);
+    }
+    .trust-mq-sec::after {
+      content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+      opacity:.5;
+      background-image:linear-gradient(rgba(23,38,83,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(23,38,83,.075) 1px,transparent 1px);
+      background-size:138px 138px;
+      mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    }
+    .trust-mq-meta { position:absolute; top:34px; right:clamp(24px,5.4vw,82px); display:grid; gap:3px; text-align:right; color:#617294; font-size:11px; line-height:1.3; }
+    .trust-mq-meta strong { color:#172653; font-size:12px; font-weight:800; }
+    .trust-mq-composition { position:relative; z-index:1; width:min(1100px,100%); margin:32px auto 0; display:grid; grid-template-columns:auto 2px minmax(0,1fr); align-items:center; }
+    .trust-mq-intro { height:82px; padding:0 clamp(18px,3vw,42px); display:flex; align-items:center; gap:18px; white-space:nowrap; border:1px solid rgba(34,52,102,.62); border-radius:999px 0 0 999px; background:rgba(248,249,251,.78); color:#172653; font-size:clamp(20px,3.1vw,38px); font-weight:450; letter-spacing:-.045em; box-shadow:0 8px 30px rgba(25,43,88,.08); }
+    .trust-mq-plus { color:#5778b7; font-weight:350; font-size:1.2em; line-height:1; }
+    .trust-mq-beam { position:relative; z-index:2; height:80px; width:2px; background:#fff; box-shadow:0 0 5px 2px #fff,0 0 15px 5px rgba(207,214,97,.95),0 0 40px 14px rgba(88,130,190,.62); }
+    .trust-mq-text-window { min-width:0; overflow:hidden; padding:12px 0 14px 30px; }
+    .trust-mq-lbl {
+      margin:0; color:#172653; font-size:clamp(25px,4.4vw,54px); font-weight:500; letter-spacing:-.055em; line-height:1.08; white-space:nowrap; text-shadow:0 1px 24px rgba(25,48,99,.1);
+    }
+    .adl-matrix-strip {
+      display:flex; align-items:center; gap:30px;
+      width:max-content; padding:18px 0 24px;
+      animation:adlProofMarquee 40s linear infinite;
+      will-change:transform;
+    }
+    .adl-mword {
+      flex:none; display:inline-flex; align-items:center; gap:10px;
+      min-height:36px; padding:0 20px 0 0; position:relative;
+      background:transparent; border:0; border-right:1px solid rgba(34,52,102,.2); box-shadow:none;
+      font-size:clamp(15px,1.8vw,22px); font-weight:550; letter-spacing:-.025em;
+      text-transform:none; color:#30436e; white-space:nowrap; text-shadow:0 1px 20px rgba(59,103,175,.12);
+    }
+    .adl-mword::before {
+      content:""; flex:none; width:6px; height:6px; display:block;
+      border-radius:50%; background:var(--beam);
+      box-shadow:0 0 8px rgba(177,192,44,.9),0 0 23px rgba(166,181,40,.58);
+    }
+    .adl-matrix-track { overflow:hidden; width:100%; }
+    .adl-matrix-track:hover .adl-matrix-strip,
+    .adl-matrix-track:focus-within .adl-matrix-strip { animation-play-state:paused; }
+    @keyframes adlProofMarquee {
+      to { transform:translateX(-50%); }
+    }
+    @media (max-width:700px) {
+      .trust-mq-sec { min-height:300px; padding:36px 20px; }
+      .trust-mq-meta { top:22px; right:20px; font-size:9px; }
+      .trust-mq-composition { margin-top:34px; }
+      .trust-mq-intro { height:66px; padding:0 18px; gap:10px; font-size:20px; }
+      .trust-mq-beam { height:64px; }
+      .trust-mq-text-window { padding-left:20px; }
+      .trust-mq-lbl { font-size:clamp(22px,6vw,36px); }
+      .adl-matrix-strip { gap:20px; animation-duration:34s; }
+      .adl-mword { font-size:15px; }
+      .trust-mq-sec::after { background-size:90px 90px; }
+    }
+    @media (max-width:420px) {
+      .trust-mq-composition { grid-template-columns:1fr; gap:0; }
+      .trust-mq-intro { width:max-content; height:50px; border-radius:999px 999px 0 0; }
+      .trust-mq-beam { width:100%; height:2px; box-shadow:0 0 5px 2px #fff,0 0 15px 5px rgba(207,214,97,.95),0 0 40px 14px rgba(88,130,190,.62); }
+      .trust-mq-text-window { padding:14px 0 8px; }
+      .trust-mq-lbl { white-space:normal; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .adl-matrix-track { overflow-x:auto; scrollbar-width:thin; }
+      .adl-matrix-strip { animation:none; width:max-content; }
+    }
+
+    /* ==========================================================================
+       SAFETY & TRUST · WE ARE SPECIALISTS IN · CLIENT TESTIMONIALS
+       Specialist Cards Adapted From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/spicy-rat-83
+       MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+       ========================================================================== */
+    .trust-spec-sec {
+      padding:36px 4.5% 110px;
+      background:#F7F9FC;
+      color:var(--ink);
+    }
+    .ts-inner { max-width:1280px; margin:0 auto; }
+
+    /* Centered Editorial Rule + Uppercase Sub-Headings (Matching Reference) */
+    .ts-line-hd {
+      display:flex; align-items:center; justify-content:center; gap:18px;
+      max-width:560px; margin:0 auto 24px;
+      font-size:11.5px; font-weight:800; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--ink); text-align:center; white-space:nowrap;
+    }
+    .ts-line-hd::before, .ts-line-hd::after {
+      content:""; flex:1; height:1px; background:rgba(50, 78, 144, 0.22);
+    }
+
+    /* 1. SAFETY & TRUST Pills */
+    .ts-chips {
+      display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px;
+      margin-bottom:64px;
+    }
+    .ts-chip {
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:9px 22px; border-radius:999px;
+      background:#FFFFFF;
+      border:1.4px solid var(--navy);
+      font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--ink);
+      box-shadow:0 6px 16px rgba(20, 34, 68, 0.05);
+      transition:background .22s ease, border-color .22s ease, transform .22s ease;
+    }
+    .ts-chip:hover {
+      background:var(--lime); border-color:var(--ink); transform:translateY(-2px);
+    }
+
+    /* 2. WE ARE SPECIALISTS IN — 4 Uiverse.io spicy-rat-83 Cards in ADL Brand Colors */
+    .sp-rat-grid {
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px;
+      margin-bottom:76px;
+    }
+    .sp-rat-card {
+      width:100%; min-height:292px;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.12);
+      position:relative;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:36px 24px 38px;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 28px rgba(20, 34, 68, 0.06);
+      transition:all 0.5s ease-in-out;
+      text-align:center;
+    }
+    .sp-rat-border {
+      position:absolute; inset:0;
+      border:1.5px solid var(--sky);
+      border-radius:12px;
+      opacity:0;
+      transform:rotate(10deg);
+      transition:all 0.5s ease-in-out;
+      pointer-events:none;
+    }
+    .sp-rat-content {
+      position:relative; z-index:2;
+      display:flex; flex-direction:column; align-items:center;
+      transition:all 0.5s ease-in-out;
+    }
+
+    /* Animated Expanding Icon + Number-Wordmark Reveal (.logo -> .logo1 + .logo2 + .trail) */
+    .sp-rat-logo {
+      height:38px; width:38px;
+      position:relative;
+      overflow:hidden;
+      margin:0 auto 14px;
+      transition:width 0.85s ease-in-out;
+    }
+    .sp-rat-logo1 {
+      width:38px; height:38px;
+      position:absolute; left:0; top:0;
+      display:grid; place-items:center;
+      color:var(--navy);
+      background:#EEF4FA;
+      border-radius:10px;
+    }
+    .sp-rat-logo1 svg {
+      width:22px; height:22px; stroke:var(--navy); fill:none; stroke-width:2;
+    }
+    .sp-rat-logo2 {
+      height:38px;
+      position:absolute; left:46px; top:0;
+      display:flex; align-items:center;
+      font-size:12.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--navy); white-space:nowrap;
+    }
+    .sp-rat-trail {
+      position:absolute; right:0; top:0;
+      height:100%; width:100%;
+      opacity:0; pointer-events:none;
+    }
+
+    .sp-rat-card h3 {
+      font-size:18px; font-weight:700; line-height:1.25; letter-spacing:-.015em;
+      color:var(--ink); margin-bottom:10px;
+    }
+    .sp-rat-card p {
+      font-size:12.5px; line-height:1.58;
+      color:#4A5D80;
+      max-width:28ch;
+    }
+    .sp-rat-subtag {
+      margin-top:10px;
+      color:var(--sky);
+      font-size:9.5px; font-weight:700; text-transform:uppercase;
+      opacity:0; letter-spacing:0px;
+      transition:all 0.5s ease-in-out 0.25s;
+    }
+    .sp-rat-bottom {
+      position:absolute; left:50%; bottom:6px; z-index:3;
+      transform:translateX(-50%);
+      font-size:8px; font-weight:800; text-transform:uppercase;
+      padding:0 8px 0 11px;
+      color:var(--navy);
+      background:#FFFFFF;
+      opacity:0;
+      letter-spacing:7px;
+      white-space:nowrap;
+      transition:all 0.5s ease-in-out;
+    }
+
+    /* Exact spicy-rat-83 Hover Choreography */
+    .sp-rat-card:hover {
+      border-radius:4px;
+      transform:scale(1.045);
+      box-shadow:0 26px 54px rgba(20, 34, 68, 0.24);
+      z-index:4;
+    }
+    .sp-rat-card:hover .sp-rat-logo {
+      width:168px;
+      animation:spRatCursor 0.9s ease-in-out;
+    }
+    .sp-rat-card:hover .sp-rat-border {
+      inset:13px;
+      opacity:1;
+      transform:rotate(0deg);
+    }
+    .sp-rat-card:hover .sp-rat-bottom {
+      letter-spacing:3px;
+      opacity:1;
+      transform:translateX(-50%);
+    }
+    .sp-rat-card:hover .sp-rat-subtag {
+      opacity:1;
+      letter-spacing:4px;
+    }
+    .sp-rat-card:hover .sp-rat-trail {
+      animation:spRatTrail 0.9s ease-in-out;
+    }
+
+    @keyframes spRatCursor {
+      0%   { border-right:1.5px solid transparent; }
+      12%  { border-right:1.5px solid var(--lime); }
+      82%  { border-right:1.5px solid var(--lime); }
+      100% { border-right:1.5px solid transparent; }
+    }
+    @keyframes spRatTrail {
+      0%   { background:linear-gradient(90deg, rgba(207, 214, 97, 0) 90%, rgba(207, 214, 97, 0.85) 100%); opacity:0; }
+      30%  { background:linear-gradient(90deg, rgba(207, 214, 97, 0) 68%, rgba(207, 214, 97, 0.85) 100%); opacity:1; }
+      70%  { background:linear-gradient(90deg, rgba(207, 214, 97, 0) 68%, rgba(207, 214, 97, 0.85) 100%); opacity:1; }
+      95%  { background:linear-gradient(90deg, rgba(207, 214, 97, 0) 90%, rgba(207, 214, 97, 0.85) 100%); opacity:0; }
+    }
+
+    /* 3. CLIENT TESTIMONIALS — Staggered 3-Card Showcase */
+    .ts-dawn-wrap {
+      margin-top:24px;
+      padding:48px 36px 40px;
+      border-radius:26px;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.10);
+      box-shadow:0 12px 34px rgba(20, 34, 68, 0.04);
+      text-align:center;
+    }
+    .ts-dawn-wrap h2 {
+      font-size:clamp(28px, 3.2vw, 38px);
+      font-weight:700;
+      letter-spacing:-0.025em;
+      color:var(--ink);
+      margin-bottom:10px;
+    }
+    .ts-dawn-intro {
+      font-size:14px;
+      color:#4A5D80;
+      max-width:52ch;
+      margin:0 auto 40px;
+      line-height:1.6;
+    }
+    .ts-dawn-grid {
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:22px;
+      text-align:left;
+      align-items:start;
+      margin-bottom:44px;
+    }
+    .ts-dawn-card {
+      padding:28px 26px 24px;
+      border-radius:16px;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.08);
+      box-shadow:0 16px 40px rgba(20, 34, 68, 0.06);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:20px;
+      transition:transform .24s ease, box-shadow .24s ease;
+    }
+    .ts-dawn-card:nth-child(2) {
+      transform:translateY(22px);
+    }
+    .ts-dawn-card:hover {
+      box-shadow:0 20px 48px rgba(20, 34, 68, 0.10);
+    }
+    .ts-dawn-stars {
+      color:#F59E0B;
+      font-size:13px;
+      letter-spacing:2px;
+      margin-bottom:10px;
+    }
+    .ts-dawn-card blockquote {
+      margin:0;
+      font-size:13.5px;
+      line-height:1.65;
+      color:#4A5D80;
+    }
+    .ts-dawn-author {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .ts-dawn-avatar {
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:#EEF4FA;
+      color:var(--navy);
+      font-size:11px;
+      font-weight:700;
+      display:grid;
+      place-items:center;
+      flex:none;
+    }
+    .ts-dawn-author strong {
+      display:block;
+      font-size:13px;
+      font-weight:700;
+      color:var(--ink);
+    }
+    .ts-dawn-author span {
+      display:block;
+      font-size:11px;
+      color:#5D7094;
+    }
+    .ts-dawn-controls {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding-top:8px;
+    }
+    .ts-ctrl-btn {
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      border:1px solid rgba(50, 78, 144, 0.25);
+      background:#FFFFFF;
+      color:var(--navy);
+      font-size:15px;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition:background .2s, color .2s, transform .2s;
+    }
+    .ts-ctrl-btn.is-primary {
+      background:var(--navy);
+      border-color:var(--navy);
+      color:#FFFFFF;
+    }
+    .ts-ctrl-btn:hover { transform:translateY(-1px); }
+    .ts-ctrl-bars {
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .ts-ctrl-bar {
+      width:22px;
+      height:3px;
+      border-radius:999px;
+      background:rgba(50, 78, 144, 0.16);
+    }
+    .ts-ctrl-bar.is-on {
+      background:var(--navy);
+    }
+    @media (max-width:900px) {
+      .ts-dawn-grid { grid-template-columns:1fr; }
+      .ts-dawn-card:nth-child(2) { transform:none; }
+      .ts-dawn-wrap { padding:32px 20px; }
+    }
+
+    /* 4. HOW IT WORKS — 3-Step Wavy Process */
+    .av-how-wrap {
+      margin-top:76px;
+      padding:clamp(40px, 5vw, 60px) clamp(24px, 4vw, 48px);
+      border-radius:26px;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.08);
+      box-shadow:0 16px 44px rgba(20, 34, 68, 0.05);
+      text-align:center;
+      overflow:hidden;
+    }
+    .av-how-head {
+      display:block;
+      margin-bottom:44px;
+    }
+    .av-how-head h2 {
+      font-size:clamp(26px, 3vw, 36px);
+      font-weight:700;
+      letter-spacing:-.025em;
+      color:var(--ink);
+      margin-bottom:10px;
+    }
+    .av-how-head p {
+      font-size:14px;
+      line-height:1.6;
+      color:#4B5563;
+      max-width:48ch;
+      margin:0 auto 22px;
+    }
+    .av-how-cta {
+      display:inline-flex;
+      align-items:center;
+      height:40px;
+      padding:0 22px;
+      border-radius:999px;
+      background:var(--navy);
+      color:#FFFFFF;
+      font-size:12.5px;
+      font-weight:600;
+      text-decoration:none;
+      box-shadow:0 8px 20px rgba(50, 78, 144, 0.22);
+      transition:transform .2s, background .2s;
+    }
+    .av-how-cta:hover { background:var(--ink); transform:translateY(-2px); }
+    .av-wave-stage {
+      position:relative;
+      max-width:1040px;
+      margin:0 auto;
+      padding:20px 0 10px;
+    }
+    .av-wave-svg {
+      position:absolute;
+      left:0;
+      right:0;
+      top:12px;
+      width:100%;
+      height:70px;
+      pointer-events:none;
+      z-index:0;
+    }
+    .av-process-grid {
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:28px;
+      text-align:left;
+      background:transparent;
+      border:0;
+      box-shadow:none;
+      padding:0;
+    }
+    .av-process-grid::before { display:none; }
+    .av-step-card {
+      position:relative;
+      padding:12px 8px;
+    }
+    .av-step-card:nth-child(2) { margin-top:28px; }
+    .av-step-bg-num {
+      position:absolute;
+      top:-10px;
+      right:16px;
+      font-size:84px;
+      font-weight:800;
+      line-height:1;
+      color:rgba(20, 34, 68, 0.05);
+      pointer-events:none;
+      user-select:none;
+    }
+    .av-step-ico {
+      width:46px;
+      height:46px;
+      border-radius:12px;
+      background:#FFFFFF;
+      border:1px solid #E5E7EB;
+      box-shadow:0 10px 24px rgba(50, 78, 144, 0.12);
+      color:var(--navy);
+      display:grid;
+      place-items:center;
+      margin-bottom:20px;
+    }
+    .av-step-ico svg { width:20px; height:20px; }
+    .av-step-card h3 {
+      font-size:16px;
+      font-weight:700;
+      color:var(--ink);
+      margin-bottom:8px;
+    }
+    .av-step-card p {
+      font-size:13px;
+      line-height:1.6;
+      color:#4B5563;
+    }
+    @media (max-width:860px) {
+      .av-wave-svg { display:none; }
+      .av-process-grid { grid-template-columns:1fr; }
+      .av-step-card:nth-child(2) { margin-top:0; }
+    }
+
+    /* Closing Conversion Card — Bindplane-inspired Clean White + Subtle Grid */
+    .av-cta-band {
+      margin-top:64px;
+      position:relative;
+      overflow:hidden;
+      padding:clamp(44px, 6vw, 68px) clamp(24px, 4vw, 56px);
+      border-radius:24px;
+      background:#FFFFFF;
+      border:1px solid #E5E7EB;
+      box-shadow:0 16px 44px rgba(20, 34, 68, 0.06);
+      text-align:center;
+    }
+    .av-cta-band::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(to right, rgba(50, 78, 144, 0.05) 1px, transparent 1px),
+                       linear-gradient(to bottom, rgba(50, 78, 144, 0.05) 1px, transparent 1px);
+      background-size:32px 32px;
+      -webkit-mask-image:radial-gradient(circle at 50% 45%, #000 10%, transparent 72%);
+      mask-image:radial-gradient(circle at 50% 45%, #000 10%, transparent 72%);
+      pointer-events:none;
+    }
+    .av-cta-squircle {
+      position:relative;
+      z-index:1;
+      width:56px;
+      height:56px;
+      margin:0 auto 20px;
+      border-radius:16px;
+      background:#FFFFFF;
+      border:1px solid #E5E7EB;
+      box-shadow:0 8px 24px rgba(50, 78, 144, 0.12);
+      display:grid;
+      place-items:center;
+    }
+    .av-cta-squircle img { width:34px; height:34px; object-fit:contain; }
+    .av-cta-band h2 {
+      position:relative;
+      z-index:1;
+      font-size:clamp(26px, 3vw, 36px);
+      font-weight:700;
+      letter-spacing:-.025em;
+      color:var(--ink);
+      max-width:22ch;
+      margin:0 auto 10px;
+      line-height:1.15;
+    }
+    .av-cta-band p {
+      position:relative;
+      z-index:1;
+      font-size:14.5px;
+      color:#4B5563;
+      max-width:46ch;
+      margin:0 auto 26px;
+    }
+    .av-cta-actions {
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:12px;
+    }
+
+    /* Clean Light-Mode SaaS Footer (Dorik / Dreamflow inspired) */
+    .av-footer {
+      width:100vw;
+      margin-left:calc(50% - 50vw);
+      margin-top:84px;
+      padding:80px clamp(24px, 5vw, 72px) 24px;
+      background:#EEF4FA;
+      border-top:1px solid #E5E7EB;
+      color:var(--ink);
+      overflow:hidden;
+    }
+    .av-footer-inner {
+      width:100%;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .av-footer-grid {
+      display:grid;
+      grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr;
+      gap:32px;
+      padding-bottom:40px;
+      border-bottom:1px solid rgba(50, 78, 144, 0.12);
+    }
+    .av-footer-brand strong {
+      display:block;
+      font-size:18px;
+      font-weight:700;
+      color:var(--ink);
+      margin-bottom:8px;
+    }
+    .av-footer-brand p {
+      font-size:13px;
+      line-height:1.6;
+      color:#4B5563;
+      max-width:30ch;
+      margin-bottom:16px;
+    }
+    .av-footer-badges-col {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:flex-start;
+    }
+    .av-footer-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border-radius:10px;
+      background:#FFFFFF;
+      border:1px solid #E5E7EB;
+      font-size:11.5px;
+      font-weight:600;
+      color:var(--ink);
+    }
+    .av-footer-dot {
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#22C55E;
+    }
+    .av-footer-col h5 {
+      font-size:11.5px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--navy);
+      margin-bottom:14px;
+    }
+    .av-footer-col a {
+      display:block;
+      font-size:13px;
+      color:#4B5563;
+      text-decoration:none;
+      padding:4px 0;
+      transition:color .18s;
+    }
+    .av-footer-col a:hover { color:var(--navy); }
+    .av-footer-form {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-top:8px;
+    }
+    .av-footer-input {
+      flex:1;
+      height:40px;
+      padding:0 14px;
+      border-radius:10px;
+      border:1px solid #D1D5DB;
+      background:#FFFFFF;
+      color:var(--ink);
+      font-family:inherit;
+      font-size:12.5px;
+      outline:none;
+    }
+    .av-footer-input:focus { border-color:var(--navy); }
+    .av-footer-submit {
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      border:0;
+      background:var(--navy);
+      color:#FFFFFF;
+      font-size:15px;
+      cursor:pointer;
+      flex:none;
+      transition:background .18s;
+    }
+    .av-footer-submit:hover { background:var(--ink); }
+    .av-footer-bottom {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding-top:20px;
+      font-size:12px;
+      color:#6B7280;
+    }
+    .av-footer-bottom a { color:#4B5563; text-decoration:none; }
+    .av-footer-bottom a:hover { color:var(--navy); }
+    @media (max-width:900px) {
+      .av-footer-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:1080px) {
+      .sp-rat-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width:560px) {
+      .sp-rat-grid { grid-template-columns:1fr; }
+    }
+
+    @media (max-width:1040px) {
+      .srv-bezel, .srv-bezel.span-3 { grid-column:span 6; }
+    }
+    @media (max-width:980px) {
+      .care-shell { padding:32px 24px; }
+      .care-top-grid { grid-template-columns:1fr; gap:28px; }
+      .care-vcols { height:410px; }
+    }
+    @media (max-width:900px) { .split-wrap, .exp-split { grid-template-columns:1fr; } .exp-stage { min-height:340px; } }
+    @media (max-width:640px) {
+      .srv-bezel, .srv-bezel.span-3 { grid-column:span 12; }
+      .care-vcols { grid-template-columns:1fr; height:380px; }
+      .care-vcol.col-b { display:none; }
+    }
+    @media (max-width:900px) {
+      header.top-center { top:12px; height:auto; min-height:58px; padding:0 14px; }
+      .pill-dock { min-height:58px; height:auto; flex-wrap:wrap; justify-content:space-between; gap:0 10px; padding:8px 12px; border-radius:18px; }
+      .pd-logo { width:34px; height:34px; margin:0 auto 0 0; }
+      .pd-link { height:34px; font-size:9px; padding:0 7px; letter-spacing:.025em; }
+      .pd-cta { height:34px; margin-left:auto; font-size:10px; border-radius:12px; }
+      .pd-cta span.txt { padding:0 8px 0 11px; }
+      .pd-cta .chev-mini { width:27px; }
+    }
+    @media (max-width:560px) {
+      header.top-center { top:10px; padding:0 10px; }
+      .pill-dock { justify-content:space-between; column-gap:4px; padding:7px 9px; }
+      .pd-logo { margin:0 5px 0 0; }
+      .pd-link { font-size:8px; letter-spacing:0; padding:0 5px; }
+      .pd-cta { margin-left:4px; }
+    }
+    @media (max-width:380px) { .pill-dock { gap:0 2px; padding-left:6px; padding-right:6px; } .pd-logo { width:30px; height:30px; margin-right:2px; } .pd-link { font-size:7px; padding:0 3px; } .pd-cta { height:31px; font-size:9px; } .pd-cta .chev-mini { width:23px; } }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .srv-bezel { opacity:1; transform:none; transition:none; }
+      .care-vtrack.up, .care-vtrack.down, .adl-mchar { animation:none; opacity:1; transform:none; }
+    }
+    /* Supaste reference: centered top notch, brand at left and menu control at right. */
+    header.top-center { position:fixed; top:20px; left:0; right:0; z-index:60; height:auto; display:flex; justify-content:center; padding:0 24px; pointer-events:none; background:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+    .pill-dock { pointer-events:auto; position:relative; width:min(100%,1420px); height:64px; min-height:64px; padding:0 22px; border:0; border-radius:24px; display:flex; align-items:center; justify-content:flex-start; gap:12px; background:#050505; color:#fff; box-shadow:0 14px 32px rgba(0,0,0,.18); transition:box-shadow .25s,transform .25s; }
+    .pd-logo { width:32px; height:32px; padding:3px; margin:0; background:#fff; border:0; box-shadow:none; }
+    .pd-brand { color:#fff; font-size:15px; font-weight:600; letter-spacing:-.02em; }
+    .pd-menu-toggle { margin-left:auto; width:38px; height:38px; border:1px solid rgba(255,255,255,.18); border-radius:14px; display:grid; place-content:center; gap:5px; background:rgba(255,255,255,.08); cursor:pointer; transition:background .2s,border-color .2s,transform .2s; }
+    .pd-menu-toggle:hover,.pd-menu-toggle:focus-visible { background:var(--lime); border-color:var(--lime); transform:translateY(-1px); }
+    .pd-menu-toggle span { display:block; width:20px; height:2px; border-radius:2px; background:#fff; transition:transform .2s,opacity .2s; }
+    .pd-menu-toggle[aria-expanded="true"] span:first-child { transform:translateY(3.5px) rotate(45deg); }
+    .pd-menu-toggle[aria-expanded="true"] span:last-child { transform:translateY(-3.5px) rotate(-45deg); }
+    @media (max-width:900px) { .pill-dock .adl-nav-links { display:none !important; } }
+    .pill-dock .pd-link,.pill-dock .pd-cta { display:none; }
+    .pill-dock.is-open { height:auto; padding-bottom:12px; flex-wrap:wrap; border-radius:28px; box-shadow:0 18px 34px rgba(0,0,0,.22); }
+    .pill-dock.is-open .adl-nav-links { display:flex !important; flex:0 0 100%; flex-direction:column; order:3; gap:2px; }
+    .pill-dock.is-open .pd-link { display:flex; width:100%; height:42px; justify-content:flex-start; padding:0 12px; border-radius:13px; color:rgba(255,255,255,.76); font-size:12px; letter-spacing:.04em; }
+    .pill-dock.is-open .pd-link:hover,.pill-dock.is-open .pd-link:focus-visible { background:rgba(255,255,255,.10); color:#fff; transform:none; }
+    .pill-dock.is-open .pd-link.on { color:#fff; background:rgba(255,255,255,.14); box-shadow:none; }
+    .pill-dock.is-open .pd-cta { display:flex; width:auto; height:34px; min-height:34px; margin:6px auto 0; justify-content:flex-start; border-radius:999px; padding:0 0 0 4px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 58%,var(--sky) 100%); color:#fff; font-size:10px; box-shadow:0 5px 14px rgba(50,78,144,.20); animation:none; }
+    .pill-dock.is-open .pd-cta .txt { padding:0 9px 0 10px; }
+    .pill-dock.is-open .pd-cta .chev-mini { width:34px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); }
+    /* From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/loud-chicken-53
+       MIT License, Copyright (c) gharsh11032000 (Harsh Gupta) */
+    .pd-cta .pd-cta-arrow { position:absolute; width:17px; height:17px; fill:var(--ink); z-index:9; transition:all .8s cubic-bezier(.23,1,.32,1); }
+    .pd-cta .pd-cta-arrow.arr-1 { right:10px; }
+    .pd-cta .pd-cta-arrow.arr-2 { left:-25%; }
+    .pd-cta .pd-cta-text { position:relative; z-index:1; white-space:nowrap; transition:all .8s cubic-bezier(.23,1,.32,1); }
+    .pd-cta .pd-cta-circle { position:absolute; top:50%; left:50%; width:18px; height:18px; border-radius:50%; background:var(--lime); opacity:0; transform:translate(-50%,-50%); transition:all .8s cubic-bezier(.23,1,.32,1); }
+    .pill-dock .pd-cta { position:relative; overflow:hidden; isolation:isolate; justify-content:center; gap:4px; border:1px solid rgba(50,78,144,.15); box-shadow:0 4px 12px rgba(20,34,68,.08); transition:all .28s cubic-bezier(.23,1,.32,1); }
+    .pill-dock .pd-cta .pd-cta-arrow.arr-2 { display:none; }
+    .pill-dock .pd-cta .pd-cta-arrow.arr-1 { width:14px; height:14px; fill:currentColor; }
+    .pill-dock .pd-cta .pd-cta-text { padding-right:19px; transform:none; }
+    .pill-dock .pd-cta::after { content:""; position:absolute; z-index:0; top:0; right:0; width:27px; height:100%; background:var(--lime); clip-path:polygon(28% 0,100% 0,100% 100%,28% 100%,0 50%); }
+    .pill-dock .pd-cta:hover,.pill-dock .pd-cta:focus-visible { border-radius:999px; box-shadow:0 7px 18px rgba(20,34,68,.14); color:var(--ink); background:var(--lime); transform:translateY(-1px); }
+    .pill-dock .pd-cta:hover,.pill-dock .pd-cta:focus-visible { color:#fff; background:linear-gradient(125deg,var(--navy) 0%,var(--sky) 100%); }
+    .pill-dock .pd-cta:hover .pd-cta-text,.pill-dock .pd-cta:focus-visible .pd-cta-text { transform:none; }
+    .pill-dock .pd-cta:hover .pd-cta-arrow.arr-1,.pill-dock .pd-cta:focus-visible .pd-cta-arrow.arr-1 { right:8px; }
+    .pill-dock .pd-cta:hover .pd-cta-circle,.pill-dock .pd-cta:focus-visible .pd-cta-circle { opacity:0; }
+    .pill-dock .pd-cta:hover .pd-cta-arrow.arr-1,.pill-dock .pd-cta:focus-visible .pd-cta-arrow.arr-1 { right:-25%; }
+    .pill-dock .pd-cta:hover .pd-cta-arrow.arr-2,.pill-dock .pd-cta:focus-visible .pd-cta-arrow.arr-2 { left:10px; }
+    .pill-dock .pd-cta:hover .pd-cta-text,.pill-dock .pd-cta:focus-visible .pd-cta-text { transform:translateX(8px); }
+    .pill-dock .pd-cta:hover .pd-cta-circle,.pill-dock .pd-cta:focus-visible .pd-cta-circle { width:180px; height:180px; opacity:1; }
+    .pill-dock .pd-cta:active { transform:scale(.97); box-shadow:0 0 0 3px var(--lime); }
+    /* From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/foolish-sloth-90
+       MIT License, Copyright (c) gharsh11032000 (Harsh Gupta) */
+    .pill-dock .pd-link { transition:color .22s ease,background .22s ease,transform .22s ease; }
+    .pill-dock .pd-link:hover,.pill-dock .pd-link:focus-visible { background:#fff; color:#080808; transform:translateY(-1px); }
+    .pill-dock .pd-link.on { color:#fff; background:rgba(255,255,255,.14); padding:0 12px; }
+    .pill-dock .pd-link.on:hover,.pill-dock .pd-link.on:focus-visible { color:#fff; background:rgba(255,255,255,.22); }
+    @media (max-width:900px) { header.top-center { top:0; min-height:0; padding:0; } .pill-dock { min-height:52px; } }
+    @media (max-width:560px) { header.top-center { top:0; padding:0; } .pill-dock { width:min(100%,420px); padding:0 16px; } }
+    @media (max-width:380px) { .pill-dock.is-open .pd-cta { height:38px; min-height:38px; font-size:10px; } .pill-dock.is-open .pd-cta .chev-mini { width:34px; } }
+    @media (min-width:1100px) {
+      header.top-center { top:20px; }
+      .pill-dock { width:max-content; max-width:calc(100vw - 48px); height:64px; min-height:64px; padding:0 18px; border-radius:24px; gap:0; justify-content:flex-start; }
+      .pd-logo { width:34px; height:34px; }
+      .pd-brand { margin-left:8px; font-size:14px; font-weight:500; white-space:nowrap; }
+      .pd-menu-toggle { display:none; }
+      .adl-nav-links { display:flex !important; align-items:center; gap:clamp(8px,1vw,14px); margin-left:clamp(14px,1.5vw,22px); }
+      .pill-dock .pd-link { display:inline-flex; width:auto; height:38px; padding:0 6px; color:rgba(255,255,255,.70); font-size:clamp(11px,.78vw,12px); font-weight:500; letter-spacing:-.02em; text-transform:none; border-radius:12px; }
+      .pill-dock .pd-link:hover,.pill-dock .pd-link:focus-visible { background:#fff; color:#080808; transform:translateY(-1px); }
+      .pill-dock .pd-link.on { color:#fff; background:rgba(255,255,255,.14); box-shadow:none; }
+      .pill-dock .pd-cta { display:inline-flex; width:auto; min-width:116px; height:34px; min-height:34px; margin-left:clamp(8px,1vw,14px); padding:0 30px 0 12px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 56%,var(--sky) 100%); color:#fff; font-size:10px; font-weight:600; box-shadow:0 5px 14px rgba(0,0,0,.14); animation:none; }
+      .pill-dock .pd-cta:hover { background:linear-gradient(125deg,var(--navy) 0%,var(--sky) 100%); color:#fff; transform:translateY(-1px); }
+      .pill-dock .pd-cta .pd-cta-text { transform:none; }
+      .pill-dock .pd-cta .pd-cta-arrow.arr-1 { right:8px; z-index:1; }
+      .pill-dock .pd-cta .chev-mini { display:none; }
+    }
+    @media (min-width:901px) and (max-width:1099px) {
+      .pill-dock { width:max-content; max-width:calc(100vw - 32px); height:52px; min-height:52px; padding:0 12px; border-radius:20px; gap:0; }
+      .pill-dock .adl-nav-links { display:flex !important; align-items:center; gap:clamp(7px,1vw,12px); margin-left:clamp(14px,2vw,24px); }
+      .pd-logo { width:30px; height:30px; }
+      .pd-brand { margin-left:8px; font-size:13px; font-weight:500; white-space:nowrap; }
+      .pd-menu-toggle { display:none; }
+      .adl-nav-links { display:flex !important; align-items:center; gap:clamp(7px,1vw,12px); margin-left:clamp(14px,2vw,24px); }
+      .pill-dock .pd-link { display:inline-flex; width:auto; height:34px; padding:0 clamp(6px,.8vw,10px); color:rgba(20,34,68,.78); font-size:clamp(9px,.9vw,10px); font-weight:500; letter-spacing:-.02em; text-transform:none; border-radius:12px; }
+      .pill-dock .pd-link:hover,.pill-dock .pd-link:focus-visible { background:rgba(83,162,199,.10); color:var(--navy); transform:translateY(-1px); }
+      .pill-dock .pd-link.on { color:#fff; background:var(--navy); box-shadow:0 5px 14px rgba(50,78,144,.18); }
+      .pill-dock .pd-cta { display:inline-flex; width:auto; min-width:0; height:30px; min-height:30px; margin-left:8px; padding:0 27px 0 9px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 56%,var(--sky) 100%); color:#fff; font-size:9px; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,.14); animation:none; }
+      .pill-dock .pd-cta .pd-cta-text { transform:translateX(-7px); }
+      .pill-dock .pd-cta .pd-cta-arrow.arr-1 { right:7px; z-index:1; }
+      .pill-dock .pd-cta .chev-mini { display:none; }
+    }
+    /* Supaste-style top notch: flush to top with concave outer ears and rounded bottom corners. */
+    header.top-center #v3Dock { position:relative; width:max-content; max-width:calc(100vw - 48px); border:1px solid rgba(50,78,144,.12); border-top:0; border-radius:0 0 22px 22px !important; background:#F7F9FC; color:var(--ink); box-shadow:0 10px 28px rgba(20,34,68,.10); }
+    @media (min-width:901px) {
+      header.top-center { top:0 !important; padding-top:0; }
+      header.top-center #v3Dock { width:max-content; max-width:calc(100vw - 48px); height:52px; min-height:52px; justify-content:space-between; padding:0 12px; border-radius:0 0 22px 22px !important; }
+      header.top-center #v3Dock::before,
+      header.top-center #v3Dock::after { content:""; position:absolute; top:0; width:18px; height:18px; pointer-events:none; }
+      header.top-center #v3Dock::before { left:-18px; background:radial-gradient(circle at 0 100%, transparent 18px, #F7F9FC 18.5px); }
+      header.top-center #v3Dock::after { right:-18px; background:radial-gradient(circle at 100% 100%, transparent 18px, #F7F9FC 18.5px); }
+      header.top-center #v3Dock .pd-logo { width:30px; height:30px; }
+      header.top-center #v3Dock .pd-brand { margin-left:6px; color:var(--ink); font-size:14px; font-weight:600; }
+      header.top-center #v3Dock .adl-nav-links { display:flex !important; flex:1 1 auto; min-width:0; align-items:center; justify-content:space-evenly; gap:clamp(3px,.45vw,7px); margin:0 8px 0 12px; }
+      header.top-center #v3Dock .pd-link { position:relative; display:inline-flex; align-items:center; height:32px; padding:0 10px; border-radius:999px; color:rgba(20,34,68,.78); font-size:12.5px; font-weight:500; transition:color .2s ease, background .2s ease, box-shadow .2s ease; }
+      header.top-center #v3Dock .pd-link::after { content:none; display:none; }
+      header.top-center #v3Dock .pd-link:hover,header.top-center #v3Dock .pd-link:focus-visible { color:var(--ink); background:rgba(207,214,97,.32); box-shadow:inset 0 0 0 1px rgba(50,78,144,.12); transform:none; }
+      header.top-center #v3Dock .pd-link.on { color:#fff; background:var(--navy); box-shadow:0 4px 12px rgba(50,78,144,.22); }
+      header.top-center #v3Dock .pd-link.on:hover,header.top-center #v3Dock .pd-link.on:focus-visible { color:#fff; background:var(--ink); }
+      header.top-center #v3Dock .pd-cta { display:inline-flex; align-items:center; flex:none; width:auto; min-width:0; height:34px; min-height:34px; margin:0 0 0 6px; padding:0 0 0 4px; border:0; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#fff; font-size:11px; font-weight:700; box-shadow:0 4px 12px rgba(20,34,68,.18); animation:none; transition:transform .24s; }
+      header.top-center #v3Dock .pd-cta-badge { position:relative; z-index:1; width:26px; height:26px; flex:none; display:grid; place-items:center; border-radius:50%; background:linear-gradient(180deg,#fff 0%,#eef4fa 100%); color:var(--navy); box-shadow:0 2px 6px rgba(14,26,56,.24); }
+      header.top-center #v3Dock .pd-cta-badge svg { width:12px; height:12px; }
+      header.top-center #v3Dock .pd-cta .pd-cta-text { padding:0 9px 0 8px; transform:none; }
+      header.top-center #v3Dock .pd-cta .pd-cta-arrow,
+      header.top-center #v3Dock .pd-cta .pd-cta-circle { display:none; }
+      header.top-center #v3Dock .pd-cta::after { content:none; }
+      header.top-center #v3Dock .pd-cta .chev-mini { display:grid; place-items:center; height:100%; width:32px; padding-left:4px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); font-size:12px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); transition:transform .25s, background .2s; }
+      header.top-center #v3Dock .pd-cta:hover,header.top-center #v3Dock .pd-cta:focus-visible { background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#fff; transform:translateY(-2px); box-shadow:0 6px 16px rgba(20,34,68,.22); }
+      header.top-center #v3Dock .pd-cta:hover .chev-mini,header.top-center #v3Dock .pd-cta:focus-visible .chev-mini { transform:translateX(2px); background:var(--cream); }
+    }
+    @media (min-width:901px) { header.top-center { padding-top:0; } }
+    @media (min-width:901px) and (max-width:1099px) { header.top-center { top:20px; } }
+    @media (min-width:901px) { header.top-center { top:0 !important; } }
+    @media (max-width:900px) { header.top-center { top:14px; padding:0 14px; } .pill-dock { border-radius:999px; } }
+    /* Areas of Expertise — Colored Arch + White Plan Cards inside .exp-fan */
+    .exp-fan .exp-glass.exp-plan-card {
+      width:196px;
+      height:320px;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      align-items:stretch;
+      background:var(--accent, #53A2C7);
+      overflow:hidden;
+    }
+    .exp-fan .exp-glass.exp-plan-card::before {
+      display:none;
+    }
+    .exp-plan-top {
+      position:relative;
+      padding:16px 14px 28px;
+      min-height:142px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      align-items:center;
+      text-align:center;
+      color:#FFFFFF;
+      overflow:hidden;
+    }
+    .exp-plan-pill {
+      position:absolute;
+      top:12px;
+      right:12px;
+      background:#FFFFFF;
+      color:var(--ink);
+      font-size:11px;
+      font-weight:800;
+      padding:3px 9px;
+      border-radius:999px;
+    }
+    .exp-plan-arc {
+      position:absolute;
+      left:50%;
+      top:52px;
+      width:130%;
+      height:110px;
+      transform:translateX(-50%);
+      border-radius:50% 50% 0 0;
+      border-top:9px solid #1E2433;
+      pointer-events:none;
+    }
+    .exp-plan-top h3 {
+      position:relative;
+      z-index:2;
+      font-size:14.5px;
+      font-weight:700;
+      color:#FFFFFF;
+      line-height:1.25;
+    }
+    .exp-plan-body {
+      background:#FFFFFF;
+      border-radius:16px 16px 0 0;
+      padding:16px 14px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .exp-plan-lbl {
+      font-size:11px;
+      font-weight:700;
+      color:#5D7094;
+    }
+    .exp-plan-body ul {
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-bottom:6px;
+    }
+    .exp-plan-body li {
+      font-size:11.5px;
+      color:#4A5D80;
+      padding-left:14px;
+      position:relative;
+      line-height:1.35;
+    }
+    .exp-plan-body li::before {
+      content:"✓";
+      position:absolute;
+      left:0;
+      color:var(--accent, #53A2C7);
+      font-weight:800;
+    }
+    .exp-plan-btn {
+      margin-top:auto;
+      align-self:center;
+      padding:6px 18px;
+      border-radius:999px;
+      background:var(--accent, #53A2C7);
+      color:#FFFFFF;
+      font-size:11px;
+      font-weight:700;
+    }
+    /* Help Search Bar — Clean White Pill + Circular Search Button */
+    .help-sec .help-neu-box {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      max-width:560px;
+      margin:0 auto;
+      padding:0;
+      background:transparent;
+      border:0;
+      box-shadow:none;
+    }
+    .help-sec .help-neu-box input {
+      flex:1;
+      height:52px;
+      padding:0 24px;
+      border-radius:999px;
+      border:1px solid rgba(50, 78, 144, 0.10);
+      background:#FFFFFF;
+      color:var(--ink);
+      font-size:14.5px;
+      box-shadow:0 12px 28px rgba(20, 34, 68, 0.08);
+      outline:none;
+    }
+    .help-sec .help-neu-box input::placeholder {
+      color:#6BA2CC;
+    }
+    .help-sec .help-neu-btn {
+      width:52px;
+      height:52px;
+      padding:0;
+      border-radius:50%;
+      border:1px solid rgba(50, 78, 144, 0.10);
+      background:#FFFFFF;
+      color:var(--sky);
+      display:grid;
+      place-items:center;
+      flex:none;
+      box-shadow:0 12px 28px rgba(20, 34, 68, 0.08);
+      cursor:pointer;
+      transition:transform .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+    .help-sec .help-neu-btn:hover {
+      transform:translateY(-2px);
+      box-shadow:0 16px 34px rgba(20, 34, 68, 0.12);
+      color:var(--navy);
+    }
+    /* Our Services — Clean White 4-Card Showcase */
+    .services-sec .srv-inner {
+      background:#FFFFFF;
+      border-radius:26px;
+      padding:clamp(36px, 5vw, 56px) clamp(20px, 4vw, 40px);
+      border:1px solid rgba(50, 78, 144, 0.08);
+      box-shadow:0 16px 44px rgba(20, 34, 68, 0.05);
+      text-align:center;
+    }
+    .srv-clean-head h2 {
+      font-size:clamp(28px, 3vw, 36px);
+      font-weight:700;
+      color:var(--ink);
+      letter-spacing:-.025em;
+      margin-bottom:10px;
+    }
+    .srv-clean-head p {
+      font-size:13.5px;
+      color:#5D7094;
+      max-width:54ch;
+      margin:0 auto 40px;
+      line-height:1.6;
+    }
+    .srv-clean-grid {
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:18px;
+      text-align:left;
+      margin-bottom:32px;
+    }
+    .srv-clean-card {
+      padding:26px 22px 24px;
+      border-radius:16px;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.08);
+      box-shadow:0 12px 30px rgba(20, 34, 68, 0.04);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .srv-clean-card:hover {
+      transform:translateY(-4px);
+      border-color:rgba(83, 162, 199, 0.35);
+      box-shadow:0 18px 38px rgba(20, 34, 68, 0.09);
+    }
+    .srv-clean-ico {
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      background:var(--ico-bg, #34C77B);
+      color:#FFFFFF;
+      display:grid;
+      place-items:center;
+      flex:none;
+    }
+    .srv-clean-ico svg { width:20px; height:20px; }
+    .srv-clean-card h3 {
+      font-size:16.5px;
+      font-weight:700;
+      color:var(--ink);
+      margin-top:6px;
+    }
+    .srv-clean-card p {
+      font-size:12.5px;
+      line-height:1.6;
+      color:#5D7094;
+      flex:1;
+    }
+    .srv-clean-btn {
+      align-self:flex-start;
+      padding:7px 18px;
+      border-radius:999px;
+      border:1px solid rgba(50, 78, 144, 0.16);
+      background:#FFFFFF;
+      color:var(--ink);
+      font-size:11.5px;
+      font-weight:600;
+      text-decoration:none;
+      transition:background .18s, color .18s, border-color .18s;
+    }
+    .srv-clean-btn:hover {
+      background:var(--navy);
+      border-color:var(--navy);
+      color:#FFFFFF;
+    }
+    .srv-clean-nav {
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      font-size:15px;
+      color:#5D7094;
+    }
+    .srv-clean-nav a { color:inherit; text-decoration:none; }
+    .srv-clean-nav a:hover { color:var(--ink); }
+    @media (max-width:1024px) {
+      .srv-clean-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width:560px) {
+      .srv-clean-grid { grid-template-columns:1fr; }
+    }
+    /* Bindplane-inspired Motion & Card Tokens */
+    .bp-reveal { opacity:0; transform:translateY(18px); transition:opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1); }
+    .bp-reveal.is-in { opacity:1; transform:none; }
+    @media (prefers-reduced-motion:reduce) { .bp-reveal { opacity:1; transform:none; transition:none; } }
+
+    .bp-chip { width:38px; height:38px; border-radius:10px; background:#FFFFFF; border:1px solid #E5E7EB; box-shadow:0 2px 6px rgba(20,34,68,.06); display:grid; place-items:center; color:var(--navy); flex:none; }
+    .bp-chip svg { width:18px; height:18px; }
+    .bp-card { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:14px; box-shadow:0 4px 16px rgba(20,34,68,.04); transition:box-shadow .22s ease, border-color .22s ease, transform .22s ease; }
+    .bp-card:hover { box-shadow:0 14px 32px rgba(20,34,68,.09); border-color:#CBD5E1; transform:translateY(-2px); }
+
+    /* Bindplane-style 2-Column FAQ */
+    .bp-faq-wrap { margin-top:64px; }
+    .bp-faq-head { text-align:center; margin-bottom:28px; }
+    .bp-faq-head h2 { font-size:clamp(24px,2.8vw,32px); font-weight:700; color:var(--ink); letter-spacing:-.025em; }
+    .bp-faq-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+    .bp-faq-item { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:12px; padding:18px 20px; box-shadow:0 2px 10px rgba(20,34,68,.03); transition:box-shadow .2s; }
+    .bp-faq-item:hover { box-shadow:0 8px 22px rgba(20,34,68,.07); }
+    .bp-faq-item summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .bp-faq-item summary::after { content:"▾"; font-size:14px; color:#64748B; transition:transform .2s; }
+    .bp-faq-item[open] summary::after { transform:rotate(180deg); }
+    .bp-faq-item p { margin-top:10px; font-size:13px; line-height:1.6; color:#4B5563; }
+    @media (max-width:860px) { .bp-faq-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <a class="back-bar" href="index.html">← All Concepts</a>
+
+  <header class="top-center">
+    <nav class="pill-dock" id="v3Dock" aria-label="Primary">
+      <a class="pd-logo" href="../index.html"><img src="../adl-logo-transparent.png" alt="ADL"></a>
+      <span class="pd-brand">ADL Facility</span>
+      <button class="pd-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="adlNavLinks"><span></span><span></span></button>
+      <div class="adl-nav-links" id="adlNavLinks" style="display:contents">
+      <a class="pd-link on" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Home</span></a>
+      <a class="pd-link" href="../services.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Services</span></a>
+      <a class="pd-link" href="../industries.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg><span>Industries</span></a>
+      <a class="pd-link" href="../our-work.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>Our Work</span></a>
+      <a class="pd-link" href="../safety.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Safety</span></a>
+      <a class="pd-link" href="../careers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Careers</span></a>
+      <a class="pd-link" href="../contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.11 3h3a2 2 0 0 1 2 1.72l.7 2.81L9.09 10.9a16 16 0 0 0 6 6l1.27-1.27 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Contact</span></a>
+      <a class="pd-cta" href="../quote.html" aria-label="Get a Quote"><svg viewBox="0 0 24 24" class="pd-cta-arrow arr-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 18.3638L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="pd-cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="pd-cta-text">Get a Quote</span><span class="pd-cta-circle"></span><svg viewBox="0 0 24 24" class="pd-cta-arrow arr-1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 18.3638L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="chev-mini" aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-sec">
+    <div class="split-wrap">
+      <div>
+        <span class="eye">Adelaide &amp; Regional SA</span>
+        <h1>Care for <span>every corner</span> of your site.</h1>
+        <p class="lead">Written scopes, supervisor audits, and 100% police-cleared crews keeping Adelaide workplaces spotless, dry, and safe.</p>
+        <a class="gel-split-cta" href="../quote.html">
+          <span class="gel-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="lbl">Get a 24h Tailored Scope</span>
+          <span class="gel-chev-cap">→</span>
+        </a>
+        <div class="sphere-card">
+          <div class="sc-art">
+            <svg class="sc-grid-svg" viewBox="0 0 300 180" fill="none" aria-hidden="true">
+              <circle cx="150" cy="86" r="56" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+              <circle cx="150" cy="86" r="88" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+              <line x1="30" y1="10" x2="270" y2="170" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
+              <line x1="270" y1="10" x2="30" y2="170" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
+              <circle cx="48" cy="44" r="1.3" fill="#FFF"/>
+              <circle cx="246" cy="36" r="1.2" fill="#FFF"/>
+              <circle cx="258" cy="112" r="1.1" fill="#FFF"/>
+              <circle cx="64" cy="118" r="1.1" fill="#FFF"/>
+            </svg>
+            <div class="sc-avatar-wrap">
+              <div class="sc-orb-logo">
+                <img src="../adl-logo-transparent.png" alt="ADL Facility Services">
+              </div>
+              <div class="sc-dome" aria-hidden="true"></div>
+            </div>
+            <div class="sc-notch">ADL FACILITY</div>
+          </div>
+
+          <a class="sc-head" href="tel:0452342956">
+            <span class="sc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <strong>0452 342 956</strong>
+              <small>Direct Adelaide Line</small>
+            </div>
+          </a>
+
+          <div class="sc-stats">
+            <div class="sc-stat">
+              <small>Industries</small>
+              <strong id="s3Tick">Healthcare</strong>
+            </div>
+            <div class="sc-stat">
+              <small>Certificates</small>
+              <strong>$20M · WHS</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       OUR SERVICES — Scroll-Down Section (CollectUI Card Architecture)
+       ======================================================================== -->
+  <section class="services-sec" id="services" aria-labelledby="srvHeading">
+    <div class="srv-inner">
+      <div class="srv-clean-head">
+        <h2 id="srvHeading">Our Services</h2>
+        <p>Tailored cleaning scopes for your site, elevating hygiene and presentation with supervisor-audited care across Adelaide &amp; Regional SA.</p>
+      </div>
+
+      <div class="srv-clean-grid">
+        <article class="srv-clean-card">
+          <span class="srv-clean-ico" style="--ico-bg:#34C77B;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h6M9 10h6M9 14h6"/></svg>
+          </span>
+          <h3>Commercial &amp; Office</h3>
+          <p>Daily, weekly and periodic cleaning for offices, common areas and strata buildings on a fixed written scope.</p>
+          <a class="srv-clean-btn" href="../services.html">View more</a>
+        </article>
+
+        <article class="srv-clean-card">
+          <span class="srv-clean-ico" style="--ico-bg:#F45B69;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>Healthcare &amp; Clinical</h3>
+          <p>Clinical-grade disinfection and infection-control routines for medical suites, dental practices and clinics.</p>
+          <a class="srv-clean-btn" href="../services.html">View more</a>
+        </article>
+
+        <article class="srv-clean-card">
+          <span class="srv-clean-ico" style="--ico-bg:#3B82F6;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg>
+          </span>
+          <h3>Industrial &amp; Handover</h3>
+          <p>Builders cleans, post-construction detail and mechanical hard-floor preparation ready for handover.</p>
+          <a class="srv-clean-btn" href="../services.html">View more</a>
+        </article>
+
+        <article class="srv-clean-card">
+          <span class="srv-clean-ico" style="--ico-bg:#8B5CF6;" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+          <h3>Education &amp; Childcare</h3>
+          <p>Police-cleared crews using child-safe, SDS-documented agents for schools and early learning centres.</p>
+          <a class="srv-clean-btn" href="../services.html">View more</a>
+        </article>
+      </div>
+
+      <div class="srv-clean-nav" aria-label="View all services">
+        <a href="../services.html" aria-label="Previous">←</a>
+        <a href="../services.html" aria-label="All services">→</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       OUR AREAS OF EXPERTISE — Interactive Sector Showcase
+       ======================================================================== -->
+  <section class="exp-sec" id="expertise" aria-labelledby="expHeading">
+    <div class="exp-inner">
+      <div class="srv-head">
+        <div class="srv-head-left">
+          <span class="srv-kicker"><i></i>OUR AREAS OF EXPERTISE</span>
+          <h2 class="srv-title" id="expHeading">Built around the people <span>who choose us.</span></h2>
+          <p class="srv-sub">Combining five-star precision with flexible solutions across Adelaide and regional South Australia.</p>
+        </div>
+        <a class="srv-all-link" href="../contact.html">Talk About Your Site ↗</a>
+      </div>
+
+      <div class="exp-fan">
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-12;--accent:#F5A64B;">
+          <div class="exp-plan-top">
+            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <h3>Shopping Centres</h3>
+          </div>
+          <div class="exp-plan-body">
+            <span class="exp-plan-lbl">Scope</span>
+            <ul><li>High-traffic floors</li><li>Food court hygiene</li><li>Restroom audits</li></ul>
+            <span class="exp-plan-btn">Explore</span>
+          </div>
+        </a>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-6;--accent:#F46D6B;">
+          <div class="exp-plan-top">
+            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <h3>Major Venues</h3>
+          </div>
+          <div class="exp-plan-body">
+            <span class="exp-plan-lbl">Scope</span>
+            <ul><li>Event turnarounds</li><li>Seating &amp; concourse</li><li>Waste streams</li></ul>
+            <span class="exp-plan-btn">Explore</span>
+          </div>
+        </a>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-1;--accent:#4EB8BF;">
+          <div class="exp-plan-top">
+            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <h3>Corporate Offices</h3>
+          </div>
+          <div class="exp-plan-body">
+            <span class="exp-plan-lbl">Scope</span>
+            <ul><li>After-hours upkeep</li><li>Workstations &amp; glass</li><li>Kitchen sanitising</li></ul>
+            <span class="exp-plan-btn">Explore</span>
+          </div>
+        </a>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:4;--accent:#9B96E5;">
+          <div class="exp-plan-top">
+            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <h3>Community</h3>
+          </div>
+          <div class="exp-plan-body">
+            <span class="exp-plan-lbl">Scope</span>
+            <ul><li>Halls &amp; hubs</li><li>Touchpoint care</li><li>Flexible schedules</li></ul>
+            <span class="exp-plan-btn">Explore</span>
+          </div>
+        </a>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:9;--accent:#53A2C7;">
+          <div class="exp-plan-top">
+            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <h3>Council</h3>
+          </div>
+          <div class="exp-plan-body">
+            <span class="exp-plan-lbl">Scope</span>
+            <ul><li>WHS &amp; SWMS ready</li><li>Civic facilities</li><li>Condition reports</li></ul>
+            <span class="exp-plan-btn">Explore</span>
+          </div>
+        </a>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:14;--accent:#324E90;">
+          <div class="exp-plan-top">
+            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <h3>Education</h3>
+          </div>
+          <div class="exp-plan-body">
+            <span class="exp-plan-lbl">Scope</span>
+            <ul><li>Police-cleared crew</li><li>Child-safe agents</li><li>Classrooms &amp; gyms</li></ul>
+            <span class="exp-plan-btn">Explore</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       HELP SEARCH BAR — Neumorphic Inset Input
+       ======================================================================== -->
+  <section class="help-sec" id="helpSearch" aria-label="Search services">
+    <form class="help-neu-box" action="../services.html" method="get">
+      <input type="search" name="q" placeholder="How can we help you?" aria-label="How can we help you?">
+      <button type="submit" class="help-neu-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- ========================================================================
+       TELL US WHAT NEEDS CARE — Shadcnblocks Feature114 + OUR SERVICES Card Type
+       ======================================================================== -->
+  <section class="care-sec bp-reveal" id="quoteCare" aria-labelledby="careHeading" style="padding:72px clamp(20px,5vw,72px);background:#FFFFFF;">
+    <div style="max-width:1200px;margin:0 auto;text-align:center;">
+      <span style="display:inline-block;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.04em;margin-bottom:10px;">A Cleaner Next Step</span>
+      <h2 id="careHeading" style="font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.15;max-width:22ch;margin:0 auto 12px;">Tell us what needs care.</h2>
+      <p style="font-size:14.5px;line-height:1.6;color:#4B5563;max-width:54ch;margin:0 auto 28px;">Choose the kind of space you need help with. We will shape a practical cleaning scope around your people, schedule and standards.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:52px;">
+        <a href="../quote.html" style="display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:999px;background:#1F242D;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 6px 16px rgba(20,34,68,.16);">Get a Free Quote</a>
+        <a href="tel:0452342956" style="display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:#FFFFFF;border:1px solid #E5E7EB;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(20,34,68,.05);">0452 342 956</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;text-align:center;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3 style="font-size:15.5px;font-weight:700;color:var(--ink);">Healthcare &amp; Education</h3>
+          <p style="font-size:13px;line-height:1.58;color:#4B5563;max-width:28ch;">Hygiene-led cleaning for clinics, schools, and people-first places.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg></span>
+          <h3 style="font-size:15.5px;font-weight:700;color:var(--ink);">Industrial &amp; Strata</h3>
+          <p style="font-size:13px;line-height:1.58;color:#4B5563;max-width:28ch;">Safe, scheduled care for warehouses, loading bays, and complex sites.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3 style="font-size:15.5px;font-weight:700;color:var(--ink);">Washroom Hygiene</h3>
+          <p style="font-size:13px;line-height:1.58;color:#4B5563;max-width:28ch;">Restocked consumables and deep clinical-grade sanitisation.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+          <h3 style="font-size:15.5px;font-weight:700;color:var(--ink);">Prevents Lock-In</h3>
+          <p style="font-size:13px;line-height:1.58;color:#4B5563;max-width:28ch;">Written scopes with flexible Adelaide &amp; regional SA scheduling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TRUSTED ACROSS SOUTH AUSTRALIA — 2-Row × 6-Column 3D Flip Word Matrix
+       From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/bright-bobcat-12
+       MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
+       ======================================================================== -->
+  <section class="trust-mq-sec" id="trustedSa" aria-label="Trusted across South Australia">
+    <div class="trust-mq-meta"><span>ADL FACILITY SERVICES</span><strong>Adelaide &amp; Regional SA</strong></div>
+    <div class="trust-mq-composition">
+      <div class="trust-mq-intro"><span class="trust-mq-plus" aria-hidden="true">+</span><span>ADL</span></div>
+      <span class="trust-mq-beam" aria-hidden="true"></span>
+      <div class="trust-mq-text-window">
+        <p class="trust-mq-lbl">Trusted across South Australia</p>
+        <div class="adl-matrix-track">
+    <div class="adl-matrix-strip" id="adlLetterMatrix">
+      <!-- Row 1 (6 horizontal columns — borderless letter-by-letter 3D fall) -->
+      <div class="adl-mword">Commercial &amp; Office</div>
+      <div class="adl-mword">Healthcare &amp; Clinics</div>
+      <div class="adl-mword">Industrial &amp; Warehouses</div>
+      <div class="adl-mword">Childcare &amp; Education</div>
+      <div class="adl-mword">Washroom Hygiene</div>
+      <div class="adl-mword">Construction Handover</div>
+      <!-- Row 2 (6 horizontal columns — borderless letter-by-letter 3D fall) -->
+      <div class="adl-mword row-b">WHS Compliant</div>
+      <div class="adl-mword row-b">SWMS Documented</div>
+      <div class="adl-mword row-b">Police-Cleared Staff</div>
+      <div class="adl-mword row-b">$20M Public Liability</div>
+      <div class="adl-mword row-b">Eco-Certified Products</div>
+      <div class="adl-mword row-b">Adelaide &amp; Regional SA</div>
+      <div class="adl-mword" aria-hidden="true">Commercial &amp; Office</div>
+      <div class="adl-mword" aria-hidden="true">Healthcare &amp; Clinics</div>
+      <div class="adl-mword" aria-hidden="true">Industrial &amp; Warehouses</div>
+      <div class="adl-mword" aria-hidden="true">Childcare &amp; Education</div>
+      <div class="adl-mword" aria-hidden="true">Washroom Hygiene</div>
+      <div class="adl-mword" aria-hidden="true">Construction Handover</div>
+      <div class="adl-mword row-b" aria-hidden="true">WHS Compliant</div>
+      <div class="adl-mword row-b" aria-hidden="true">SWMS Documented</div>
+      <div class="adl-mword row-b" aria-hidden="true">Police-Cleared Staff</div>
+      <div class="adl-mword row-b" aria-hidden="true">$20M Public Liability</div>
+      <div class="adl-mword row-b" aria-hidden="true">Eco-Certified Products</div>
+      <div class="adl-mword row-b" aria-hidden="true">Adelaide &amp; Regional SA</div>
+      <div class="adl-mword" aria-hidden="true">Commercial &amp; Office</div>
+      <div class="adl-mword" aria-hidden="true">Healthcare &amp; Clinics</div>
+      <div class="adl-mword" aria-hidden="true">Industrial &amp; Warehouses</div>
+      <div class="adl-mword" aria-hidden="true">Childcare &amp; Education</div>
+      <div class="adl-mword" aria-hidden="true">Washroom Hygiene</div>
+      <div class="adl-mword" aria-hidden="true">Construction Handover</div>
+      <div class="adl-mword row-b" aria-hidden="true">WHS Compliant</div>
+      <div class="adl-mword row-b" aria-hidden="true">SWMS Documented</div>
+      <div class="adl-mword row-b" aria-hidden="true">Police-Cleared Staff</div>
+      <div class="adl-mword row-b" aria-hidden="true">$20M Public Liability</div>
+      <div class="adl-mword row-b" aria-hidden="true">Eco-Certified Products</div>
+      <div class="adl-mword row-b" aria-hidden="true">Adelaide &amp; Regional SA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SAFETY & TRUST · WE ARE SPECIALISTS IN · CLIENT TESTIMONIALS
+       Specialist Cards Adapted From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/spicy-rat-83
+       MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+       ======================================================================== -->
+  <section class="trust-spec-sec" id="safetyTrust" aria-labelledby="safetyHeading">
+    <div class="ts-inner">
+      <!-- 1. SAFETY & TRUST -->
+      <h2 class="ts-line-hd" id="safetyHeading">Safety &amp; Trust</h2>
+      <div class="ts-chips">
+        <span class="ts-chip">WHS</span>
+        <span class="ts-chip">SWMS</span>
+        <span class="ts-chip">Police-Cleared Staff</span>
+        <span class="ts-chip">$20M Public Liability</span>
+      </div>
+
+      <!-- 2. WE ARE SPECIALISTS IN (Uiverse.io spicy-rat-83 Cards in ADL Palette) -->
+      <h2 class="ts-line-hd" id="specHeading">We Are Specialists In</h2>
+      <div class="sp-rat-grid">
+        <!-- Card 01: Infection control -->
+        <article class="sp-rat-card">
+          <div class="sp-rat-border"></div>
+          <div class="sp-rat-content">
+            <div class="sp-rat-logo" aria-hidden="true">
+              <div class="sp-rat-logo1">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6M12 9v6"/></svg>
+              </div>
+              <div class="sp-rat-logo2">CLINICAL</div>
+              <span class="sp-rat-trail"></span>
+            </div>
+            <h3>Infection control</h3>
+            <p>Focused on protecting the wellbeing of clients, staff and resources across healthcare, transport and retail with high-standard commercial sanitisation.</p>
+            <span class="sp-rat-subtag">ADL VERIFIED</span>
+          </div>
+          <span class="sp-rat-bottom">HYGIENE STANDARD</span>
+        </article>
+
+        <!-- Card 02: Periodic services -->
+        <article class="sp-rat-card">
+          <div class="sp-rat-border"></div>
+          <div class="sp-rat-content">
+            <div class="sp-rat-logo" aria-hidden="true">
+              <div class="sp-rat-logo1">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+              </div>
+              <div class="sp-rat-logo2">SCHEDULED</div>
+              <span class="sp-rat-trail"></span>
+            </div>
+            <h3>Periodic services</h3>
+            <p>Cost-effective scheduled maintenance ensuring compliance with current hygiene regulations and ongoing care for commercial and corporate premises.</p>
+            <span class="sp-rat-subtag">ADL VERIFIED</span>
+          </div>
+          <span class="sp-rat-bottom">WRITTEN SCOPE</span>
+        </article>
+
+        <!-- Card 03: Waste management -->
+        <article class="sp-rat-card">
+          <div class="sp-rat-border"></div>
+          <div class="sp-rat-content">
+            <div class="sp-rat-logo" aria-hidden="true">
+              <div class="sp-rat-logo1">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
+              </div>
+              <div class="sp-rat-logo2">ECO SAFE</div>
+              <span class="sp-rat-trail"></span>
+            </div>
+            <h3>Waste management</h3>
+            <p>Responsible, compliant waste handling, sorting and disposal tailored to keep workplaces clean, safe and environmentally accountable.</p>
+            <span class="sp-rat-subtag">ADL VERIFIED</span>
+          </div>
+          <span class="sp-rat-bottom">ECO ACCOUNTABLE</span>
+        </article>
+
+        <!-- Card 04: Condition auditing -->
+        <article class="sp-rat-card">
+          <div class="sp-rat-border"></div>
+          <div class="sp-rat-content">
+            <div class="sp-rat-logo" aria-hidden="true">
+              <div class="sp-rat-logo1">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+              </div>
+              <div class="sp-rat-logo2">AUDITED</div>
+              <span class="sp-rat-trail"></span>
+            </div>
+            <h3>Condition auditing</h3>
+            <p>Regular site inspections and quality reporting to give you clear, up-to-date insights into the safety, hygiene and presentation of your facility.</p>
+            <span class="sp-rat-subtag">ADL VERIFIED</span>
+          </div>
+          <span class="sp-rat-bottom">QUALITY REPORT</span>
+        </article>
+      </div>
+
+      <!-- 3. CLIENT TESTIMONIALS (Staggered 3-Card Showcase) -->
+      <div class="ts-dawn-wrap" aria-labelledby="testiHeading">
+        <h2 id="testiHeading">What Our Client Says</h2>
+        <p class="ts-dawn-intro">Our business is built on close relationships and consistent supervisor-audited care across Adelaide &amp; Regional SA.</p>
+
+        <div class="ts-dawn-grid">
+          <article class="ts-dawn-card">
+            <div>
+              <div class="ts-dawn-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“ADL’s supervisor audits and written scopes took the guesswork out of our clinic’s daily sanitisation. Every crew member arrives police-cleared and consistent.”</blockquote>
+            </div>
+            <div class="ts-dawn-author">
+              <span class="ts-dawn-avatar" aria-hidden="true">OM</span>
+              <div>
+                <strong>Operations Manager</strong>
+                <span>Torrens Medical, Adelaide</span>
+              </div>
+            </div>
+          </article>
+          <article class="ts-dawn-card">
+            <div>
+              <div class="ts-dawn-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“Having 24/7 warehouse and loading-bay coverage with full WHS &amp; SWMS documentation made our Wingfield site audits effortless.”</blockquote>
+            </div>
+            <div class="ts-dawn-author">
+              <span class="ts-dawn-avatar" aria-hidden="true">SL</span>
+              <div>
+                <strong>Site Lead</strong>
+                <span>Portside Logistics, Wingfield</span>
+              </div>
+            </div>
+          </article>
+          <article class="ts-dawn-card">
+            <div>
+              <div class="ts-dawn-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“Switching to ADL cut our reactive maintenance calls in half. Their condition reports flag issues before our tenants even notice them.”</blockquote>
+            </div>
+            <div class="ts-dawn-author">
+              <span class="ts-dawn-avatar" aria-hidden="true">FD</span>
+              <div>
+                <strong>Facility Director</strong>
+                <span>Metro Commercial, SA</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="ts-dawn-controls">
+          <button class="ts-ctrl-btn" type="button" aria-label="Previous testimonials">←</button>
+          <div class="ts-ctrl-bars" aria-hidden="true">
+            <span class="ts-ctrl-bar"></span>
+            <span class="ts-ctrl-bar is-on"></span>
+            <span class="ts-ctrl-bar"></span>
+            <span class="ts-ctrl-bar"></span>
+          </div>
+          <button class="ts-ctrl-btn is-primary" type="button" aria-label="Next testimonials">→</button>
+        </div>
+      </div>
+
+      <!-- 4. HOW IT WORKS (3-Step Wavy Process) -->
+      <div class="av-how-wrap bp-reveal" aria-labelledby="howHeading">
+        <div class="av-how-head">
+          <h2 id="howHeading">Our simple 3-step process</h2>
+          <p>No complicated process, no surprises. Here is exactly what happens when you request a scope.</p>
+          <a class="av-how-cta" href="../quote.html">Get a 24h Scope</a>
+        </div>
+
+        <div class="av-wave-stage">
+          <svg class="av-wave-svg" viewBox="0 0 1000 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M20 75 C 190 120, 310 15, 500 35 C 690 55, 780 115, 980 45" stroke="rgba(83,162,199,0.45)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="av-process-grid">
+            <article class="av-step-card">
+              <span class="av-step-bg-num" aria-hidden="true">1</span>
+              <span class="av-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h6M9 10h6M9 14h4"/></svg></span>
+              <h3>Set your site rules</h3>
+              <p>Share your facility type, operating hours, and compliance needs in under a minute.</p>
+            </article>
+            <article class="av-step-card">
+              <span class="av-step-bg-num" aria-hidden="true">2</span>
+              <span class="av-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <h3>24h tailored scope</h3>
+              <p>Receive a clear written scope, WHS &amp; SWMS pack, and $20M public liability certificate.</p>
+            </article>
+            <article class="av-step-card">
+              <span class="av-step-bg-num" aria-hidden="true">3</span>
+              <span class="av-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <h3>Police-cleared crew &amp; audits</h3>
+              <p>Uniformed Adelaide cleaners onboarded to your checklist with ongoing supervisor audits.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B. BINDPLANE-STYLE 2-COLUMN FAQ -->
+      <div class="bp-faq-wrap bp-reveal">
+        <div class="bp-faq-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="bp-faq-grid">
+          <details class="bp-faq-item" open>
+            <summary>How fast can we receive a tailored cleaning scope?</summary>
+            <p>Within 24 hours of your enquiry, we deliver a written site scope, WHS &amp; SWMS documentation, and clear pricing with zero lock-in.</p>
+          </details>
+          <details class="bp-faq-item">
+            <summary>Are all ADL cleaners police-cleared and insured?</summary>
+            <p>Yes. 100% of our Adelaide &amp; regional SA crew members hold current National Police Clearances, and every site is covered by $20M public liability insurance.</p>
+          </details>
+          <details class="bp-faq-item">
+            <summary>Do you service regional South Australia?</summary>
+            <p>Yes, we cover metropolitan Adelaide as well as regional South Australian commercial, medical, and industrial facilities.</p>
+          </details>
+          <details class="bp-faq-item">
+            <summary>How do supervisor audits work?</summary>
+            <p>Our supervisors conduct regular on-site inspections and condition reporting so hygiene standards stay consistent every shift.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- 5. CLOSING CONVERSION CARD -->
+      <div class="av-cta-band bp-reveal">
+        <div class="av-cta-squircle"><img src="../adl-logo-transparent.png" alt="ADL"></div>
+        <h2>Your site’s next clean is already handled.</h2>
+        <p>Get a clear, 24-hour tailored scope for your Adelaide or regional SA facility with zero lock-in contracts.</p>
+        <div class="av-cta-actions">
+          <a class="gel-split-cta" href="../quote.html">
+            <span class="gel-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="lbl">Get a 24h Tailored Scope</span>
+            <span class="gel-chev-cap">→</span>
+          </a>
+          <a href="tel:0452342956" style="display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:999px;background:#FFFFFF;border:1px solid #E5E7EB;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;box-shadow:0 2px 8px rgba(20,34,68,.05);">0452 342 956</a>
+        </div>
+      </div>
+
+      <!-- 6. CLEAN LIGHT-MODE SAAS FOOTER -->
+      <footer class="av-footer">
+        <div class="av-footer-inner">
+          <div class="av-footer-grid">
+            <div class="av-footer-brand">
+              <strong>ADL Facility Services</strong>
+              <p>Commercial, medical, and industrial cleaning across Adelaide &amp; Regional South Australia.</p>
+              <div class="av-footer-badges-col">
+                <span class="av-footer-chip">★ 100% Police-Cleared Crews</span>
+                <span class="av-footer-chip"><span class="av-footer-dot"></span> 24h Scope Turnaround Active</span>
+              </div>
+            </div>
+
+            <div class="av-footer-col">
+              <h5>Services</h5>
+              <a href="../services.html">Infection Control</a>
+              <a href="../services.html">Commercial Office</a>
+              <a href="../services.html">Periodic Services</a>
+              <a href="../services.html">Industrial &amp; Handover</a>
+            </div>
+
+            <div class="av-footer-col">
+              <h5>Company</h5>
+              <a href="../industries.html">Industries</a>
+              <a href="../our-work.html">Our Work</a>
+              <a href="../safety.html">Safety &amp; WHS</a>
+              <a href="../careers.html">Careers</a>
+              <a href="../contact.html">Contact</a>
+            </div>
+
+            <div class="av-footer-col">
+              <h5>Request a 24h Scope</h5>
+              <p style="font-size:12.5px;color:#4B5563;line-height:1.5;margin-bottom:10px;">Enter your email and we will send a tailored site scope.</p>
+              <form class="av-footer-form" action="../quote.html" method="get">
+                <input class="av-footer-input" type="email" placeholder="you@company.com.au" aria-label="Email address">
+                <button class="av-footer-submit" type="submit" aria-label="Request scope">→</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="av-footer-bottom" style="padding-bottom:24px;border-bottom:1px solid rgba(50,78,144,0.10);">
+            <span>© 2026 ADL Facility Services. All rights reserved.</span>
+            <div style="display:flex;gap:18px;">
+              <a href="../contact.html">Terms &amp; Scope</a>
+              <a href="../privacy-policy.html">Privacy Policy</a>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 12px;">
+            <span class="av-footer-chip">ISO 9001 Quality</span>
+            <span class="av-footer-chip">WHS &amp; SWMS Certified</span>
+            <span class="av-footer-chip">$20M Public Liability</span>
+            <span class="av-footer-chip">100% Police-Cleared</span>
+            <span class="av-footer-chip">SA Owned &amp; Operated</span>
+          </div>
+        </div>
+        <div style="text-align:center;font-size:clamp(54px,11vw,144px);font-weight:800;letter-spacing:-.04em;line-height:0.86;color:rgba(20,34,68,0.06);user-select:none;margin-top:12px;" aria-hidden="true">adl facility</div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      var nav = document.getElementById('v3Dock');
+      var menu = nav && nav.querySelector('.pd-menu-toggle');
+      if (menu) menu.addEventListener('click', function(){
+        var open = menu.getAttribute('aria-expanded') !== 'true';
+        menu.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        nav.classList.toggle('is-open', open);
+      });
+      if (nav) nav.querySelectorAll('.pd-link,.pd-cta').forEach(function(link){ link.addEventListener('click', function(){ nav.classList.remove('is-open'); if(menu){ menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','Open navigation menu'); } }); });
+      /* Keep the current page marker stable; hover/focus only adds a temporary highlight. */
+      var tk = document.getElementById('s3Tick'), list = ['Commercial', 'Healthcare', 'Industrial', 'Education'], i = 0;
+      setInterval(function(){ i = (i + 1) % list.length; tk.textContent = list[i]; }, 2400);
+
+      var cards = document.querySelectorAll('.srv-bezel');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting) {
+              e.target.classList.add('is-vis');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        cards.forEach(function(c, idx){
+          c.style.transitionDelay = (idx * 55) + 'ms';
+          io.observe(c);
+        });
+      } else {
+        cards.forEach(function(c){ c.classList.add('is-vis'); });
+      }
+
+      var expItems = document.querySelectorAll('.exp-item');
+      var expGlass = document.querySelectorAll('#expFan .exp-glass');
+      var expNum = document.getElementById('expNum');
+      var expTitle = document.getElementById('expTitle');
+      var expDesc = document.getElementById('expDesc');
+      function updateExp(btn){
+        expItems.forEach(function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var labels = (btn.getAttribute('data-cards') || '').split('|');
+        expGlass.forEach(function(card, idx){ if (labels[idx]) card.setAttribute('data-text', labels[idx]); });
+        if (expNum) expNum.textContent = btn.getAttribute('data-num');
+        if (expTitle) expTitle.textContent = btn.getAttribute('data-title');
+        if (expDesc) expDesc.textContent = btn.getAttribute('data-desc');
+      }
+      expItems.forEach(function(btn){
+        btn.addEventListener('mouseenter', function(){ updateExp(btn); });
+        btn.addEventListener('click', function(){ updateExp(btn); });
+      });
+
+    })();
+  </script>
+  <script>
+    (function(){
+      var items = [
+        {
+          quote: '“ADL’s supervisor audits and written scopes took the guesswork out of our clinic’s daily sanitisation. Every crew member arrives police-cleared and consistent.”',
+          author: 'Operations Manager | Torrens Medical & Dental, Adelaide'
+        },
+        {
+          quote: '“Having 24/7 warehouse and loading-bay coverage with full WHS & SWMS documentation made our Wingfield site audits effortless.”',
+          author: 'Site Lead | Portside Logistics, Wingfield SA'
+        },
+        {
+          quote: '“Switching to ADL cut our reactive maintenance calls in half. Their condition reports flag issues before our tenants even notice them.”',
+          author: 'Facility Director | Metro Commercial Group, SA'
+        }
+      ];
+      var idx = 0;
+      var qEl = document.getElementById('tsQuoteText');
+      var aEl = document.getElementById('tsQuoteAuthor');
+      var prev = document.getElementById('tsPrevBtn');
+      var next = document.getElementById('tsNextBtn');
+      function render(i){
+        idx = (i + items.length) % items.length;
+        if(qEl) qEl.textContent = items[idx].quote;
+        if(aEl) aEl.textContent = items[idx].author;
+      }
+      if(prev) prev.addEventListener('click', function(){ render(idx - 1); });
+      if(next) next.addEventListener('click', function(){ render(idx + 1); });
+    })();
+  </script>
+  <script>
+    (function(){
+      var els = document.querySelectorAll('.bp-reveal, .srv-clean-card, .ts-dawn-card, .av-step-card, .bp-faq-item');
+      if(!('IntersectionObserver' in window)){
+        els.forEach(function(el){ el.classList.add('is-in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function(el){
+        el.classList.add('bp-reveal');
+        io.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>

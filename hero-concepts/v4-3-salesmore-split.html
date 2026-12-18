@@ -1641,43 +1641,81 @@
     @media (min-width:901px) and (max-width:1099px) { header.top-center { top:20px; } }
     @media (min-width:901px) { header.top-center { top:0 !important; } }
     @media (max-width:900px) { header.top-center { top:14px; padding:0 14px; } .pill-dock { border-radius:999px; } }
-    /* Areas of Expertise — Colored Arch + White Plan Cards inside .exp-fan */
+    /* Areas of Expertise — Full-Bleed Photo + Frosted ADL Color Melt Cards inside .exp-fan */
     .exp-fan .exp-glass.exp-plan-card {
-      width:196px;
-      height:320px;
-      padding:0;
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-start;
-      align-items:stretch;
-      background:var(--accent, #53A2C7);
-      overflow:hidden;
-    }
-    .exp-fan .exp-glass.exp-plan-card::before {
-      display:none;
-    }
-    .exp-plan-top {
       position:relative;
-      padding:16px 14px 18px;
-      min-height:142px;
+      width:206px;
+      height:316px;
+      padding:0;
+      border-radius:22px;
       display:flex;
       flex-direction:column;
       justify-content:flex-end;
-      align-items:center;
-      text-align:center;
-      color:#FFFFFF;
+      align-items:stretch;
+      background:var(--accent, #324E90);
+      border:1px solid rgba(255,255,255,.32);
+      box-shadow:0 20px 44px rgba(20,34,68,.20);
       overflow:hidden;
-      background:#142244;
+      text-decoration:none;
     }
-    .exp-plan-img {
-      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:0;
-      transition:transform .5s cubic-bezier(.22,1,.36,1);
+    .exp-fan .exp-glass.exp-plan-card::before { display:none; }
+    .exp-bleed-img {
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover; display:block; z-index:0;
+      transition:transform .55s cubic-bezier(.22,1,.36,1);
     }
-    .exp-plan-card:hover .exp-plan-img { transform:scale(1.08); }
-    .exp-plan-top::after {
-      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-      background:linear-gradient(180deg, rgba(16,27,54,.14) 0%, rgba(16,27,54,.78) 100%);
+    .exp-plan-card:hover .exp-bleed-img { transform:scale(1.08); }
+    .exp-bleed-melt {
+      position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:
+        linear-gradient(180deg, rgba(20,34,68,.06) 0%, rgba(20,34,68,.12) 44%, color-mix(in srgb, var(--accent, #324E90) 86%, transparent) 72%, var(--accent, #324E90) 100%);
     }
+    .exp-bleed-content {
+      position:relative; z-index:2;
+      padding:16px 14px 14px;
+      display:flex; flex-direction:column; gap:10px;
+      color:#FFFFFF;
+      text-align:left;
+    }
+    .exp-bleed-content h3 {
+      margin:0;
+      font-size:20px; font-weight:700; line-height:1.08; letter-spacing:-.025em;
+      color:#FFFFFF;
+      text-shadow:0 2px 12px rgba(20,34,68,.35);
+    }
+    .exp-bleed-meta {
+      display:flex; align-items:center; gap:9px;
+      padding-top:8px;
+      border-top:1px solid rgba(255,255,255,.18);
+    }
+    .exp-bleed-badge {
+      width:34px; height:38px; border-radius:9px; flex:none;
+      background:#FFFFFF; color:var(--ink);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      overflow:hidden;
+      box-shadow:0 4px 10px rgba(20,34,68,.20);
+    }
+    .exp-bleed-badge small {
+      width:100%; text-align:center;
+      font-size:7.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+      background:var(--lime); color:var(--ink); padding:2px 0 1px; line-height:1.1;
+    }
+    .exp-bleed-badge strong {
+      font-size:12.5px; font-weight:800; line-height:1.25; color:var(--ink);
+    }
+    .exp-bleed-info { flex:1; min-width:0; }
+    .exp-bleed-info b {
+      display:block; font-size:10.5px; font-weight:700; color:#FFFFFF;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .exp-bleed-info span {
+      display:block; font-size:9.5px; line-height:1.3; color:rgba(255,255,255,.82);
+    }
+    .exp-bleed-go {
+      font-size:10px; font-weight:700; color:var(--cream); flex:none; white-space:nowrap;
+      transition:transform .22s ease;
+    }
+    .exp-plan-card:hover .exp-bleed-go { transform:translateX(3px); }
     .exp-plan-arc { display:none; }
     .exp-plan-pill {
       position:absolute;
@@ -2362,70 +2400,76 @@
       </div>
 
       <div class="exp-fan">
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-12;--accent:#324E90;">
-          <div class="exp-plan-top">
-            <img class="exp-plan-img" src="images/work/adl-work-01.jpg" alt="Shopping Centres commercial floor care" loading="lazy">
-            <h3>Shopping Centres</h3>
-          </div>
-          <div class="exp-plan-body">
-            <span class="exp-plan-lbl">Scope</span>
-            <ul><li>High-traffic floors</li><li>Food court hygiene</li><li>Restroom audits</li></ul>
-            <span class="exp-plan-btn">Explore</span>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-12;--accent:#2E7EA6;">
+          <img class="exp-bleed-img" src="images/work/adl-work-01.jpg" alt="Shopping Centres commercial floor care" loading="lazy">
+          <span class="exp-bleed-melt" aria-hidden="true"></span>
+          <div class="exp-bleed-content">
+            <h3>Shopping<br>Centres</h3>
+            <div class="exp-bleed-meta">
+              <span class="exp-bleed-badge"><small>SA</small><strong>01</strong></span>
+              <div class="exp-bleed-info"><b>Retail &amp; Malls</b><span>Floors · Food courts</span></div>
+              <span class="exp-bleed-go">→</span>
+            </div>
           </div>
         </a>
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-6;--accent:#53A2C7;">
-          <div class="exp-plan-top">
-            <img class="exp-plan-img" src="images/work/adl-work-05.jpg" alt="Major Venues concourse and dining upkeep" loading="lazy">
-            <h3>Major Venues</h3>
-          </div>
-          <div class="exp-plan-body">
-            <span class="exp-plan-lbl">Scope</span>
-            <ul><li>Event turnarounds</li><li>Seating &amp; concourse</li><li>Waste streams</li></ul>
-            <span class="exp-plan-btn">Explore</span>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-6;--accent:#324E90;">
+          <img class="exp-bleed-img" src="images/work/adl-work-05.jpg" alt="Major Venues concourse and dining upkeep" loading="lazy">
+          <span class="exp-bleed-melt" aria-hidden="true"></span>
+          <div class="exp-bleed-content">
+            <h3>Major<br>Venues</h3>
+            <div class="exp-bleed-meta">
+              <span class="exp-bleed-badge"><small>SA</small><strong>02</strong></span>
+              <div class="exp-bleed-info"><b>Event Care</b><span>Seating · Concourse</span></div>
+              <span class="exp-bleed-go">→</span>
+            </div>
           </div>
         </a>
         <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-1;--accent:#142244;">
-          <div class="exp-plan-top">
-            <img class="exp-plan-img" src="images/work/adl-work-03.jpg" alt="Corporate Offices boardroom presentation" loading="lazy">
-            <h3>Corporate Offices</h3>
-          </div>
-          <div class="exp-plan-body">
-            <span class="exp-plan-lbl">Scope</span>
-            <ul><li>After-hours upkeep</li><li>Workstations &amp; glass</li><li>Kitchen sanitising</li></ul>
-            <span class="exp-plan-btn">Explore</span>
-          </div>
-        </a>
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:4;--accent:#324E90;">
-          <div class="exp-plan-top">
-            <img class="exp-plan-img" src="images/work/adl-work-10.jpg" alt="Community halls and timber floor care" loading="lazy">
-            <h3>Community</h3>
-          </div>
-          <div class="exp-plan-body">
-            <span class="exp-plan-lbl">Scope</span>
-            <ul><li>Halls &amp; hubs</li><li>Touchpoint care</li><li>Flexible schedules</li></ul>
-            <span class="exp-plan-btn">Explore</span>
+          <img class="exp-bleed-img" src="images/work/adl-work-03.jpg" alt="Corporate Offices boardroom presentation" loading="lazy">
+          <span class="exp-bleed-melt" aria-hidden="true"></span>
+          <div class="exp-bleed-content">
+            <h3>Corporate<br>Offices</h3>
+            <div class="exp-bleed-meta">
+              <span class="exp-bleed-badge"><small>SA</small><strong>03</strong></span>
+              <div class="exp-bleed-info"><b>CBD Suites</b><span>Desks · Glass · Kitchen</span></div>
+              <span class="exp-bleed-go">→</span>
+            </div>
           </div>
         </a>
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:9;--accent:#53A2C7;">
-          <div class="exp-plan-top">
-            <img class="exp-plan-img" src="images/work/adl-work-02.jpg" alt="Council and civic facility lobby care" loading="lazy">
-            <h3>Council</h3>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:4;--accent:#2E7EA6;">
+          <img class="exp-bleed-img" src="images/work/adl-work-10.jpg" alt="Community halls and timber floor care" loading="lazy">
+          <span class="exp-bleed-melt" aria-hidden="true"></span>
+          <div class="exp-bleed-content">
+            <h3>Community<br>Hubs</h3>
+            <div class="exp-bleed-meta">
+              <span class="exp-bleed-badge"><small>SA</small><strong>04</strong></span>
+              <div class="exp-bleed-info"><b>Local Halls</b><span>Touchpoints · Floors</span></div>
+              <span class="exp-bleed-go">→</span>
+            </div>
           </div>
-          <div class="exp-plan-body">
-            <span class="exp-plan-lbl">Scope</span>
-            <ul><li>WHS &amp; SWMS ready</li><li>Civic facilities</li><li>Condition reports</li></ul>
-            <span class="exp-plan-btn">Explore</span>
+        </a>
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:9;--accent:#324E90;">
+          <img class="exp-bleed-img" src="images/work/adl-work-02.jpg" alt="Council and civic facility lobby care" loading="lazy">
+          <span class="exp-bleed-melt" aria-hidden="true"></span>
+          <div class="exp-bleed-content">
+            <h3>Council<br>Sites</h3>
+            <div class="exp-bleed-meta">
+              <span class="exp-bleed-badge"><small>SA</small><strong>05</strong></span>
+              <div class="exp-bleed-info"><b>Civic Care</b><span>WHS · SWMS · Audits</span></div>
+              <span class="exp-bleed-go">→</span>
+            </div>
           </div>
         </a>
         <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:14;--accent:#142244;">
-          <div class="exp-plan-top">
-            <img class="exp-plan-img" src="images/work/adl-work-07.jpg" alt="Education and early learning floor polish" loading="lazy">
-            <h3>Education</h3>
-          </div>
-          <div class="exp-plan-body">
-            <span class="exp-plan-lbl">Scope</span>
-            <ul><li>Police-cleared crew</li><li>Child-safe agents</li><li>Classrooms &amp; gyms</li></ul>
-            <span class="exp-plan-btn">Explore</span>
+          <img class="exp-bleed-img" src="images/work/adl-work-07.jpg" alt="Education and early learning floor polish" loading="lazy">
+          <span class="exp-bleed-melt" aria-hidden="true"></span>
+          <div class="exp-bleed-content">
+            <h3>Education<br>&amp; Childcare</h3>
+            <div class="exp-bleed-meta">
+              <span class="exp-bleed-badge"><small>SA</small><strong>06</strong></span>
+              <div class="exp-bleed-info"><b>WWCC Crews</b><span>Child-safe · Classrooms</span></div>
+              <span class="exp-bleed-go">→</span>
+            </div>
           </div>
         </a>
       </div>

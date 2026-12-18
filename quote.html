@@ -46,14 +46,14 @@
     }
 
     /* Liquid Glass & Chrome Rim CTA (ADL Palette + Magnetic Refraction Hover) */
-    .cr-apply-cta { --bx:50%; --by:50%; --tx:0px; --ty:0px; position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 26px 0 8px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-family:inherit; font-size:14px; font-weight:600; letter-spacing:-.01em; cursor:pointer; background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); background-size:210% 210%; border:1.5px solid rgba(255,255,255,.6); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,34,68,.46), inset 0 0 14px rgba(124,197,223,.32), 0 12px 26px -4px rgba(50,78,144,.38), 0 8px 22px -2px rgba(83,162,199,.40); overflow:visible; transform:translate3d(var(--tx), var(--ty), 0); transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease, border-color .28s ease; animation:crLiquidFlow 7s ease-in-out infinite alternate; }
+    .cr-apply-cta { --bx:50%; --by:50%; --tx:0px; --ty:0px; position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:12px; height:50px; padding:0 24px 0 7px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.01em; cursor:pointer; background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); background-size:210% 210%; border:1.5px solid rgba(255,255,255,.6); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,34,68,.46), inset 0 0 14px rgba(124,197,223,.32), 0 12px 26px -4px rgba(50,78,144,.38), 0 8px 22px -2px rgba(83,162,199,.40); overflow:visible; transform:translate3d(var(--tx), var(--ty), 0); transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease, border-color .28s ease; animation:crLiquidFlow 7s ease-in-out infinite alternate; }
     .cr-apply-cta::before { content:""; position:absolute; left:8%; right:8%; bottom:-11px; height:24px; border-radius:999px; background:linear-gradient(90deg, rgba(50,78,144,.52) 0%, rgba(83,162,199,.72) 52%, rgba(207,214,97,.78) 100%); filter:blur(15px); z-index:-1; opacity:.82; transition:opacity .32s ease, transform .32s ease, filter .32s ease; pointer-events:none; }
     .cr-apply-cta::after { content:""; position:absolute; inset:-4px; border-radius:9999px; border:1.5px solid rgba(83,162,199,.0); background:linear-gradient(120deg, rgba(83,162,199,.22), rgba(207,214,97,.22)); opacity:0; transform:scale(.94); z-index:-2; filter:blur(2px); transition:opacity .35s ease, transform .42s cubic-bezier(.22,1.2,.36,1), border-color .35s ease; pointer-events:none; }
     .cr-apply-glass { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
     .cr-apply-glass::before { content:""; position:absolute; left:10px; right:10px; top:2px; height:44%; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.08) 70%, transparent 100%); }
     .cr-apply-glass::after { content:""; position:absolute; inset:0; background:radial-gradient(130px circle at var(--bx) var(--by), rgba(255,255,255,.58), rgba(207,214,97,.26) 42%, transparent 72%); opacity:0; transition:opacity .28s ease; }
-    .cr-apply-badge { position:relative; z-index:1; width:36px; height:36px; border-radius:50%; background:#FFFFFF; display:grid; place-items:center; flex:none; box-shadow:0 3px 10px rgba(20,34,68,.22), inset 0 -1px 2px rgba(50,78,144,.14); transition:transform .36s cubic-bezier(.22,1.35,.36,1), box-shadow .3s ease; }
-    .cr-apply-badge svg { width:17px; height:17px; color:var(--navy); transition:transform .32s ease; }
+    .cr-apply-badge { position:relative; z-index:1; width:36px; height:36px; border-radius:50%; background:#FFFFFF; display:grid; place-items:center; flex:none; box-shadow:0 3px 10px rgba(20,34,68,.22), inset 0 -1px 2px rgba(50,78,144,.14); transition:transform .36s cubic-bezier(.22,1.35,.36,1); }
+    .cr-apply-badge svg { width:17px; height:17px; color:var(--navy); }
     .cr-apply-dot { position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; box-shadow:0 0 6px rgba(207,214,97,.95); }
     .cr-apply-label { position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; text-shadow:0 1px 2px rgba(20,34,68,.28); }
     .cr-apply-arrow { display:inline-block; transition:transform .32s cubic-bezier(.22,1.3,.36,1); }
@@ -61,7 +61,7 @@
     .cr-apply-cta:hover::before { opacity:1; transform:scaleX(1.1) translateY(3px); filter:blur(18px); }
     .cr-apply-cta:hover::after { opacity:1; transform:scale(1.04); border-color:rgba(207,214,97,.65); }
     .cr-apply-cta:hover .cr-apply-glass::after { opacity:1; }
-    .cr-apply-cta:hover .cr-apply-badge { transform:scale(1.1) rotate(-8deg); box-shadow:0 6px 14px rgba(20,34,68,.28); }
+    .cr-apply-cta:hover .cr-apply-badge { transform:scale(1.1) rotate(-8deg); }
     .cr-apply-cta:hover .cr-apply-arrow { transform:translateX(5px); }
     .cr-apply-cta:active { transform:translate3d(var(--tx), -1px, 0) scale(.985); }
     @keyframes crLiquidFlow {
@@ -70,51 +70,96 @@
       100% { background-position:20% 50%; }
     }
 
-    /* Quote Page Layout — 24h Scope Tap-to-Select Flow */
-    .qt-wrap { max-width:980px; margin:0 auto; padding:104px clamp(20px,4vw,48px) 48px; }
-    .qt-hero { text-align:center; max-width:740px; margin:0 auto 34px; }
-    .qt-pill { display:inline-flex; align-items:center; gap:8px; padding:7px 18px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(50,78,144,.14); color:var(--navy); font-size:12px; font-weight:600; box-shadow:0 6px 16px rgba(20,34,68,.06); margin-bottom:18px; }
+    /* Careers-Style 2-Column 3-Step Quote Sheet */
+    .qt-wrap { max-width:960px; margin:0 auto; padding:98px clamp(16px,4vw,40px) 48px; }
+    .qt-hero { text-align:center; max-width:680px; margin:0 auto 28px; }
+    .qt-pill { display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(50,78,144,.14); color:var(--navy); font-size:12px; font-weight:600; box-shadow:0 6px 16px rgba(20,34,68,.06); margin-bottom:14px; }
     .qt-pill-dot { width:7px; height:7px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 4px rgba(34,197,94,.16); }
-    .qt-hero h1 { font-size:clamp(34px,5vw,54px); font-weight:700; line-height:1.08; letter-spacing:-.03em; color:var(--ink); margin-bottom:12px; }
+    .qt-hero h1 { font-size:clamp(32px,4.6vw,48px); font-weight:700; line-height:1.08; letter-spacing:-.03em; color:var(--ink); margin-bottom:10px; }
     .qt-hero h1 span { color:var(--navy); }
-    .qt-hero p { font-size:15px; line-height:1.65; color:#4B5563; max-width:56ch; margin:0 auto; }
+    .qt-hero p { font-size:14.5px; line-height:1.6; color:#4B5563; }
 
-    .qt-card { background:#FFFFFF; border:1px solid rgba(50,78,144,.12); border-radius:26px; padding:clamp(22px,4vw,38px); box-shadow:0 20px 50px rgba(20,34,68,.08); }
-    .qt-step { padding-bottom:24px; margin-bottom:24px; border-bottom:1px solid rgba(50,78,144,.10); }
-    .qt-step:last-of-type { border-bottom:0; margin-bottom:16px; padding-bottom:0; }
-    .qt-step-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
-    .qt-step-head h2 { font-size:16px; font-weight:700; color:var(--ink); }
-    .qt-step-badge { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); background:#EEF4FA; padding:4px 10px; border-radius:999px; }
+    .cr-drawer { background:#FFFFFF; border-radius:26px; box-shadow:0 24px 68px rgba(15,23,42,.10), 0 0 0 1px rgba(20,34,68,.06); display:flex; flex-direction:column; overflow:hidden; }
+    .cr-drawer-head { position:relative; padding:26px 28px 20px; text-align:center; background:linear-gradient(180deg,#E5F1FF 0%,#F5F9FF 62%,#FFFFFF 100%); border-bottom:1px solid #F1F5F9; }
+    .cr-drawer-avatars { display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; }
+    .cr-av { width:38px; height:38px; border-radius:50%; border:2.5px solid #FFFFFF; display:grid; place-items:center; font-size:11px; font-weight:700; color:#FFFFFF; box-shadow:0 4px 12px rgba(20,34,68,.12); margin-left:-8px; }
+    .cr-av:first-child { margin-left:0; background:linear-gradient(135deg,#324E90,#53A2C7); }
+    .cr-av:nth-child(2) { width:46px; height:46px; background:#FFFFFF; padding:6px; z-index:2; }
+    .cr-av:nth-child(2) img { width:100%; height:100%; object-fit:contain; }
+    .cr-av:nth-child(3) { background:linear-gradient(135deg,#142244,#324E90); }
+    .cr-drawer-head h2 { font-size:21px; font-weight:700; color:var(--ink); letter-spacing:-.02em; margin-bottom:3px; }
+    .cr-drawer-head p { font-size:13px; color:#64748B; }
 
-    .qt-chips { display:flex; flex-wrap:wrap; gap:9px; }
-    .qt-chip { position:relative; cursor:pointer; }
-    .qt-chip input { position:absolute; opacity:0; pointer-events:none; }
-    .qt-chip span { display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:999px; border:1.5px solid #D1D5DB; background:#F8FAFC; font-size:13px; font-weight:500; color:var(--ink); transition:all .2s ease; }
-    .qt-chip span:hover { border-color:var(--sky); background:#FFFFFF; }
-    .qt-chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#FFFFFF; box-shadow:0 6px 16px rgba(50,78,144,.22); }
+    .cr-drawer-body { display:grid; grid-template-columns:210px 1fr; min-height:430px; }
+    .cr-drawer-side { background:#FAFBFD; border-right:1px solid #F1F5F9; padding:18px 14px; display:flex; flex-direction:column; gap:6px; }
+    .cr-side-label { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#94A3B8; padding:4px 10px 8px; }
+    .cr-step-tab { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:11px 12px; border:1px solid transparent; border-radius:12px; background:transparent; color:#475569; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; text-align:left; transition:background .18s, color .18s, border-color .18s, box-shadow .18s; }
+    .cr-step-tab span { display:inline-flex; align-items:center; gap:8px; }
+    .cr-step-tab .chev { font-size:14px; opacity:.4; transition:transform .2s, opacity .2s; }
+    .cr-step-tab:hover { background:#FFFFFF; color:var(--ink); }
+    .cr-step-tab.is-active { background:#FFFFFF; color:var(--navy); border-color:rgba(50,78,144,.14); box-shadow:0 4px 12px rgba(20,34,68,.06); }
+    .cr-step-tab.is-active .chev { opacity:1; transform:translateX(2px); color:var(--navy); }
+    .cr-side-prog { margin-top:auto; padding:12px 10px 4px; }
+    .cr-side-prog small { display:flex; justify-content:space-between; font-size:11px; font-weight:600; color:#64748B; margin-bottom:6px; }
+    .cr-prog-track { height:5px; border-radius:999px; background:#E2E8F0; overflow:hidden; }
+    .cr-prog-bar { height:100%; width:33.33%; border-radius:999px; background:linear-gradient(90deg,var(--navy),var(--sky)); transition:width .35s cubic-bezier(.22,1,.36,1); }
 
-    .qt-subgrid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-    .qt-frow { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .qt-field { display:grid; gap:6px; margin-bottom:14px; }
-    .qt-field label { font-size:12px; font-weight:600; color:var(--ink); }
-    .qt-field input, .qt-field textarea { width:100%; padding:11px 14px; border:1.5px solid #D1D5DB; border-radius:12px; font-family:inherit; font-size:13.5px; color:var(--ink); background:#FFFFFF; outline:none; transition:border-color .2s, box-shadow .2s; }
-    .qt-field input:focus, .qt-field textarea:focus { border-color:var(--sky); box-shadow:0 0 0 3px rgba(83,162,199,.15); }
-    .qt-field textarea { min-height:84px; resize:vertical; }
+    .cr-drawer-main { padding:24px 28px; display:flex; flex-direction:column; }
+    .cr-step-pane { display:none; animation:crStepSlide .32s cubic-bezier(.22,1,.36,1) both; }
+    .cr-step-pane.is-active { display:flex; flex-direction:column; flex:1; }
+    @keyframes crStepSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .cr-pane-title { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:14px; }
 
-    .qt-summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:14px 18px; border-radius:16px; background:#F1F5F9; border:1px solid rgba(50,78,144,.12); margin-bottom:20px; font-size:12.5px; color:var(--ink); }
-    .qt-summary strong { color:var(--navy); }
-    .qt-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
-    .qt-note { font-size:12px; color:#4B5563; }
+    .cr-form { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .cr-field { display:flex; flex-direction:column; gap:6px; }
+    .cr-field.full { grid-column:1 / -1; }
+    .cr-field label { font-size:11.5px; font-weight:600; color:#475569; }
+    .cr-field input, .cr-field textarea { width:100%; padding:0 13px; border:1px solid #E2E8F0; border-radius:11px; background:#F8FAFC; font-family:inherit; font-size:13px; color:var(--ink); outline:none; transition:border-color .18s, background .18s, box-shadow .18s; }
+    .cr-field input { height:42px; }
+    .cr-field textarea { padding:11px 13px; min-height:78px; resize:vertical; }
+    .cr-field input:focus, .cr-field textarea:focus { border-color:var(--sky); background:#FFFFFF; box-shadow:0 0 0 3px rgba(83,162,199,.14); }
 
-    .qt-done { display:none; margin-top:18px; padding:18px 20px; border-radius:16px; background:rgba(207,214,97,.22); border:1px solid var(--lime); font-size:13.5px; line-height:1.65; color:var(--ink); }
-    .qt-done.show { display:block; }
+    .cr-chip-group { display:flex; flex-wrap:wrap; gap:7px; }
+    .cr-chip { position:relative; cursor:pointer; }
+    .cr-chip input { position:absolute; opacity:0; pointer-events:none; }
+    .cr-chip span { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid #E2E8F0; background:#F8FAFC; font-size:12px; font-weight:500; color:var(--ink); transition:all .16s ease; user-select:none; }
+    .cr-chip:hover span { border-color:var(--sky); }
+    .cr-chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#FFFFFF; font-weight:600; box-shadow:0 4px 10px rgba(50,78,144,.22); }
 
-    @media (max-width:760px) {
-      .qt-subgrid, .qt-frow { grid-template-columns:1fr; }
+    /* Step 2: Interactive Yes / No Quick Quiz */
+    .cr-quiz-list { display:flex; flex-direction:column; gap:10px; }
+    .cr-quiz-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-radius:14px; background:#F8FAFC; border:1px solid #E2E8F0; transition:border-color .2s, background .2s; }
+    .cr-quiz-row:hover { border-color:rgba(83,162,199,.45); background:#FFFFFF; }
+    .cr-quiz-q { font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.35; }
+    .cr-quiz-q small { display:block; font-size:11px; font-weight:400; color:#64748B; margin-top:2px; }
+    .cr-yn-pair { display:inline-flex; gap:6px; flex:none; }
+    .cr-yn { position:relative; cursor:pointer; }
+    .cr-yn input { position:absolute; opacity:0; pointer-events:none; }
+    .cr-yn span { display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:32px; padding:0 11px; border-radius:999px; border:1px solid #CBD5E1; background:#FFFFFF; font-size:12px; font-weight:700; color:#475569; transition:all .18s ease; user-select:none; }
+    .cr-yn.is-yes input:checked + span { background:#16A34A; border-color:#16A34A; color:#FFFFFF; box-shadow:0 4px 10px rgba(22,163,74,.25); }
+    .cr-yn.is-no input:checked + span { background:var(--ink); border-color:var(--ink); color:#FFFFFF; box-shadow:0 4px 10px rgba(20,34,68,.20); }
+
+    .cr-drawer-foot { margin-top:auto; padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .cr-btn-ghost { height:42px; padding:0 18px; border-radius:999px; border:1px solid #D1D5DB; background:#FFFFFF; color:#475569; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .18s; }
+    .cr-btn-ghost:hover { background:#F8FAFC; }
+
+    .cr-success-pane { display:none; text-align:center; padding:32px 16px; animation:crStepSlide .38s cubic-bezier(.22,1,.36,1) both; }
+    .cr-success-pane.is-active { display:block; }
+    .cr-success-ring { width:64px; height:64px; border-radius:50%; background:#DCFCE7; color:#16A34A; display:grid; place-items:center; margin:0 auto 14px; font-size:28px; font-weight:800; box-shadow:0 10px 24px rgba(22,163,74,.2); }
+    .cr-success-pane h3 { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+    .cr-success-pane p { font-size:13.5px; color:#4B5563; line-height:1.6; max-width:40ch; margin:0 auto 20px; }
+
+    @media (max-width:740px) {
+      .cr-drawer-body { grid-template-columns:1fr; }
+      .cr-drawer-side { flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid #F1F5F9; padding:10px 14px; }
+      .cr-side-label, .cr-side-prog { display:none; }
+      .cr-step-tab { width:auto; white-space:nowrap; }
+      .cr-form { grid-template-columns:1fr; }
+      .cr-quiz-row { flex-direction:column; align-items:flex-start; }
     }
 
     /* Shared Light-Mode SaaS Footer */
-    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
+    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:72px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
     .av-footer-inner { width:100%; max-width:1200px; margin:0 auto; }
     .av-footer-grid { display:grid; grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr; gap:32px; padding-bottom:40px; border-bottom:1px solid rgba(50,78,144,.12); }
     .av-footer-brand strong { display:block; font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; }
@@ -160,89 +205,186 @@
     <section class="qt-hero">
       <span class="qt-pill"><span class="qt-pill-dot"></span> 24h Site Scope Turnaround</span>
       <h1>Request a tailored <span>site scope.</span></h1>
-      <p>Tap your facility type, cleaning frequency, and Adelaide region below. Minimal typing — our operations team will send a practical scope within 24 hours.</p>
+      <p>Tap your facility options, answer a quick Yes/No checklist, and our Adelaide operations team will send a practical scope within 24 hours.</p>
     </section>
 
-    <form class="qt-card" id="quoteForm">
-      <div class="qt-step">
-        <div class="qt-step-head">
-          <h2>1. Select Facility / Service Type</h2>
-          <span class="qt-step-badge">Tap to select</span>
+    <section class="cr-drawer" aria-label="24h Quote Request Form">
+      <div class="cr-drawer-head">
+        <div class="cr-drawer-avatars" aria-hidden="true">
+          <span class="cr-av">SA</span>
+          <span class="cr-av"><img src="./adl-logo-transparent.png" alt="ADL"></span>
+          <span class="cr-av">24h</span>
         </div>
-        <div class="qt-chips" id="serviceChips">
-          <label class="qt-chip"><input type="radio" name="service" value="Commercial & Office" data-slug="commercial-office" checked><span>Commercial &amp; Office</span></label>
-          <label class="qt-chip"><input type="radio" name="service" value="Medical & Dental" data-slug="specialist"><span>Medical &amp; Dental</span></label>
-          <label class="qt-chip"><input type="radio" name="service" value="Childcare & Education" data-slug="childcare-education"><span>Childcare &amp; Education</span></label>
-          <label class="qt-chip"><input type="radio" name="service" value="Industrial & Handover" data-slug="industrial-construction"><span>Industrial &amp; Handover</span></label>
-          <label class="qt-chip"><input type="radio" name="service" value="Periodic / Floor Care" data-slug="periodic"><span>Periodic / Floor Care</span></label>
-          <label class="qt-chip"><input type="radio" name="service" value="Facility Maintenance" data-slug="facility-maintenance"><span>Facility Maintenance</span></label>
-        </div>
+        <h2>24h Site Scope Builder</h2>
+        <p>Tap-to-select your site requirements in under 60 seconds.</p>
       </div>
 
-      <div class="qt-step qt-subgrid">
-        <div>
-          <div class="qt-step-head">
-            <h2>2. Frequency</h2>
-            <span class="qt-step-badge">Schedule</span>
+      <div class="cr-drawer-body">
+        <aside class="cr-drawer-side" aria-label="Quote steps">
+          <div class="cr-side-label">Scope Steps</div>
+          <button class="cr-step-tab is-active" type="button" data-step="1">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg> Site &amp; Scope</span>
+            <span class="chev">›</span>
+          </button>
+          <button class="cr-step-tab" type="button" data-step="2">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Quick Quiz</span>
+            <span class="chev">›</span>
+          </button>
+          <button class="cr-step-tab" type="button" data-step="3">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> Your Details</span>
+            <span class="chev">›</span>
+          </button>
+
+          <div class="cr-side-prog">
+            <small><span>Progress</span><span id="stepPct">Step 1/3</span></small>
+            <div class="cr-prog-track"><div class="cr-prog-bar" id="stepBar"></div></div>
           </div>
-          <div class="qt-chips" id="freqChips">
-            <label class="qt-chip"><input type="radio" name="frequency" value="Daily" checked><span>Daily</span></label>
-            <label class="qt-chip"><input type="radio" name="frequency" value="3x Weekly"><span>3x Weekly</span></label>
-            <label class="qt-chip"><input type="radio" name="frequency" value="Weekly"><span>Weekly</span></label>
-            <label class="qt-chip"><input type="radio" name="frequency" value="One-Off / Handover"><span>One-Off / Handover</span></label>
+        </aside>
+
+        <div class="cr-drawer-main">
+          <form id="quoteForm" style="display:flex;flex-direction:column;flex:1;">
+            <!-- Step 1: Site & Scope -->
+            <div class="cr-step-pane is-active" data-pane="1">
+              <div class="cr-pane-title">1. Site &amp; Scope (Tap to Select)</div>
+              <div class="cr-form">
+                <div class="cr-field full">
+                  <label>Facility / Service Type</label>
+                  <div class="cr-chip-group" id="serviceChips">
+                    <label class="cr-chip"><input type="radio" name="service" value="Commercial & Office" data-slug="commercial-office" checked><span>Commercial &amp; Office</span></label>
+                    <label class="cr-chip"><input type="radio" name="service" value="Medical & Dental" data-slug="specialist"><span>Medical &amp; Dental</span></label>
+                    <label class="cr-chip"><input type="radio" name="service" value="Childcare & Education" data-slug="childcare-education"><span>Childcare &amp; Education</span></label>
+                    <label class="cr-chip"><input type="radio" name="service" value="Industrial & Handover" data-slug="industrial-construction"><span>Industrial &amp; Handover</span></label>
+                    <label class="cr-chip"><input type="radio" name="service" value="Periodic / Floor Care" data-slug="periodic"><span>Periodic / Floor Care</span></label>
+                    <label class="cr-chip"><input type="radio" name="service" value="Facility Maintenance" data-slug="facility-maintenance"><span>Facility Maintenance</span></label>
+                  </div>
+                </div>
+                <div class="cr-field full">
+                  <label>Cleaning Frequency</label>
+                  <div class="cr-chip-group">
+                    <label class="cr-chip"><input type="radio" name="frequency" value="Daily" checked><span>Daily</span></label>
+                    <label class="cr-chip"><input type="radio" name="frequency" value="3x Weekly"><span>3x Weekly</span></label>
+                    <label class="cr-chip"><input type="radio" name="frequency" value="Weekly"><span>Weekly</span></label>
+                    <label class="cr-chip"><input type="radio" name="frequency" value="One-Off / Handover"><span>One-Off / Handover</span></label>
+                  </div>
+                </div>
+                <div class="cr-field full">
+                  <label>Adelaide Region</label>
+                  <div class="cr-chip-group">
+                    <label class="cr-chip"><input type="radio" name="region" value="Adelaide CBD" checked><span>Adelaide CBD</span></label>
+                    <label class="cr-chip"><input type="radio" name="region" value="Inner Suburbs"><span>Inner Suburbs</span></label>
+                    <label class="cr-chip"><input type="radio" name="region" value="North / South"><span>North / South</span></label>
+                    <label class="cr-chip"><input type="radio" name="region" value="Regional SA"><span>Regional SA</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="cr-drawer-foot">
+                <button class="cr-apply-cta" type="button" data-goto="2" style="margin-left:auto;">
+                  <span class="cr-apply-glass" aria-hidden="true"></span>
+                  <span class="cr-apply-badge" aria-hidden="true"><span class="cr-apply-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                  <span class="cr-apply-label">Next: Quick Quiz <span class="cr-apply-arrow">→</span></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Yes / No Quick Quiz -->
+            <div class="cr-step-pane" data-pane="2">
+              <div class="cr-pane-title">2. Quick Site Checklist (Yes / No)</div>
+              <div class="cr-quiz-list">
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">After-hours or weekend access?<small>Alarmed or key-fob entry</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_afterhours" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_afterhours" value="No"><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">Consumables &amp; bin liners restocking?<small>Washroom paper, soap &amp; kitchen supplies</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_consumables" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_consumables" value="No"><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">Machine floor scrubbing or carpet care?<small>Periodic strip &amp; seal or steam clean</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_floors" value="Yes"><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_floors" value="No" checked><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">WHS / SWMS &amp; Police Clearance pack needed?<small>For medical, school, or government sites</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_whs" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_whs" value="No"><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">Urgent 24h site walk-through?<small>On-site inspection with our Adelaide ops lead</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_walkthrough" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_walkthrough" value="No"><span>No</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="cr-drawer-foot">
+                <button class="cr-btn-ghost" type="button" data-goto="1">← Back</button>
+                <button class="cr-apply-cta" type="button" data-goto="3">
+                  <span class="cr-apply-glass" aria-hidden="true"></span>
+                  <span class="cr-apply-badge" aria-hidden="true"><span class="cr-apply-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                  <span class="cr-apply-label">Next: Your Details <span class="cr-apply-arrow">→</span></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <div class="cr-step-pane" data-pane="3">
+              <div class="cr-pane-title">3. Your Contact Details</div>
+              <div class="cr-form">
+                <div class="cr-field">
+                  <label for="qname">Name / Organisation</label>
+                  <input id="qname" type="text" placeholder="Jane Smith, Acme Corp" required>
+                </div>
+                <div class="cr-field">
+                  <label for="qphone">Phone Number</label>
+                  <input id="qphone" type="tel" placeholder="04XX XXX XXX" required>
+                </div>
+                <div class="cr-field">
+                  <label for="qemail">Email Address</label>
+                  <input id="qemail" type="email" placeholder="you@company.com.au" required>
+                </div>
+                <div class="cr-field">
+                  <label for="qsuburb">Suburb (optional)</label>
+                  <input id="qsuburb" type="text" placeholder="e.g. Norwood, Mile End">
+                </div>
+                <div class="cr-field full">
+                  <label for="qnotes">Site Notes (optional)</label>
+                  <textarea id="qnotes" placeholder="Approximate m², access hours, or specific compliance requirements..."></textarea>
+                </div>
+              </div>
+              <div class="cr-drawer-foot">
+                <button class="cr-btn-ghost" type="button" data-goto="2">← Back</button>
+                <button class="cr-apply-cta" type="submit">
+                  <span class="cr-apply-glass" aria-hidden="true"></span>
+                  <span class="cr-apply-badge" aria-hidden="true"><span class="cr-apply-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                  <span class="cr-apply-label">Request 24h Scope <span class="cr-apply-arrow">→</span></span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="cr-success-pane" id="quoteSuccess">
+            <div class="cr-success-ring">✓</div>
+            <h3>24h Scope Request Received!</h3>
+            <p>Thank you — our Adelaide operations team will review your site scope and follow up within 24 hours, or call <a href="tel:0452342956" style="color:var(--navy);font-weight:700;text-decoration:none;">0452 342 956</a>.</p>
+            <button class="cr-apply-cta" type="button" id="resetQuoteBtn" style="margin:0 auto;">
+              <span class="cr-apply-glass" aria-hidden="true"></span>
+              <span class="cr-apply-badge" aria-hidden="true"><span class="cr-apply-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="cr-apply-label">Start Another Scope <span class="cr-apply-arrow">→</span></span>
+            </button>
           </div>
         </div>
-        <div>
-          <div class="qt-step-head">
-            <h2>3. Adelaide Region</h2>
-            <span class="qt-step-badge">SA Metro &amp; Regional</span>
-          </div>
-          <div class="qt-chips" id="regionChips">
-            <label class="qt-chip"><input type="radio" name="region" value="Adelaide CBD" checked><span>Adelaide CBD</span></label>
-            <label class="qt-chip"><input type="radio" name="region" value="Inner Suburbs"><span>Inner Suburbs</span></label>
-            <label class="qt-chip"><input type="radio" name="region" value="North / South"><span>North / South</span></label>
-            <label class="qt-chip"><input type="radio" name="region" value="Regional SA"><span>Regional SA</span></label>
-          </div>
-        </div>
       </div>
-
-      <div class="qt-step">
-        <div class="qt-step-head">
-          <h2>4. Your Contact Details</h2>
-          <span class="qt-step-badge">Under 30 sec</span>
-        </div>
-        <div class="qt-frow">
-          <div class="qt-field"><label for="qname">Name / Organisation</label><input id="qname" required placeholder="Jane Smith, Acme Corp"></div>
-          <div class="qt-field"><label for="qphone">Phone</label><input id="qphone" type="tel" required placeholder="04XX XXX XXX"></div>
-        </div>
-        <div class="qt-frow">
-          <div class="qt-field"><label for="qemail">Email</label><input id="qemail" type="email" required placeholder="you@company.com.au"></div>
-          <div class="qt-field"><label for="qsuburb">Suburb (optional)</label><input id="qsuburb" placeholder="e.g. Norwood, Mile End"></div>
-        </div>
-        <div class="qt-field"><label for="qnotes">Site Notes (optional)</label><textarea id="qnotes" placeholder="Approximate m², access hours, or specific compliance requirements..."></textarea></div>
-      </div>
-
-      <div class="qt-summary" id="scopeSummary" aria-live="polite">
-        <span>Selected Scope: <strong id="sumService">Commercial &amp; Office</strong> · <strong id="sumFreq">Daily</strong> · <strong id="sumRegion">Adelaide CBD</strong></span>
-        <span>Police-Cleared &amp; $20M Insured</span>
-      </div>
-
-      <div class="qt-actions">
-        <button class="cr-apply-cta" type="submit" id="quoteSubmit">
-          <span class="cr-apply-glass" aria-hidden="true"></span>
-          <span class="cr-apply-badge" aria-hidden="true">
-            <span class="cr-apply-dot"></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-          <span class="cr-apply-label">Request 24h Scope <span class="cr-apply-arrow">→</span></span>
-        </button>
-        <span class="qt-note">Or call directly: <a href="tel:0452342956" style="color:var(--navy);font-weight:600;text-decoration:none;">0452 342 956</a></span>
-      </div>
-
-      <div class="qt-done" id="qdone" role="status">
-        <strong>24h Scope Request Received.</strong> Thank you — our Adelaide operations team will review your selected scope and follow up within 24 hours, or call us on <a href="tel:0452342956" style="color:var(--navy);font-weight:700;">0452 342 956</a>.
-      </div>
-    </form>
+    </section>
   </main>
 
   <footer class="av-footer">
@@ -319,26 +461,47 @@
         if(emailInput) emailInput.value = emailParam;
       }
 
-      function updateSummary(){
-        var s = document.querySelector('input[name="service"]:checked');
-        var f = document.querySelector('input[name="frequency"]:checked');
-        var r = document.querySelector('input[name="region"]:checked');
-        if(s) document.getElementById('sumService').textContent = s.value;
-        if(f) document.getElementById('sumFreq').textContent = f.value;
-        if(r) document.getElementById('sumRegion').textContent = r.value;
-      }
-      document.querySelectorAll('#quoteForm input[type="radio"]').forEach(function(radio){
-        radio.addEventListener('change', updateSummary);
-      });
-      updateSummary();
-
       var form = document.getElementById('quoteForm');
-      if(form) form.addEventListener('submit', function(e){
-        e.preventDefault();
-        document.getElementById('quoteSubmit').style.display = 'none';
-        document.getElementById('qdone').classList.add('show');
+      var successPane = document.getElementById('quoteSuccess');
+      var tabs = document.querySelectorAll('.cr-step-tab');
+      var panes = document.querySelectorAll('.cr-step-pane');
+      var stepBar = document.getElementById('stepBar');
+      var stepPct = document.getElementById('stepPct');
+
+      function setStep(num){
+        tabs.forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-step') === String(num)); });
+        panes.forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-pane') === String(num)); });
+        if(stepBar) stepBar.style.width = (num * 33.333) + '%';
+        if(stepPct) stepPct.textContent = 'Step ' + num + '/3';
+      }
+
+      tabs.forEach(function(t){
+        t.addEventListener('click', function(){
+          if(form && form.style.display === 'none') return;
+          setStep(Number(t.getAttribute('data-step')));
+        });
+      });
+      document.querySelectorAll('[data-goto]').forEach(function(b){
+        b.addEventListener('click', function(){ setStep(Number(b.getAttribute('data-goto'))); });
       });
 
+      if(form && successPane) form.addEventListener('submit', function(e){
+        e.preventDefault();
+        form.style.display = 'none';
+        successPane.classList.add('is-active');
+        if(stepBar) stepBar.style.width = '100%';
+        if(stepPct) stepPct.textContent = 'Done ✓';
+      });
+
+      var resetBtn = document.getElementById('resetQuoteBtn');
+      if(resetBtn) resetBtn.addEventListener('click', function(){
+        form.reset();
+        form.style.display = 'flex';
+        successPane.classList.remove('is-active');
+        setStep(1);
+      });
+
+      /* Magnetic Liquid Refraction on all Liquid Glass CTAs */
       if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         document.querySelectorAll('.cr-apply-cta').forEach(function(ctaBtn){
           ctaBtn.addEventListener('mousemove', function(e){

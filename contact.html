@@ -47,87 +47,80 @@
 
     /* Full-Bleed Architectural Light-Mode Contact Page */
     .ct-shell { width:100%; margin:0; padding:0; }
-    .ct-stage { position:relative; width:100%; min-height:100vh; background:linear-gradient(135deg,#FFFFFF 0%,#F8FAFD 58%,#EEF4FA 100%); padding:96px clamp(24px,6vw,96px) 40px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; isolation:isolate; }
+    .ct-stage { position:relative; width:100%; min-height:100vh; background:linear-gradient(135deg,#FFFFFF 0%,#F8FAFD 55%,#EEF4FA 100%); padding:96px clamp(24px,6vw,96px) 38px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; isolation:isolate; }
 
-    /* Subtle Geometric Facets + Animated Adelaide Street-Map Backdrop */
-    .ct-map-layer { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; transition:transform .45s cubic-bezier(.16,1,.3,1); }
-    .ct-map-svg { position:absolute; right:-4%; top:-6%; width:min(760px, 68%); height:112%; opacity:.95; }
-    .ct-map-fade { position:absolute; inset:0; background:linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,.94) 44%, rgba(248,250,253,.45) 72%, rgba(238,244,250,.15) 100%); pointer-events:none; }
-    .ct-map-road { stroke:rgba(20,34,68,.075); stroke-width:1.4; fill:none; stroke-dasharray:420; stroke-dashoffset:420; animation:ctDrawLine 2.2s cubic-bezier(.22,1,.36,1) .15s forwards; }
-    .ct-map-arterial { stroke:rgba(50,78,144,.14); stroke-width:9; stroke-linecap:round; stroke-linejoin:round; fill:none; stroke-dasharray:900; stroke-dashoffset:900; animation:ctDrawLine 2.4s cubic-bezier(.22,1,.36,1) .25s forwards; }
-    .ct-map-river { stroke:rgba(83,162,199,.22); stroke-width:14; stroke-linecap:round; fill:none; stroke-dasharray:700; stroke-dashoffset:700; animation:ctDrawLine 2.6s cubic-bezier(.22,1,.36,1) .35s forwards; }
-    .ct-map-label { font-family:"Poppins",sans-serif; font-size:9px; font-weight:600; letter-spacing:.14em; fill:rgba(20,34,68,.24); text-transform:uppercase; }
-
-    /* Animated Adelaide Location Pin */
-    .ct-pin-wrap { position:absolute; right:26%; top:47%; z-index:1; pointer-events:none; display:flex; align-items:center; gap:10px; animation:ctPinDrop .85s cubic-bezier(.22,1.3,.36,1) .55s both; }
-    .ct-pin-dot { position:relative; width:16px; height:16px; border-radius:50%; background:var(--navy); border:3px solid #FFFFFF; box-shadow:0 6px 18px rgba(50,78,144,.42); }
-    .ct-pin-dot::before, .ct-pin-dot::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid var(--sky); opacity:0; animation:ctRipple 2.8s cubic-bezier(.16,1,.3,1) infinite; }
-    .ct-pin-dot::after { animation-delay:1.4s; }
-    .ct-pin-tag { padding:5px 12px; border-radius:999px; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); border:1px solid rgba(50,78,144,.14); font-size:11px; font-weight:600; color:var(--ink); box-shadow:0 8px 20px rgba(20,34,68,.08); white-space:nowrap; }
-
-    /* Top Stage Header Row */
-    .ct-top-row { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:16px; animation:ctFadeUp .7s cubic-bezier(.16,1,.3,1) .05s both; }
-    .ct-wordmark { font-size:15px; font-weight:700; letter-spacing:-.02em; color:var(--ink); display:inline-flex; align-items:center; gap:4px; }
-    .ct-wordmark span { color:var(--sky); }
+    /* Top Bar Inside Stage */
+    .ct-top-row { position:relative; z-index:2; display:flex; align-items:center; justify-content:flex-end; gap:16px; animation:ctFadeUp .7s cubic-bezier(.16,1,.3,1) .05s both; }
     .ct-top-phone { font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; letter-spacing:.02em; transition:color .2s; }
     .ct-top-phone em { font-style:normal; color:#94A3B8; font-weight:500; margin-right:3px; }
     .ct-top-phone:hover { color:var(--navy); }
 
-    /* Main Content Column */
-    .ct-main-col { position:relative; z-index:2; max-width:660px; padding:clamp(24px,4vh,44px) 0; }
-    .ct-heading-wrap { display:flex; align-items:stretch; gap:18px; margin-bottom:clamp(28px,4vh,42px); animation:ctFadeUp .75s cubic-bezier(.16,1,.3,1) .14s both; }
-    .ct-accent-bar { width:4px; border-radius:99px; background:linear-gradient(180deg, var(--navy) 0%, var(--sky) 100%); transform-origin:top; animation:ctBarGrow .75s cubic-bezier(.22,1,.36,1) .1s both; }
-    .ct-eyebrow { font-size:13px; font-weight:500; color:#64748B; margin-bottom:4px; }
-    .ct-heading-wrap h1 { font-size:clamp(40px,5.4vw,62px); font-weight:700; line-height:1.02; letter-spacing:-.035em; color:var(--ink); }
+    /* Split Editorial Grid: Left Content + Right Interactive Particle Sphere */
+    .ct-split { position:relative; z-index:2; display:grid; grid-template-columns:1.12fr 0.88fr; gap:clamp(28px,4vw,64px); align-items:center; max-width:1280px; width:100%; margin:auto; padding:clamp(18px,3vh,36px) 0; }
 
-    /* 3-Column Editorial Contact Metadata */
-    .ct-meta-grid { display:grid; grid-template-columns:1.2fr 0.9fr 1.15fr; gap:24px; margin-bottom:clamp(40px,6vh,68px); animation:ctFadeUp .8s cubic-bezier(.16,1,.3,1) .24s both; }
-    .ct-meta-item h2 { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+    /* Left Column */
+    .ct-main-col { min-width:0; }
+    .ct-heading-wrap { display:flex; align-items:stretch; gap:18px; margin-bottom:clamp(26px,3.6vh,40px); animation:ctFadeUp .75s cubic-bezier(.16,1,.3,1) .12s both; }
+    .ct-accent-bar { width:4px; border-radius:99px; background:linear-gradient(180deg, var(--navy) 0%, var(--sky) 100%); transform-origin:top; animation:ctBarGrow .75s cubic-bezier(.22,1,.36,1) .08s both; }
+    .ct-eyebrow { font-size:13px; font-weight:500; color:#64748B; margin-bottom:4px; }
+    .ct-heading-wrap h1 { font-size:clamp(40px,5.2vw,60px); font-weight:700; line-height:1.02; letter-spacing:-.035em; color:var(--ink); }
+
+    /* 3-Column Interactive Contact Metadata (Hover morphs particles on the right!) */
+    .ct-meta-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:clamp(32px,4.5vh,52px); animation:ctFadeUp .8s cubic-bezier(.16,1,.3,1) .2s both; }
+    .ct-meta-item { padding:14px 16px; border-radius:16px; border:1px solid transparent; background:rgba(255,255,255,.55); transition:border-color .24s ease, background .24s ease, transform .24s ease, box-shadow .24s ease; cursor:pointer; }
+    .ct-meta-item:hover, .ct-meta-item.is-active { background:#FFFFFF; border-color:rgba(83,162,199,.38); transform:translateY(-3px); box-shadow:0 14px 30px rgba(20,34,68,.07); }
+    .ct-meta-item h2 { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:7px; }
     .ct-meta-item h2 svg { width:14px; height:14px; color:var(--navy); flex:none; }
-    .ct-meta-item p, .ct-meta-item a { display:block; font-size:12.5px; line-height:1.6; color:#64748B; text-decoration:none; transition:color .2s; }
+    .ct-meta-item p, .ct-meta-item a { display:block; font-size:12.5px; line-height:1.58; color:#64748B; text-decoration:none; transition:color .2s; word-break:break-word; }
     .ct-meta-item a:hover { color:var(--navy); }
 
-    /* Conversational Step-by-Step "Get in touch" Form (Exact Reference Interaction) */
-    .ct-touch-block { animation:ctFadeUp .85s cubic-bezier(.16,1,.3,1) .34s both; }
-    .ct-touch-label { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:18px; }
+    /* Conversational 4-Step Animated "Get in touch" Form (Spacious & Tailored) */
+    .ct-touch-block { animation:ctFadeUp .85s cubic-bezier(.16,1,.3,1) .3s both; }
+    .ct-touch-label { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:14px; }
     .ct-touch-label::before { content:""; width:3px; height:14px; border-radius:99px; background:var(--sky); }
 
-    .ct-step-row { display:flex; align-items:center; gap:24px; max-width:560px; }
-    .ct-input-box { flex:1; position:relative; }
-    .ct-step-input { width:100%; border:0; border-bottom:1.5px solid #CBD5E1; background:transparent; padding:10px 0 14px; font-family:inherit; font-size:clamp(20px,2.6vw,28px); font-weight:500; color:var(--ink); outline:none; transition:border-color .25s ease, opacity .22s ease, transform .22s ease; }
-    .ct-step-input::placeholder { color:#94A3B8; font-weight:400; }
-    .ct-step-input:focus { border-bottom-color:var(--navy); }
-    .ct-step-input.is-switching { opacity:0; transform:translateY(8px); }
+    .ct-step-row { display:flex; align-items:flex-end; gap:22px; max-width:600px; }
+    .ct-input-box { flex:1; position:relative; min-width:0; }
+    .ct-step-input, .ct-step-textarea { width:100%; border:0; border-bottom:1.5px solid #CBD5E1; background:transparent; padding:10px 0 12px; font-family:inherit; font-size:clamp(19px,2.3vw,26px); font-weight:500; color:var(--ink); outline:none; transition:border-color .25s ease, opacity .22s ease, transform .22s ease; }
+    .ct-step-textarea { display:none; font-size:clamp(16px,1.7vw,19px); line-height:1.5; min-height:76px; max-height:150px; resize:vertical; }
+    .ct-step-input::placeholder, .ct-step-textarea::placeholder { color:#94A3B8; font-weight:400; }
+    .ct-step-input:focus, .ct-step-textarea:focus { border-bottom-color:var(--navy); }
+    .ct-input-box.is-switching .ct-step-input,
+    .ct-input-box.is-switching .ct-step-textarea { opacity:0; transform:translateY(8px); }
 
     .ct-step-bar { position:absolute; left:0; bottom:0; height:2px; background:linear-gradient(90deg,var(--navy),var(--sky)); width:25%; transition:width .4s cubic-bezier(.22,1,.36,1); pointer-events:none; }
-    .ct-step-hints { display:flex; align-items:center; gap:16px; margin-top:10px; flex-wrap:wrap; }
-    .ct-step-hint { font-size:11px; font-weight:600; color:#94A3B8; background:none; border:0; padding:0; font-family:inherit; cursor:pointer; transition:color .2s; }
+
+    /* Quick Adelaide Suburb Chips (Shown on Step 3) */
+    .ct-quick-chips { display:none; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .ct-quick-chips.show { display:flex; }
+    .ct-qchip { padding:6px 13px; border-radius:999px; border:1px solid #CBD5E1; background:#FFFFFF; color:var(--ink); font-family:inherit; font-size:12px; font-weight:500; cursor:pointer; transition:all .18s ease; }
+    .ct-qchip:hover { border-color:var(--sky); color:var(--navy); transform:translateY(-1px); }
+
+    .ct-step-hints { display:flex; align-items:center; gap:16px; margin-top:14px; flex-wrap:wrap; }
+    .ct-step-hint { font-size:11.5px; font-weight:600; color:#94A3B8; background:none; border:0; padding:0; font-family:inherit; cursor:pointer; transition:color .2s; }
     .ct-step-hint.is-active { color:var(--navy); }
     .ct-step-hint.is-done { color:#16A34A; }
 
     /* Signature Circular Next Button (Next • →) */
-    .ct-next-btn { display:inline-flex; align-items:center; gap:10px; background:none; border:0; font-family:inherit; font-size:12.5px; font-weight:600; color:var(--ink); cursor:pointer; flex:none; padding:4px 0; transition:color .2s; }
+    .ct-next-btn { display:inline-flex; align-items:center; gap:10px; background:none; border:0; font-family:inherit; font-size:12.5px; font-weight:600; color:var(--ink); cursor:pointer; flex:none; padding:4px 0 8px; transition:color .2s; }
     .ct-next-dot { width:5px; height:5px; border-radius:50%; background:var(--sky); transition:transform .25s ease, background .25s ease; }
-    .ct-next-circle { width:48px; height:48px; border-radius:50%; border:1.5px solid rgba(20,34,68,.22); background:#FFFFFF; color:var(--ink); display:grid; place-items:center; font-size:16px; box-shadow:0 8px 20px rgba(20,34,68,.07); transition:transform .28s cubic-bezier(.22,1.25,.36,1), border-color .22s, background .22s, color .22s, box-shadow .22s; }
+    .ct-next-circle { width:50px; height:50px; border-radius:50%; border:1.5px solid rgba(20,34,68,.22); background:#FFFFFF; color:var(--ink); display:grid; place-items:center; font-size:16px; box-shadow:0 8px 20px rgba(20,34,68,.07); transition:transform .28s cubic-bezier(.22,1.25,.36,1), border-color .22s, background .22s, color .22s, box-shadow .22s; }
     .ct-next-btn:hover .ct-next-circle { border-color:var(--navy); background:var(--navy); color:#FFFFFF; transform:scale(1.06) translateX(3px); box-shadow:0 12px 26px rgba(50,78,144,.25); }
     .ct-next-btn:hover .ct-next-dot { transform:scale(1.5); background:var(--lime); }
 
-    .ct-done-box { display:none; padding:18px 20px; border-radius:16px; background:rgba(207,214,97,.20); border:1px solid var(--lime); max-width:540px; animation:ctFadeUp .45s cubic-bezier(.16,1,.3,1) both; }
+    .ct-done-box { display:none; padding:20px 22px; border-radius:18px; background:rgba(207,214,97,.20); border:1px solid var(--lime); max-width:560px; animation:ctFadeUp .45s cubic-bezier(.16,1,.3,1) both; }
     .ct-done-box.show { display:block; }
-    .ct-done-box strong { display:block; font-size:15px; color:var(--ink); margin-bottom:4px; }
-    .ct-done-box p { font-size:13px; line-height:1.55; color:#475569; margin-bottom:14px; }
+    .ct-done-box strong { display:block; font-size:15.5px; color:var(--ink); margin-bottom:5px; }
+    .ct-done-box p { font-size:13px; line-height:1.58; color:#475569; margin-bottom:14px; }
 
-    /* Right-Edge Vertical Navigation Rail (Exact Reference Detail) */
-    .ct-side-rail { position:absolute; right:clamp(18px,2.6vw,38px); top:50%; transform:translateY(-50%); z-index:3; display:flex; flex-direction:column; align-items:flex-end; gap:14px; padding-right:16px; border-right:1px solid rgba(20,34,68,.09); }
-    .ct-rail-link { position:relative; font-size:11.5px; font-weight:500; color:#94A3B8; text-decoration:none; padding:2px 0; transition:color .2s; }
-    .ct-rail-link::after { content:""; position:absolute; right:-19px; top:50%; transform:translateY(-50%); width:5px; height:5px; border-radius:50%; background:#CBD5E1; transition:all .24s ease; }
-    .ct-rail-link:hover { color:var(--ink); }
-    .ct-rail-link:hover::after { background:var(--sky); transform:translateY(-50%) scale(1.3); }
-    .ct-rail-link.is-active { color:var(--ink); font-weight:700; }
-    .ct-rail-link.is-active::after { right:-21px; width:9px; height:9px; background:var(--navy); box-shadow:0 0 0 4px rgba(83,162,199,.22); }
+    /* Right Column: Interactive Light-Mode Particle Morphing Canvas */
+    .ct-particle-stage { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:460px; animation:ctFadeUp .9s cubic-bezier(.16,1,.3,1) .18s both; }
+    .ct-particle-canvas { width:100%; max-width:480px; aspect-ratio:1/1; display:block; cursor:crosshair; }
+    .ct-particle-caption { margin-top:6px; display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.82); border:1px solid rgba(50,78,144,.12); font-size:11.5px; font-weight:600; color:var(--navy); box-shadow:0 8px 22px rgba(20,34,68,.06); transition:all .24s ease; }
+    .ct-particle-dot { width:7px; height:7px; border-radius:50%; background:var(--sky); box-shadow:0 0 0 4px rgba(83,162,199,.18); }
 
-    /* Bottom Corner Editorial Strip */
-    .ct-bottom-row { position:relative; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:16px; animation:ctFadeUp .9s cubic-bezier(.16,1,.3,1) .42s both; }
+    /* Bottom Editorial Corner Strip */
+    .ct-bottom-row { position:relative; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; max-width:1280px; width:100%; margin:0 auto; animation:ctFadeUp .9s cubic-bezier(.16,1,.3,1) .4s both; }
     .ct-page-num { display:inline-flex; align-items:baseline; gap:6px; font-size:24px; font-weight:600; color:var(--ink); letter-spacing:-.03em; }
     .ct-page-num small { font-size:11.5px; font-weight:500; color:#94A3B8; }
     .ct-bottom-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; font-size:12px; font-weight:500; color:#64748B; }
@@ -138,31 +131,24 @@
     .cr-apply-cta { --bx:50%; --by:50%; --tx:0px; --ty:0px; position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:12px; height:48px; padding:0 22px 0 7px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.01em; cursor:pointer; background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); background-size:210% 210%; border:1.5px solid rgba(255,255,255,.6); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,34,68,.46), 0 10px 24px -4px rgba(50,78,144,.36); overflow:visible; transform:translate3d(var(--tx), var(--ty), 0); transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease; }
     .cr-apply-glass { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
     .cr-apply-glass::before { content:""; position:absolute; left:10px; right:10px; top:2px; height:44%; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.08) 70%, transparent 100%); }
-    .cr-apply-glass::after { content:""; position:absolute; inset:0; background:radial-gradient(130px circle at var(--bx) var(--by), rgba(255,255,255,.58), rgba(207,214,97,.26) 42%, transparent 72%); opacity:0; transition:opacity .28s ease; }
     .cr-apply-badge { position:relative; z-index:1; width:34px; height:34px; border-radius:50%; background:#FFFFFF; display:grid; place-items:center; flex:none; box-shadow:0 3px 10px rgba(20,34,68,.22); }
     .cr-apply-badge svg { width:16px; height:16px; color:var(--navy); }
     .cr-apply-dot { position:absolute; top:4px; right:4px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; }
     .cr-apply-label { position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; }
-    .cr-apply-cta:hover { transform:translate3d(var(--tx), calc(var(--ty) - 3px), 0) scale(1.02); }
-    .cr-apply-cta:hover .cr-apply-glass::after { opacity:1; }
+    .cr-apply-cta:hover { transform:translateY(-3px) scale(1.02); }
 
     @keyframes ctFadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
     @keyframes ctBarGrow { from { transform:scaleY(0); } to { transform:scaleY(1); } }
-    @keyframes ctDrawLine { to { stroke-dashoffset:0; } }
-    @keyframes ctPinDrop { from { opacity:0; transform:translateY(-20px) scale(.7); } to { opacity:1; transform:translateY(0) scale(1); } }
-    @keyframes ctRipple { 0% { opacity:.75; transform:scale(.7); } 100% { opacity:0; transform:scale(2.8); } }
 
     @media (max-width:1020px) {
-      .ct-side-rail, .ct-pin-wrap { display:none; }
-      .ct-meta-grid { grid-template-columns:1fr; gap:18px; }
+      .ct-split { grid-template-columns:1fr; gap:28px; }
+      .ct-particle-stage { min-height:320px; }
+      .ct-particle-canvas { max-width:340px; }
+      .ct-meta-grid { grid-template-columns:1fr; gap:12px; }
     }
     @media (max-width:640px) {
       .ct-step-row { flex-direction:column; align-items:flex-start; gap:16px; }
       .ct-input-box { width:100%; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .ct-map-road, .ct-map-arterial, .ct-map-river, .ct-pin-wrap, .ct-pin-dot::before, .ct-pin-dot::after,
-      .ct-top-row, .ct-heading-wrap, .ct-accent-bar, .ct-meta-grid, .ct-touch-block, .ct-bottom-row { animation:none !important; stroke-dashoffset:0 !important; }
     }
 
     /* Shared Light-Mode SaaS Footer */
@@ -209,124 +195,108 @@
   </header>
 
   <main class="ct-shell">
-    <section class="ct-stage" id="contactStage" aria-label="ADL Facility Services Contacts">
-      <!-- Architectural Light-Mode Animated Adelaide Street-Map Backdrop -->
-      <div class="ct-map-layer" id="ctMapLayer" aria-hidden="true">
-        <svg class="ct-map-svg" viewBox="0 0 760 760" fill="none">
-          <!-- Subtle diagonal architectural light facet -->
-          <polygon points="180,0 760,0 760,760 440,760" fill="rgba(50,78,144,0.025)" />
-          <polygon points="340,0 760,260 560,760 220,420" fill="rgba(83,162,199,0.03)" />
-          <!-- River Torrens soft curve -->
-          <path class="ct-map-river" d="M 60,240 C 180,220 270,285 380,250 C 490,215 600,175 740,210" />
-          <!-- Adelaide CBD arterial road -->
-          <path class="ct-map-arterial" d="M 260,10 L 385,220 L 420,410 L 620,740" />
-          <!-- Fine architectural grid lines -->
-          <path class="ct-map-road" d="M 140,120 L 720,120 M 160,310 L 730,310 M 200,450 L 720,450 M 260,590 L 710,590" />
-          <path class="ct-map-road" d="M 260,80 L 260,680 M 440,60 L 440,700 M 590,90 L 590,710" />
-          <path class="ct-map-road" d="M 420,410 L 560,340 L 680,420" />
-          <text class="ct-map-label" x="395" y="298">NORTH TERRACE</text>
-          <text class="ct-map-label" x="458" y="472" transform="rotate(52 458 472)">KING WILLIAM ST</text>
-          <text class="ct-map-label" x="210" y="218">RIVER TORRENS</text>
-        </svg>
-        <div class="ct-map-fade"></div>
+    <section class="ct-stage" aria-label="ADL Facility Services Contacts">
+      <div class="ct-top-row">
+        <a class="ct-top-phone" href="tel:0452342956" data-morph="phone" data-morph-label="Direct Phone · 0452 342 956"><em>0452</em> 342 956</a>
       </div>
 
-      <!-- Pulsing Adelaide Pin -->
-      <div class="ct-pin-wrap" aria-hidden="true">
-        <span class="ct-pin-dot"></span>
-        <span class="ct-pin-tag">Adelaide &amp; Regional SA</span>
-      </div>
-
-      <!-- Top Bar Inside Stage -->
-      <div class="ct-top-row" style="justify-content:flex-end;">
-        <a class="ct-top-phone" href="tel:0452342956"><em>0452</em> 342 956</a>
-      </div>
-
-      <!-- Left Editorial Column -->
-      <div class="ct-main-col">
-        <div class="ct-heading-wrap">
-          <span class="ct-accent-bar" aria-hidden="true"></span>
-          <div>
-            <div class="ct-eyebrow">How to contact us</div>
-            <h1>Contacts</h1>
+      <div class="ct-split">
+        <!-- Left Editorial Column -->
+        <div class="ct-main-col">
+          <div class="ct-heading-wrap">
+            <span class="ct-accent-bar" aria-hidden="true"></span>
+            <div>
+              <div class="ct-eyebrow">How to contact us</div>
+              <h1>Contacts</h1>
+            </div>
           </div>
-        </div>
 
-        <div class="ct-meta-grid">
-          <div class="ct-meta-item">
-            <h2>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Service Area
-            </h2>
-            <p>Adelaide &amp; Regional SA<br>ADL Facility Services Pty Ltd<br>ABN 94 694 260 994</p>
-          </div>
-          <div class="ct-meta-item">
-            <h2>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Phone
-            </h2>
-            <a href="tel:0452342956">0452 342 956</a>
-            <p>Mon–Fri 8:30am–5:30pm<br>24/7 Site Support</p>
-          </div>
-          <div class="ct-meta-item">
-            <h2>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              E-mail
-            </h2>
-            <a href="mailto:adlfacilityservices@gmail.com">adlfacilityservices@gmail.com</a>
-            <p>Quotes, capability statements &amp; walk-throughs</p>
-          </div>
-        </div>
+          <div class="ct-meta-grid">
+            <div class="ct-meta-item" data-morph="location" data-morph-label="Service Area · Adelaide & Regional SA">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Service Area
+              </h2>
+              <p>Adelaide &amp; Regional SA<br>ADL Facility Services Pty Ltd<br>ABN 94 694 260 994</p>
+            </div>
 
-        <!-- Conversational 4-Step Animated Get in Touch Input -->
-        <div class="ct-touch-block">
-          <div class="ct-touch-label">Get in touch</div>
+            <div class="ct-meta-item" data-morph="phone" data-morph-label="Direct Phone · 0452 342 956">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Phone
+              </h2>
+              <a href="tel:0452342956">0452 342 956</a>
+              <p>Mon–Fri 8:30am–5:30pm<br>24/7 Site Support</p>
+            </div>
 
-          <form id="ctStepForm" autocomplete="off">
-            <div class="ct-step-row">
-              <div class="ct-input-box">
-                <input class="ct-step-input" id="ctStepInput" type="text" placeholder="Enter your name" aria-label="Contact enquiry input" required>
-                <span class="ct-step-bar" id="ctStepBar"></span>
+            <div class="ct-meta-item" data-morph="email" data-morph-label="E-mail · adlfacilityservices@gmail.com">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                E-mail
+              </h2>
+              <a href="mailto:adlfacilityservices@gmail.com">adlfacilityservices@gmail.com</a>
+              <p>Quotes, capability statements &amp; walk-throughs</p>
+            </div>
+          </div>
+
+          <!-- Conversational 4-Step Animated Get in Touch Input -->
+          <div class="ct-touch-block" data-morph="send" data-morph-label="Get in Touch · Send a Message">
+            <div class="ct-touch-label">Get in touch</div>
+
+            <form id="ctStepForm" autocomplete="off">
+              <div class="ct-step-row">
+                <div class="ct-input-box" id="ctInputBox">
+                  <input class="ct-step-input" id="ctStepInput" type="text" placeholder="Enter your name / organisation" aria-label="Contact enquiry input">
+                  <textarea class="ct-step-textarea" id="ctStepArea" placeholder="Tell us about your site, hours, or cleaning scope..." aria-label="Site details message"></textarea>
+                  <span class="ct-step-bar" id="ctStepBar"></span>
+                </div>
+                <button class="ct-next-btn" type="submit" id="ctNextBtn">
+                  <span id="ctNextText">Next</span>
+                  <span class="ct-next-dot" aria-hidden="true"></span>
+                  <span class="ct-next-circle" id="ctNextArrow" aria-hidden="true">→</span>
+                </button>
               </div>
-              <button class="ct-next-btn" type="submit" id="ctNextBtn">
-                <span id="ctNextText">Next</span>
-                <span class="ct-next-dot" aria-hidden="true"></span>
-                <span class="ct-next-circle" id="ctNextArrow" aria-hidden="true">→</span>
-              </button>
-            </div>
-            <div class="ct-step-hints" id="ctStepHints">
-              <button type="button" class="ct-step-hint is-active" data-step="0">01 Enter your name</button>
-              <button type="button" class="ct-step-hint" data-step="1">02 Phone or e-mail</button>
-              <button type="button" class="ct-step-hint" data-step="2">03 Adelaide suburb</button>
-              <button type="button" class="ct-step-hint" data-step="3">04 Site details</button>
-            </div>
-          </form>
 
-          <div class="ct-done-box" id="ctDoneBox" role="status">
-            <strong>Message received.</strong>
-            <p id="ctDoneMsg">Thank you — our Adelaide operations team will get back to you within one business day, or call <a href="tel:0452342956" style="color:var(--navy);font-weight:700;">0452 342 956</a>.</p>
-            <a class="cr-apply-cta" href="quote.html">
-              <span class="cr-apply-glass" aria-hidden="true"></span>
-              <span class="cr-apply-badge" aria-hidden="true">
-                <span class="cr-apply-dot"></span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <span class="cr-apply-label">Request a 24h Scope →</span>
-            </a>
+              <div class="ct-quick-chips" id="ctSuburbChips">
+                <button type="button" class="ct-qchip" data-suburb="Adelaide CBD">Adelaide CBD</button>
+                <button type="button" class="ct-qchip" data-suburb="North Adelaide">North Adelaide</button>
+                <button type="button" class="ct-qchip" data-suburb="Norwood">Norwood</button>
+                <button type="button" class="ct-qchip" data-suburb="Wingfield">Wingfield</button>
+                <button type="button" class="ct-qchip" data-suburb="Regional SA">Regional SA</button>
+              </div>
+
+              <div class="ct-step-hints" id="ctStepHints">
+                <button type="button" class="ct-step-hint is-active" data-step="0">01 Name</button>
+                <button type="button" class="ct-step-hint" data-step="1">02 Phone / E-mail</button>
+                <button type="button" class="ct-step-hint" data-step="2">03 Adelaide Suburb</button>
+                <button type="button" class="ct-step-hint" data-step="3">04 Site Details</button>
+              </div>
+            </form>
+
+            <div class="ct-done-box" id="ctDoneBox" role="status">
+              <strong>Message received.</strong>
+              <p id="ctDoneMsg">Thank you — our Adelaide operations team will get back to you within one business day, or call <a href="tel:0452342956" style="color:var(--navy);font-weight:700;">0452 342 956</a>.</p>
+              <a class="cr-apply-cta" href="quote.html">
+                <span class="cr-apply-glass" aria-hidden="true"></span>
+                <span class="cr-apply-badge" aria-hidden="true">
+                  <span class="cr-apply-dot"></span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span class="cr-apply-label">Request a 24h Scope →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Light-Mode Particle Morphing Sphere -->
+        <div class="ct-particle-stage">
+          <canvas class="ct-particle-canvas" id="ctParticleCanvas" aria-label="Interactive ADL contact particle animation"></canvas>
+          <div class="ct-particle-caption" id="ctParticleCaption">
+            <span class="ct-particle-dot"></span>
+            <span id="ctParticleLabel">Hover Service Area, Phone or E-mail</span>
           </div>
         </div>
       </div>
-
-      <!-- Right-Edge Vertical Navigation Rail -->
-      <aside class="ct-side-rail" aria-label="Site sections">
-        <a class="ct-rail-link" href="hero-concepts/v4-3-salesmore-split.html">Home</a>
-        <a class="ct-rail-link" href="services.html">Our services</a>
-        <a class="ct-rail-link" href="industries.html">Industries</a>
-        <a class="ct-rail-link" href="our-work.html">Our work</a>
-        <a class="ct-rail-link" href="safety.html">Safety &amp; WHS</a>
-        <a class="ct-rail-link" href="careers.html">Careers</a>
-        <a class="ct-rail-link is-active" href="contact.html">Contacts</a>
-      </aside>
 
       <!-- Bottom Editorial Corner Strip -->
       <div class="ct-bottom-row">
@@ -401,32 +371,20 @@
         btn.setAttribute('aria-expanded', open);
       });
 
-      /* Subtle parallax on Adelaide map backdrop */
-      var stage = document.getElementById('contactStage');
-      var mapLayer = document.getElementById('ctMapLayer');
-      if(stage && mapLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-        stage.addEventListener('mousemove', function(e){
-          var r = stage.getBoundingClientRect();
-          var dx = ((e.clientX - r.left) / r.width - 0.5) * -14;
-          var dy = ((e.clientY - r.top) / r.height - 0.5) * -10;
-          mapLayer.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
-        });
-        stage.addEventListener('mouseleave', function(){
-          mapLayer.style.transform = 'translate3d(0,0,0)';
-        });
-      }
-
-      /* Conversational 4-Step Animated Input */
+      /* === Conversational 4-Step Animated Contact Form === */
       var steps = [
-        { key:'name', placeholder:'Enter your name', type:'text', btn:'Next' },
-        { key:'contact', placeholder:'Enter phone or e-mail', type:'text', btn:'Next' },
-        { key:'suburb', placeholder:'Enter Adelaide suburb', type:'text', btn:'Next' },
-        { key:'message', placeholder:'Tell us about your site', type:'text', btn:'Send' }
+        { key:'name', placeholder:'Enter your name / organisation', mode:'input', btn:'Next' },
+        { key:'contact', placeholder:'Enter phone or e-mail', mode:'input', btn:'Next' },
+        { key:'suburb', placeholder:'Enter Adelaide suburb', mode:'suburb', btn:'Next' },
+        { key:'message', placeholder:'Tell us about your site, hours, or cleaning scope...', mode:'textarea', btn:'Send' }
       ];
       var answers = {};
       var cur = 0;
       var form = document.getElementById('ctStepForm');
+      var inputBox = document.getElementById('ctInputBox');
       var input = document.getElementById('ctStepInput');
+      var area = document.getElementById('ctStepArea');
+      var suburbChips = document.getElementById('ctSuburbChips');
       var bar = document.getElementById('ctStepBar');
       var nextText = document.getElementById('ctNextText');
       var nextArrow = document.getElementById('ctNextArrow');
@@ -434,13 +392,19 @@
       var doneBox = document.getElementById('ctDoneBox');
       var doneMsg = document.getElementById('ctDoneMsg');
 
+      function activeEl(){ return steps[cur].mode === 'textarea' ? area : input; }
+
       function renderStep(idx){
         cur = idx;
-        input.classList.add('is-switching');
+        inputBox.classList.add('is-switching');
         setTimeout(function(){
-          input.type = steps[cur].type;
-          input.placeholder = steps[cur].placeholder;
-          input.value = answers[steps[cur].key] || '';
+          var isArea = steps[cur].mode === 'textarea';
+          input.style.display = isArea ? 'none' : 'block';
+          area.style.display = isArea ? 'block' : 'none';
+          suburbChips.classList.toggle('show', steps[cur].mode === 'suburb');
+          var el = activeEl();
+          el.placeholder = steps[cur].placeholder;
+          el.value = answers[steps[cur].key] || '';
           bar.style.width = ((cur + 1) / steps.length * 100) + '%';
           nextText.textContent = steps[cur].btn;
           nextArrow.textContent = cur === steps.length - 1 ? '✓' : '→';
@@ -448,22 +412,31 @@
             h.classList.toggle('is-active', i === cur);
             h.classList.toggle('is-done', i < cur && !!answers[steps[i].key]);
           });
-          input.classList.remove('is-switching');
-          input.focus();
-        }, 160);
+          inputBox.classList.remove('is-switching');
+          el.focus();
+        }, 150);
       }
 
       hints.forEach(function(h){
         h.addEventListener('click', function(){
-          answers[steps[cur].key] = input.value.trim();
+          answers[steps[cur].key] = activeEl().value.trim();
           renderStep(Number(h.getAttribute('data-step')));
+        });
+      });
+
+      document.querySelectorAll('.ct-qchip').forEach(function(chip){
+        chip.addEventListener('click', function(){
+          input.value = chip.getAttribute('data-suburb');
+          answers.suburb = input.value;
+          renderStep(3);
         });
       });
 
       if(form) form.addEventListener('submit', function(e){
         e.preventDefault();
-        var val = input.value.trim();
-        if(!val){ input.focus(); return; }
+        var el = activeEl();
+        var val = el.value.trim();
+        if(!val){ el.focus(); return; }
         answers[steps[cur].key] = val;
         if(cur < steps.length - 1){
           renderStep(cur + 1);
@@ -475,6 +448,229 @@
           doneBox.classList.add('show');
         }
       });
+
+      /* === Light-Mode Organic Particle Sphere + Morphing Icon Canvas === */
+      var canvas = document.getElementById('ctParticleCanvas');
+      if(!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var labelEl = document.getElementById('ctParticleLabel');
+      var N = 1550;
+      var W = 480, H = 480, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize(){
+        var rect = canvas.getBoundingClientRect();
+        W = Math.max(280, Math.round(rect.width || 460));
+        H = W;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      /* Generate pixel targets for crisp vector icons on an offscreen canvas */
+      function sampleIcon(drawFn){
+        var S = 220;
+        var off = document.createElement('canvas');
+        off.width = S; off.height = S;
+        var octx = off.getContext('2d');
+        octx.clearRect(0, 0, S, S);
+        octx.strokeStyle = '#000';
+        octx.fillStyle = '#000';
+        octx.lineCap = 'round';
+        octx.lineJoin = 'round';
+        drawFn(octx, S);
+        var data = octx.getImageData(0, 0, S, S).data;
+        var pts = [];
+        for(var y = 0; y < S; y += 2){
+          for(var x = 0; x < S; x += 2){
+            if(data[(y * S + x) * 4 + 3] > 60){
+              pts.push({ x:(x / S - 0.5) * 2, y:(y / S - 0.5) * 2 });
+            }
+          }
+        }
+        /* Shuffle deterministically so particles disperse organically */
+        for(var i = pts.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp;
+        }
+        return pts;
+      }
+
+      var iconShapes = {
+        location: sampleIcon(function(c, s){
+          c.lineWidth = 14;
+          c.beginPath();
+          c.arc(s * 0.5, s * 0.39, s * 0.24, Math.PI * 0.85, Math.PI * 2.15);
+          c.lineTo(s * 0.5, s * 0.86);
+          c.closePath();
+          c.stroke();
+          c.beginPath();
+          c.arc(s * 0.5, s * 0.39, s * 0.095, 0, Math.PI * 2);
+          c.fill();
+        }),
+        phone: sampleIcon(function(c, s){
+          c.lineWidth = 15;
+          c.beginPath();
+          c.moveTo(s * 0.32, s * 0.20);
+          c.lineTo(s * 0.44, s * 0.20);
+          c.lineTo(s * 0.48, s * 0.36);
+          c.lineTo(s * 0.39, s * 0.43);
+          c.quadraticCurveTo(s * 0.45, s * 0.58, s * 0.57, s * 0.61);
+          c.lineTo(s * 0.64, s * 0.52);
+          c.lineTo(s * 0.80, s * 0.56);
+          c.lineTo(s * 0.80, s * 0.68);
+          c.quadraticCurveTo(s * 0.80, s * 0.80, s * 0.66, s * 0.78);
+          c.quadraticCurveTo(s * 0.24, s * 0.72, s * 0.22, s * 0.32);
+          c.quadraticCurveTo(s * 0.21, s * 0.20, s * 0.32, s * 0.20);
+          c.closePath();
+          c.stroke();
+        }),
+        email: sampleIcon(function(c, s){
+          c.lineWidth = 14;
+          c.strokeRect(s * 0.16, s * 0.27, s * 0.68, s * 0.46);
+          c.beginPath();
+          c.moveTo(s * 0.17, s * 0.29);
+          c.lineTo(s * 0.50, s * 0.55);
+          c.lineTo(s * 0.83, s * 0.29);
+          c.stroke();
+        }),
+        send: sampleIcon(function(c, s){
+          c.lineWidth = 14;
+          c.beginPath();
+          c.moveTo(s * 0.84, s * 0.18);
+          c.lineTo(s * 0.16, s * 0.48);
+          c.lineTo(s * 0.45, s * 0.57);
+          c.lineTo(s * 0.54, s * 0.84);
+          c.closePath();
+          c.stroke();
+          c.beginPath();
+          c.moveTo(s * 0.84, s * 0.18);
+          c.lineTo(s * 0.45, s * 0.57);
+          c.stroke();
+        })
+      };
+
+      /* Create organic 3D nebula-sphere particles matching the uploaded reference */
+      var palette = ['#142244','#142244','#142244','#324E90','#324E90','#53A2C7','#96AD2A'];
+      var particles = [];
+      for(var i = 0; i < N; i++){
+        var u = Math.random();
+        var v = Math.random();
+        var theta = u * Math.PI * 2;
+        var phi = Math.acos(2 * v - 1);
+        /* Organic filament ridges + soft outer halo */
+        var ridge = Math.sin(theta * 3 + phi * 2) * Math.cos(phi * 2.5 - theta);
+        var rad = (i % 5 === 0)
+          ? (0.45 + Math.random() * 0.55)
+          : (0.72 + 0.24 * ridge + (Math.random() - 0.5) * 0.12);
+        var sx = rad * Math.sin(phi) * Math.cos(theta);
+        var sy = rad * Math.sin(phi) * Math.sin(theta);
+        var sz = rad * Math.cos(phi);
+        particles.push({
+          sx:sx, sy:sy, sz:sz,
+          x:W * 0.5 + sx * W * 0.36,
+          y:H * 0.5 + sy * H * 0.36,
+          vx:0, vy:0,
+          size:0.85 + Math.random() * 1.45,
+          alpha:0.32 + Math.random() * 0.62,
+          color:palette[i % palette.length],
+          phase:Math.random() * Math.PI * 2
+        });
+      }
+
+      var currentMode = 'sphere';
+      var mouse = { x:-999, y:-999, active:false };
+
+      canvas.addEventListener('mousemove', function(e){
+        var r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+        mouse.active = true;
+      });
+      canvas.addEventListener('mouseleave', function(){ mouse.active = false; });
+
+      /* Bind hover morph triggers */
+      var morphEls = document.querySelectorAll('[data-morph]');
+      morphEls.forEach(function(el){
+        el.addEventListener('mouseenter', function(){
+          currentMode = el.getAttribute('data-morph');
+          if(labelEl) labelEl.textContent = el.getAttribute('data-morph-label') || 'ADL Facility Services';
+        });
+        el.addEventListener('mouseleave', function(){
+          currentMode = 'sphere';
+          if(labelEl) labelEl.textContent = 'Hover Service Area, Phone or E-mail';
+        });
+      });
+
+      var rot = 0;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function tick(){
+        ctx.clearRect(0, 0, W, H);
+        if(!reduceMotion) rot += 0.0042;
+        var cosR = Math.cos(rot), sinR = Math.sin(rot);
+        var cosT = Math.cos(0.32), sinT = Math.sin(0.32);
+        var cx = W * 0.5, cy = H * 0.5;
+        var scaleSphere = W * 0.41;
+        var scaleIcon = W * 0.39;
+        var shapePts = currentMode !== 'sphere' ? iconShapes[currentMode] : null;
+
+        for(var i = 0; i < N; i++){
+          var p = particles[i];
+          var tx, ty, depthAlpha = 1, depthSize = 1;
+
+          if(shapePts && shapePts.length){
+            var pt = shapePts[i % shapePts.length];
+            var jitter = Math.sin(rot * 5 + p.phase) * 1.4;
+            tx = cx + pt.x * scaleIcon + jitter;
+            ty = cy + pt.y * scaleIcon + Math.cos(rot * 4 + p.phase) * 1.4;
+            depthAlpha = 0.88;
+            depthSize = 1.08;
+          } else {
+            /* 3D rotate organic nebula sphere */
+            var rx = p.sx * cosR - p.sz * sinR;
+            var rz = p.sx * sinR + p.sz * cosR;
+            var ry = p.sy * cosT - rz * sinT;
+            var rz2 = p.sy * sinT + rz * cosT;
+            var persp = 1 / (2.35 - rz2 * 0.65);
+            tx = cx + rx * scaleSphere * persp * 2.05;
+            ty = cy + ry * scaleSphere * persp * 2.05;
+            depthAlpha = Math.max(0.14, Math.min(1, (rz2 + 1.15) * 0.52));
+            depthSize = 0.65 + (rz2 + 1) * 0.42;
+          }
+
+          /* Smooth spring attraction */
+          p.vx += (tx - p.x) * 0.095;
+          p.vy += (ty - p.y) * 0.095;
+
+          /* Subtle cursor repulsion inside canvas */
+          if(mouse.active){
+            var dx = p.x - mouse.x;
+            var dy = p.y - mouse.y;
+            var d2 = dx * dx + dy * dy;
+            if(d2 < 4200 && d2 > 1){
+              var f = (4200 - d2) / 4200 * 2.2;
+              var d = Math.sqrt(d2);
+              p.vx += (dx / d) * f;
+              p.vy += (dy / d) * f;
+            }
+          }
+
+          p.vx *= 0.78;
+          p.vy *= 0.78;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          ctx.globalAlpha = p.alpha * depthAlpha;
+          ctx.fillStyle = p.color;
+          var r = p.size * depthSize;
+          ctx.fillRect(p.x - r * 0.5, p.y - r * 0.5, r, r);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(tick);
+      }
+      tick();
     })();
   </script>
 </body>

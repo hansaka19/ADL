@@ -141,16 +141,26 @@
     .zb-faq details[open] summary::after { content:"−"; }
     .zb-faq details p { margin-top:10px; font-size:13.5px; color:#4B5563; line-height:1.6; }
 
-    /* Shared Light Footer */
-    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:48px; padding:72px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
+    /* Shared Light-Mode SaaS Footer (matching Home) */
+    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
     .av-footer-inner { width:100%; max-width:1200px; margin:0 auto; }
     .av-footer-grid { display:grid; grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr; gap:32px; padding-bottom:40px; border-bottom:1px solid rgba(50,78,144,.12); }
     .av-footer-brand strong { display:block; font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; }
-    .av-footer-brand p { font-size:13px; line-height:1.6; color:#4B5563; max-width:30ch; }
+    .av-footer-brand p { font-size:13px; line-height:1.6; color:#4B5563; max-width:30ch; margin-bottom:16px; }
+    .av-footer-badges-col { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+    .av-footer-chip { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:10px; background:#FFFFFF; border:1px solid #E5E7EB; font-size:11.5px; font-weight:600; color:var(--ink); }
+    .av-footer-dot { width:7px; height:7px; border-radius:50%; background:#22C55E; }
     .av-footer-col h5 { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin-bottom:14px; }
-    .av-footer-col a { display:block; font-size:13px; color:#4B5563; text-decoration:none; padding:4px 0; }
+    .av-footer-col a { display:block; font-size:13px; color:#4B5563; text-decoration:none; padding:4px 0; transition:color .18s; }
     .av-footer-col a:hover { color:var(--navy); }
-    .av-footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:20px; font-size:12px; color:#4B5563; }
+    .av-footer-form { display:flex; align-items:center; gap:8px; margin-top:8px; }
+    .av-footer-input { flex:1; height:40px; padding:0 14px; border-radius:10px; border:1px solid #D1D5DB; background:#FFFFFF; color:var(--ink); font-family:inherit; font-size:12.5px; outline:none; }
+    .av-footer-input:focus { border-color:var(--navy); }
+    .av-footer-submit { width:40px; height:40px; border-radius:10px; border:0; background:var(--navy); color:#FFFFFF; font-size:15px; cursor:pointer; flex:none; transition:background .18s; }
+    .av-footer-submit:hover { background:var(--ink); }
+    .av-footer-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:20px; font-size:12px; color:#4B5563; }
+    .av-footer-bottom a { color:#4B5563; text-decoration:none; }
+    .av-footer-bottom a:hover { color:var(--navy); }
     @media (max-width:900px) { .zb-hero-in, .zb-bento, .zb-dark-in, .zb-dark-cards, .zb-mon-grid, .av-footer-grid { grid-template-columns:1fr; } .zb-glass-card { justify-self:start; } }
   </style>
 </head>
@@ -273,31 +283,56 @@
         <div class="av-footer-brand">
           <strong>ADL Facility Services</strong>
           <p>Commercial, medical, and industrial cleaning across Adelaide &amp; Regional South Australia.</p>
+          <div class="av-footer-badges-col">
+            <span class="av-footer-chip">★ 100% Police-Cleared Crews</span>
+            <span class="av-footer-chip"><span class="av-footer-dot"></span> 24h Scope Turnaround Active</span>
+          </div>
         </div>
+
         <div class="av-footer-col">
           <h5>Services</h5>
           <a href="services.html">Infection Control</a>
           <a href="services.html">Commercial Office</a>
           <a href="services.html">Periodic Services</a>
+          <a href="services.html">Industrial &amp; Handover</a>
         </div>
+
         <div class="av-footer-col">
           <h5>Company</h5>
           <a href="industries.html">Industries</a>
           <a href="our-work.html">Our Work</a>
           <a href="safety.html">Safety &amp; WHS</a>
+          <a href="careers.html">Careers</a>
           <a href="contact.html">Contact</a>
         </div>
+
         <div class="av-footer-col">
-          <h5>Get Started</h5>
-          <a href="quote.html">24h Tailored Scope</a>
-          <a href="tel:0452342956">0452 342 956</a>
+          <h5>Request a 24h Scope</h5>
+          <p style="font-size:12.5px;color:#4B5563;line-height:1.5;margin-bottom:10px;">Enter your email and we will send a tailored site scope.</p>
+          <form class="av-footer-form" action="quote.html" method="get">
+            <input class="av-footer-input" type="email" placeholder="you@company.com.au" aria-label="Email address">
+            <button class="av-footer-submit" type="submit" aria-label="Request scope">→</button>
+          </form>
         </div>
       </div>
-      <div class="av-footer-bottom">
+
+      <div class="av-footer-bottom" style="padding-bottom:24px;border-bottom:1px solid rgba(50,78,144,0.10);">
         <span>© 2026 ADL Facility Services. All rights reserved.</span>
-        <span>Adelaide &amp; Regional South Australia</span>
+        <div style="display:flex;gap:18px;">
+          <a href="contact.html">Terms &amp; Scope</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 12px;">
+        <span class="av-footer-chip">ISO 9001 Quality</span>
+        <span class="av-footer-chip">WHS &amp; SWMS Certified</span>
+        <span class="av-footer-chip">$20M Public Liability</span>
+        <span class="av-footer-chip">100% Police-Cleared</span>
+        <span class="av-footer-chip">SA Owned &amp; Operated</span>
       </div>
     </div>
+    <div style="text-align:center;font-size:clamp(54px,11vw,144px);font-weight:800;letter-spacing:-.04em;line-height:0.86;color:rgba(20,34,68,0.06);user-select:none;margin-top:12px;" aria-hidden="true">adl facility</div>
   </footer>
 
   <script>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" href="./adl-logo-transparent.png">
+  <title>Industries — ADL Facility Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#FBFDD8; --lime:#CFD661; --sky:#53A2C7; --navy:#324E90; --ink:#142244; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Poppins",sans-serif; background:#F7F9FC; color:var(--ink); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+    /* Shared Supaste-style Top Notch Navbar */
+    header.top-center { position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:center; padding:0 24px; pointer-events:none; }
+    header.top-center #v3Dock { pointer-events:auto; position:relative; width:max-content; max-width:calc(100vw - 48px); height:52px; min-height:52px; padding:0 12px; border:1px solid rgba(50,78,144,.12); border-top:0; border-radius:0 0 22px 22px; background:#F7F9FC; color:var(--ink); box-shadow:0 10px 28px rgba(20,34,68,.10); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    header.top-center #v3Dock::before,
+    header.top-center #v3Dock::after { content:""; position:absolute; top:0; width:18px; height:18px; pointer-events:none; }
+    header.top-center #v3Dock::before { left:-18px; background:radial-gradient(circle at 0 100%, transparent 18px, #F7F9FC 18.5px); }
+    header.top-center #v3Dock::after { right:-18px; background:radial-gradient(circle at 100% 100%, transparent 18px, #F7F9FC 18.5px); }
+    .pd-logo { width:30px; height:30px; border-radius:50%; background:#FFF; display:grid; place-items:center; padding:3px; flex:none; }
+    .pd-logo img { width:100%; height:100%; object-fit:contain; }
+    .pd-brand { margin-left:6px; color:var(--ink); font-size:14px; font-weight:600; letter-spacing:-.02em; white-space:nowrap; }
+    .adl-nav-links { display:flex; align-items:center; gap:clamp(4px,.6vw,10px); margin:0 8px 0 12px; }
+    .pd-link { display:inline-flex; align-items:center; height:32px; padding:0 10px; border-radius:999px; color:rgba(20,34,68,.78); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; transition:color .2s, background .2s, box-shadow .2s; }
+    .pd-link:hover, .pd-link:focus-visible { color:var(--ink); background:rgba(207,214,97,.32); box-shadow:inset 0 0 0 1px rgba(50,78,144,.12); }
+    .pd-link.on { color:#fff; background:var(--navy); box-shadow:0 4px 12px rgba(50,78,144,.22); }
+    .pd-cta { display:inline-flex; align-items:center; flex:none; height:34px; margin-left:6px; padding:0 0 0 4px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#fff; text-decoration:none; font-size:11px; font-weight:700; overflow:hidden; box-shadow:0 4px 12px rgba(20,34,68,.18); transition:transform .24s; }
+    .pd-cta:hover { transform:translateY(-2px); }
+    .pd-cta-badge { width:26px; height:26px; border-radius:50%; background:linear-gradient(180deg,#fff 0%,#eef4fa 100%); color:var(--navy); display:grid; place-items:center; flex:none; }
+    .pd-cta-badge svg { width:12px; height:12px; }
+    .pd-cta-text { padding:0 9px 0 8px; white-space:nowrap; }
+    .chev-mini { display:grid; place-items:center; height:100%; width:32px; padding-left:4px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); font-size:12px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); }
+    .pd-menu-toggle { display:none; margin-left:auto; width:36px; height:36px; border:1px solid rgba(50,78,144,.18); border-radius:10px; background:#fff; cursor:pointer; place-content:center; gap:5px; }
+    .pd-menu-toggle span { display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; }
+    @media (max-width:900px) {
+      header.top-center { padding:0 12px; }
+      header.top-center #v3Dock { width:100%; max-width:100%; }
+      header.top-center #v3Dock::before, header.top-center #v3Dock::after { display:none; }
+      .pd-menu-toggle { display:grid; }
+      .adl-nav-links { display:none; }
+      #v3Dock.is-open { height:auto; flex-wrap:wrap; padding:10px 14px 16px; }
+      #v3Dock.is-open .adl-nav-links { display:flex; flex-direction:column; width:100%; margin:10px 0 0; align-items:flex-start; }
+      #v3Dock.is-open .pd-link { width:100%; }
+    }
+
+    /* Hero */
+    .ind-hero { padding:124px clamp(20px,5vw,72px) 52px; max-width:1200px; margin:0 auto; }
+    .ind-hero h1 { font-size:clamp(34px,4.6vw,56px); font-weight:800; line-height:1.05; letter-spacing:-.03em; color:var(--ink); margin-bottom:16px; }
+    .ind-hero h1 span { color:var(--navy); }
+    .ind-hero p { font-size:clamp(15px,1.4vw,17.5px); line-height:1.6; color:#4B5563; max-width:54ch; margin-bottom:26px; }
+    .gel-split-cta { position:relative; overflow:hidden; display:inline-flex; align-items:center; height:48px; padding:0 0 0 6px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#FFF; text-decoration:none; font-size:13.5px; font-weight:700; box-shadow:0 8px 22px rgba(20,34,68,.18); transition:transform .24s; }
+    .gel-split-cta:hover { transform:translateY(-2px); }
+    .gel-badge { width:36px; height:36px; border-radius:50%; background:linear-gradient(180deg,#FFF 0%,#EEF4FA 100%); color:var(--navy); display:grid; place-items:center; flex:none; }
+    .gel-badge svg { width:16px; height:16px; }
+    .gel-split-cta span.lbl { padding:0 14px 0 12px; white-space:nowrap; }
+    .gel-chev-cap { height:100%; width:44px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); display:grid; place-items:center; padding-left:5px; font-size:15px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); }
+
+    /* Industry Wavy Split Cards */
+    .sec { max-width:1200px; margin:0 auto; padding:12px clamp(20px,5vw,72px) 64px; }
+    @keyframes indCardIn {
+      from { opacity:0; transform:translateY(24px) scale(.97); }
+      to   { opacity:1; transform:none; }
+    }
+    .ind-grid { display:grid; grid-template-columns:repeat(3,270px); justify-content:center; gap:28px; }
+    .ind-card { position:relative; min-height:320px; border-radius:20px; background:#FFFFFF; border:1px solid #E5E7EB; box-shadow:0 12px 30px rgba(20,34,68,.06); overflow:hidden; display:flex; flex-direction:column; text-decoration:none; opacity:0; animation:indCardIn .55s cubic-bezier(.22,1,.36,1) forwards; transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease; }
+    .ind-card:nth-child(1) { animation-delay:.05s; }
+    .ind-card:nth-child(2) { animation-delay:.12s; }
+    .ind-card:nth-child(3) { animation-delay:.19s; }
+    .ind-card:nth-child(4) { animation-delay:.26s; }
+    .ind-card:nth-child(5) { animation-delay:.33s; }
+    .ind-card:nth-child(6) { animation-delay:.40s; }
+    .ind-card:hover { transform:translateY(-8px) scale(1.02); box-shadow:0 24px 48px rgba(20,34,68,.14); }
+    .ind-card-top { padding:28px 22px 14px; text-align:center; background:#FFFFFF; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .bp-chip { width:44px; height:44px; border-radius:12px; background:#EEF4FA; color:var(--navy); display:grid; place-items:center; flex:none; transition:transform .28s cubic-bezier(.22,1,.36,1), background .25s ease; }
+    .ind-card:hover .bp-chip { transform:scale(1.1); background:#E0ECFA; }
+    .bp-chip svg { width:22px; height:22px; }
+    .ind-card-top h2 { font-size:16.5px; font-weight:700; color:var(--ink); }
+    .ind-wave { display:block; width:100%; height:28px; margin-bottom:-1px; transform-origin:bottom; transition:transform .32s cubic-bezier(.22,1,.36,1); }
+    .ind-card:hover .ind-wave { transform:scaleY(1.22); }
+    .ind-card-bot { flex:1; padding:16px 22px 24px; background:var(--card-grad, linear-gradient(135deg,#324E90 0%,#53A2C7 100%)); background-size:160% 160%; background-position:0% 0%; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; gap:12px; text-align:center; transition:background-position .45s ease; }
+    .ind-card:hover .ind-card-bot { background-position:100% 100%; }
+    .ind-card-bot p { font-size:12.5px; line-height:1.55; color:rgba(255,255,255,.92); }
+    .ind-card-tags { display:flex; justify-content:center; gap:18px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+    .ind-link { display:inline-block; font-size:14px; font-weight:800; color:#FFFFFF; text-decoration:none; transition:transform .24s ease; }
+    .ind-card:hover .ind-link { transform:translateX(5px); }
+    @media (max-width:900px) { .ind-grid { grid-template-columns:1fr; } }
+
+    /* Sector Detail Prototype Modal */
+    .sec-modal-bg { position:fixed; inset:0; z-index:90; background:rgba(14,26,56,.52); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:none; place-items:center; padding:20px; }
+    .sec-modal-bg.is-open { display:grid; }
+    .sec-modal { width:min(100%,640px); border-radius:24px; background:#FFFFFF; box-shadow:0 28px 64px rgba(14,26,56,.28); overflow:hidden; animation:indCardIn .3s cubic-bezier(.22,1,.36,1) forwards; }
+    .sec-modal-head { padding:28px 28px 24px; background:var(--m-grad, linear-gradient(135deg,#324E90 0%,#53A2C7 100%)); color:#FFFFFF; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+    .sec-modal-head small { display:block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85; margin-bottom:4px; }
+    .sec-modal-head h2 { font-size:24px; font-weight:800; line-height:1.15; }
+    .sec-modal-close { width:34px; height:34px; border-radius:50%; border:0; background:rgba(255,255,255,.22); color:#FFFFFF; font-size:18px; cursor:pointer; display:grid; place-items:center; flex:none; }
+    .sec-modal-close:hover { background:rgba(255,255,255,.36); }
+    .sec-modal-body { padding:26px 28px 30px; display:flex; flex-direction:column; gap:18px; }
+    .sec-modal-body p { font-size:14px; line-height:1.6; color:#4B5563; }
+    .sec-modal-list { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .sec-modal-list li { font-size:13px; color:var(--ink); font-weight:500; padding:10px 12px; border-radius:10px; background:#F7F9FC; border:1px solid #E5E7EB; }
+    .sec-modal-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid #E5E7EB; }
+    @media (max-width:600px) { .sec-modal-list { grid-template-columns:1fr; } }
+
+    /* Shared Light-Mode SaaS Footer (matching Home & Services) */
+    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
+    .av-footer-inner { width:100%; max-width:1200px; margin:0 auto; }
+    .av-footer-grid { display:grid; grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr; gap:32px; padding-bottom:40px; border-bottom:1px solid rgba(50,78,144,.12); }
+    .av-footer-brand strong { display:block; font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+    .av-footer-brand p { font-size:13px; line-height:1.6; color:#4B5563; max-width:30ch; margin-bottom:16px; }
+    .av-footer-badges-col { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+    .av-footer-chip { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:10px; background:#FFFFFF; border:1px solid #E5E7EB; font-size:11.5px; font-weight:600; color:var(--ink); }
+    .av-footer-dot { width:7px; height:7px; border-radius:50%; background:#22C55E; }
+    .av-footer-col h5 { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin-bottom:14px; }
+    .av-footer-col a { display:block; font-size:13px; color:#4B5563; text-decoration:none; padding:4px 0; transition:color .18s; }
+    .av-footer-col a:hover { color:var(--navy); }
+    .av-footer-form { display:flex; align-items:center; gap:8px; margin-top:8px; }
+    .av-footer-input { flex:1; height:40px; padding:0 14px; border-radius:10px; border:1px solid #D1D5DB; background:#FFFFFF; color:var(--ink); font-family:inherit; font-size:12.5px; outline:none; }
+    .av-footer-input:focus { border-color:var(--navy); }
+    .av-footer-submit { width:40px; height:40px; border-radius:10px; border:0; background:var(--navy); color:#FFFFFF; font-size:15px; cursor:pointer; flex:none; transition:background .18s; }
+    .av-footer-submit:hover { background:var(--ink); }
+    .av-footer-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:20px; font-size:12px; color:#4B5563; }
+    .av-footer-bottom a { color:#4B5563; text-decoration:none; }
+    .av-footer-bottom a:hover { color:var(--navy); }
+    @media (max-width:900px) { .av-footer-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top-center">
+    <nav class="pill-dock" id="v3Dock" aria-label="Primary">
+      <a class="pd-logo" href="hero-concepts/v4-3-salesmore-split.html"><img src="./adl-logo-transparent.png" alt="ADL"></a>
+      <span class="pd-brand">ADL Facility</span>
+      <button class="pd-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="adl-nav-links">
+        <a class="pd-link" href="hero-concepts/v4-3-salesmore-split.html">Home</a>
+        <a class="pd-link" href="services.html">Services</a>
+        <a class="pd-link on" href="industries.html">Industries</a>
+        <a class="pd-link" href="our-work.html">Our Work</a>
+        <a class="pd-link" href="safety.html">Safety</a>
+        <a class="pd-link" href="careers.html">Careers</a>
+        <a class="pd-link" href="contact.html">Contact</a>
+        <a class="pd-cta" href="quote.html" aria-label="Get a Quote">
+          <span class="pd-cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="pd-cta-text">Get a Quote</span>
+          <span class="chev-mini" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="ind-hero">
+    <h1>Industries <span>we care for.</span></h1>
+    <p>Tailored commercial, clinical, education, and industrial cleaning scopes across Adelaide &amp; Regional South Australia.</p>
+    <a class="gel-split-cta" href="quote.html">
+      <span class="gel-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <span class="lbl">Get a 24h Tailored Scope</span>
+      <span class="gel-chev-cap">→</span>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="ind-grid">
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#7C5CE6 0%,#C084FC 100%);">
+        <div class="ind-card-top">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h6M9 10h6M9 14h6"/></svg></span>
+          <h2>Commercial Offices</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#7C5CE6"/></svg>
+        <div class="ind-card-bot">
+          <p>Daily after-hours upkeep, workstations, kitchens, and washrooms on a fixed written scope.</p>
+          <div class="ind-card-tags"><span>Daily</span><span>WHS Ready</span></div>
+          <span class="ind-link">→</span>
+        </div>
+      </a>
+
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#E14D43 0%,#F59E0B 100%);">
+        <div class="ind-card-top">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h2>Healthcare &amp; Clinics</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#E14D43"/></svg>
+        <div class="ind-card-bot">
+          <p>Hospital-grade sanitisation and colour-coded infection control for medical and dental suites.</p>
+          <div class="ind-card-tags"><span>Clinical</span><span>Audited</span></div>
+          <span class="ind-link">→</span>
+        </div>
+      </a>
+
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#0EA5E9 0%,#14B8A6 100%);">
+        <div class="ind-card-top">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <h2>Education &amp; Childcare</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#0EA5E9"/></svg>
+        <div class="ind-card-bot">
+          <p>Child-safe, police-cleared crews using SDS-documented agents for schools and early learning.</p>
+          <div class="ind-card-tags"><span>Child-Safe</span><span>Cleared</span></div>
+          <span class="ind-link">→</span>
+        </div>
+      </a>
+
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#324E90 0%,#53A2C7 100%);">
+        <div class="ind-card-top">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg></span>
+          <h2>Industrial &amp; Construction</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#324E90"/></svg>
+        <div class="ind-card-bot">
+          <p>Warehouse floors, loading bays, and builders’ handover cleans backed by full SWMS.</p>
+          <div class="ind-card-tags"><span>SWMS</span><span>24/7</span></div>
+          <span class="ind-link">→</span>
+        </div>
+      </a>
+
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#6366F1 0%,#38BDF8 100%);">
+        <div class="ind-card-top">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <h2>Retail &amp; Major Venues</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#6366F1"/></svg>
+        <div class="ind-card-bot">
+          <p>High-traffic presentation and overnight floor care before and after peak trading hours.</p>
+          <div class="ind-card-tags"><span>Overnight</span><span>Floors</span></div>
+          <span class="ind-link">→</span>
+        </div>
+      </a>
+
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#10B981 0%,#3B82F6 100%);">
+        <div class="ind-card-top">
+          <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+          <h2>Community &amp; Council</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#10B981"/></svg>
+        <div class="ind-card-bot">
+          <p>Public facilities, halls, and civic spaces maintained to strict WHS standards.</p>
+          <div class="ind-card-tags"><span>Civic</span><span>$20M Cover</span></div>
+          <span class="ind-link">→</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="av-footer">
+    <div class="av-footer-inner">
+      <div class="av-footer-grid">
+        <div class="av-footer-brand">
+          <strong>ADL Facility Services</strong>
+          <p>Commercial, medical, and industrial cleaning across Adelaide &amp; Regional South Australia.</p>
+          <div class="av-footer-badges-col">
+            <span class="av-footer-chip">★ 100% Police-Cleared Crews</span>
+            <span class="av-footer-chip"><span class="av-footer-dot"></span> 24h Scope Turnaround Active</span>
+          </div>
+        </div>
+
+        <div class="av-footer-col">
+          <h5>Services</h5>
+          <a href="services.html">Infection Control</a>
+          <a href="services.html">Commercial Office</a>
+          <a href="services.html">Periodic Services</a>
+          <a href="services.html">Industrial &amp; Handover</a>
+        </div>
+
+        <div class="av-footer-col">
+          <h5>Company</h5>
+          <a href="industries.html">Industries</a>
+          <a href="our-work.html">Our Work</a>
+          <a href="safety.html">Safety &amp; WHS</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="av-footer-col">
+          <h5>Request a 24h Scope</h5>
+          <p style="font-size:12.5px;color:#4B5563;line-height:1.5;margin-bottom:10px;">Enter your email and we will send a tailored site scope.</p>
+          <form class="av-footer-form" action="quote.html" method="get">
+            <input class="av-footer-input" type="email" placeholder="you@company.com.au" aria-label="Email address">
+            <button class="av-footer-submit" type="submit" aria-label="Request scope">→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="av-footer-bottom" style="padding-bottom:24px;border-bottom:1px solid rgba(50,78,144,0.10);">
+        <span>© 2026 ADL Facility Services. All rights reserved.</span>
+        <div style="display:flex;gap:18px;">
+          <a href="contact.html">Terms &amp; Scope</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 12px;">
+        <span class="av-footer-chip">ISO 9001 Quality</span>
+        <span class="av-footer-chip">WHS &amp; SWMS Certified</span>
+        <span class="av-footer-chip">$20M Public Liability</span>
+        <span class="av-footer-chip">100% Police-Cleared</span>
+        <span class="av-footer-chip">SA Owned &amp; Operated</span>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:clamp(54px,11vw,144px);font-weight:800;letter-spacing:-.04em;line-height:0.86;color:rgba(20,34,68,0.06);user-select:none;margin-top:12px;" aria-hidden="true">adl facility</div>
+  </footer>
+
+  <div class="sec-modal-bg" id="secModal" role="dialog" aria-modal="true" aria-labelledby="secModalTitle">
+    <div class="sec-modal">
+      <div class="sec-modal-head" id="secModalHead">
+        <div>
+          <small id="secModalTag">Sector Scope</small>
+          <h2 id="secModalTitle">Commercial Offices</h2>
+        </div>
+        <button class="sec-modal-close" type="button" id="secModalClose" aria-label="Close">×</button>
+      </div>
+      <div class="sec-modal-body">
+        <p id="secModalDesc"></p>
+        <ul class="sec-modal-list" id="secModalList"></ul>
+        <div class="sec-modal-foot">
+          <span style="font-size:12px;font-weight:600;color:#4B5563;">100% Police-Cleared · WHS &amp; SWMS Ready</span>
+          <a class="gel-split-cta" href="quote.html" id="secModalCta">
+            <span class="gel-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="lbl">Get a 24h Scope</span>
+            <span class="gel-chev-cap">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var dock = document.getElementById('v3Dock');
+      var btn = dock && dock.querySelector('.pd-menu-toggle');
+      if(btn) btn.addEventListener('click', function(){
+        var open = dock.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open);
+      });
+
+      var data = {
+        'Commercial Offices': {
+          grad: 'linear-gradient(135deg,#7C5CE6 0%,#C084FC 100%)',
+          tag: 'Daily · WHS Ready',
+          desc: 'Structured after-hours upkeep for Adelaide CBD & suburban offices, keeping workstations, kitchens, and washrooms spotless.',
+          items: ['Workstations & boardrooms', 'Kitchen & breakout sanitising', 'Washroom & consumable restock', 'Glass & reception detailing']
+        },
+        'Healthcare & Clinics': {
+          grad: 'linear-gradient(135deg,#E14D43 0%,#F59E0B 100%)',
+          tag: 'Clinical · Audited',
+          desc: 'Hospital-grade disinfection and colour-coded microfibre protocols for medical suites, dental practices, and clinics.',
+          items: ['Touchpoint disinfection', 'Colour-coded zone cloths', 'Treatment room sanitisation', 'Supervisor hygiene audits']
+        },
+        'Education & Childcare': {
+          grad: 'linear-gradient(135deg,#0EA5E9 0%,#14B8A6 100%)',
+          tag: 'Child-Safe · Cleared',
+          desc: 'Police-cleared Adelaide crews using non-toxic, SDS-documented agents across classrooms, play areas, and amenities.',
+          items: ['100% Police-cleared staff', 'Non-toxic SDS agents', 'Classroom & play-area care', 'Term-break deep cleans']
+        },
+        'Industrial & Construction': {
+          grad: 'linear-gradient(135deg,#324E90 0%,#53A2C7 100%)',
+          tag: 'SWMS · 24/7',
+          desc: 'Heavy-duty warehouse floor scrubbing, loading-bay degreasing, and builders’ handover cleans backed by full SWMS.',
+          items: ['Mechanical floor scrubbing', 'Loading-bay & amenities', 'Builders’ handover detail', 'Full site SWMS & WHS']
+        },
+        'Retail & Major Venues': {
+          grad: 'linear-gradient(135deg,#6366F1 0%,#38BDF8 100%)',
+          tag: 'Overnight · Floors',
+          desc: 'Presentation-first overnight and early-morning cleaning for retail precincts, showrooms, and high-traffic venues.',
+          items: ['High-traffic floor care', 'Entry glass & displays', 'Food court & concourse', 'Pre-open readiness checks']
+        },
+        'Community & Council': {
+          grad: 'linear-gradient(135deg,#10B981 0%,#3B82F6 100%)',
+          tag: 'Civic · $20M Cover',
+          desc: 'Reliable, WHS-compliant care for civic halls, libraries, sporting clubs, and community hubs across SA.',
+          items: ['Civic halls & libraries', 'Waste & bin-bay care', '$20M public liability', 'Condition reporting']
+        }
+      };
+
+      var modal = document.getElementById('secModal');
+      var mHead = document.getElementById('secModalHead');
+      var mTag = document.getElementById('secModalTag');
+      var mTitle = document.getElementById('secModalTitle');
+      var mDesc = document.getElementById('secModalDesc');
+      var mList = document.getElementById('secModalList');
+      var mClose = document.getElementById('secModalClose');
+
+      document.querySelectorAll('.ind-card').forEach(function(card){
+        card.addEventListener('click', function(e){
+          e.preventDefault();
+          var title = card.querySelector('h2').textContent.trim();
+          var info = data[title];
+          if(!info) return;
+          mHead.style.background = info.grad;
+          mTag.textContent = info.tag;
+          mTitle.textContent = title;
+          mDesc.textContent = info.desc;
+          mList.innerHTML = info.items.map(function(i){ return '<li>✓ ' + i + '</li>'; }).join('');
+          modal.classList.add('is-open');
+        });
+      });
+
+      if(mClose) mClose.addEventListener('click', function(){ modal.classList.remove('is-open'); });
+      if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('is-open'); });
+    })();
+  </script>
+</body>
+</html>

@@ -90,241 +90,153 @@
     .ow-proj-link { align-self:flex-start; font-size:12.5px; font-weight:700; color:var(--navy); text-decoration:none; }
     @media (max-width:900px) { .ow-latest-grid, .ow-metrics, .ow-stat-grid, .ow-proj-grid { grid-template-columns:1fr; } }
 
-    /* Previous Work — 4-Panel Light-Mode Editorial Photo Gallery + Lightbox */
-    .ow-gal-sec { margin-top:48px; }
-    .ow-gal-shell {
+    /* Previous Work — Light-Mode Editorial Bento Photo Gallery + Animations + Lightbox */
+    .ow-gal-sec { margin-top:52px; }
+    .ow-gal-head {
+      display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px;
+      margin-bottom:24px;
+    }
+    .ow-gal-head h2 {
+      font-size:clamp(26px, 3vw, 34px); font-weight:800; color:var(--ink);
+      letter-spacing:-.025em; margin-top:6px; line-height:1.1;
+    }
+    .ow-gal-head p {
+      font-size:13.5px; color:#4B5563; max-width:52ch; line-height:1.55; margin-top:6px;
+    }
+    .ow-gal-filters {
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .ow-gal-btn {
+      border:1px solid #E2E8F0; background:#FFFFFF; color:#475569;
+      padding:8px 15px; border-radius:999px; font-family:inherit;
+      font-size:12px; font-weight:600; cursor:pointer;
+      box-shadow:0 2px 8px rgba(20,34,68,.04);
+      transition:all .2s cubic-bezier(.22,1,.36,1);
+    }
+    .ow-gal-btn:hover { border-color:var(--sky); color:var(--ink); transform:translateY(-1px); }
+    .ow-gal-btn.is-active {
+      background:var(--navy); border-color:var(--navy); color:#FFFFFF;
+      box-shadow:0 6px 16px rgba(50,78,144,.24);
+    }
+    .ow-gal-grid {
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:20px;
+    }
+    .ow-gal-card {
+      position:relative;
       background:#FFFFFF;
       border:1px solid #E5E7EB;
-      border-radius:28px;
-      padding:22px;
-      box-shadow:0 18px 46px rgba(20,34,68,.06);
-    }
-    .ow-gal-stage {
-      display:grid;
-      grid-template-columns:0.92fr 1.05fr 1.08fr 1.15fr;
-      gap:14px;
-      align-items:stretch;
-    }
-    .ow-pg-panel {
-      position:relative;
       border-radius:22px;
-      overflow:hidden;
-      min-height:430px;
-      background:#F7F9FC;
-      border:1px solid rgba(50,78,144,.10);
-    }
-    /* Panel 1: Editorial Light Cover */
-    .ow-pg-cover {
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      padding:26px 22px 22px;
-      background:
-        linear-gradient(180deg, rgba(247,249,252,.96) 0%, rgba(238,244,250,.88) 44%, rgba(20,34,68,.55) 100%),
-        url('hero-concepts/images/work/adl-work-01.jpg') center bottom / cover no-repeat;
-    }
-    .ow-pg-eyebrow {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-      color:var(--navy); margin-bottom:10px;
-    }
-    .ow-pg-cover h2 {
-      font-size:clamp(26px, 2.5vw, 32px);
-      font-weight:800; line-height:1.06; letter-spacing:-.03em;
-      color:var(--ink);
-    }
-    .ow-pg-cover p {
-      font-size:12px; line-height:1.5; color:#475569; margin-top:10px; max-width:22ch;
-    }
-    .ow-pg-cover-foot {
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-    }
-    .ow-pg-count {
-      font-size:11px; font-weight:700; color:#FFFFFF;
-      padding:5px 11px; border-radius:999px;
-      background:rgba(20,34,68,.58); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    }
-    .ow-pg-next-circle {
-      width:40px; height:40px; border-radius:50%; border:0;
-      background:#FFFFFF; color:var(--ink);
-      font-size:18px; font-weight:700; cursor:pointer;
-      display:grid; place-items:center;
-      box-shadow:0 8px 20px rgba(20,34,68,.20);
-      transition:transform .2s ease, background .2s ease, color .2s ease;
-    }
-    .ow-pg-next-circle:hover { background:var(--navy); color:#FFFFFF; transform:translateX(2px); }
-
-    /* Panel 2: 2x4 Light Category Thumbnail Grid */
-    .ow-pg-cats {
-      background:#F8FAFD;
-      padding:14px;
-      display:flex;
-      flex-direction:column;
-    }
-    .ow-pg-cat-grid {
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0, 1fr));
-      gap:10px;
-      flex:1;
-    }
-    .ow-pg-cat-tile {
-      position:relative;
-      border:2px solid transparent;
-      border-radius:14px;
-      overflow:hidden;
-      padding:0;
-      background:#E2E8F0;
+      padding:8px;
+      box-shadow:0 10px 28px rgba(20,34,68,.05);
       cursor:pointer;
-      min-height:92px;
       text-align:left;
       font-family:inherit;
-      transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    .ow-pg-cat-tile img {
-      width:100%; height:100%; object-fit:cover; display:block;
-      transition:transform .35s ease;
-    }
-    .ow-pg-cat-tile::after {
-      content:""; position:absolute; inset:0;
-      background:linear-gradient(180deg, transparent 35%, rgba(15,23,42,.74) 100%);
-      pointer-events:none;
-    }
-    .ow-pg-cat-tile span {
-      position:absolute; left:9px; right:8px; bottom:7px; z-index:2;
-      font-size:11px; font-weight:700; color:#FFFFFF; line-height:1.15;
-      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-    }
-    .ow-pg-cat-tile:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(20,34,68,.12); }
-    .ow-pg-cat-tile:hover img { transform:scale(1.06); }
-    .ow-pg-cat-tile.is-active {
-      border-color:var(--navy);
-      box-shadow:0 0 0 3px rgba(50,78,144,.18), 0 10px 20px rgba(20,34,68,.14);
-    }
-
-    /* Panel 3: Selected Category + Horizontal Peeking Cards */
-    .ow-pg-strip-panel {
-      background:#F8FAFD;
-      padding:22px 0 20px 18px;
       display:flex;
       flex-direction:column;
-      justify-content:space-between;
-      gap:16px;
+      width:100%;
+      opacity:0;
+      transform:translateY(18px) scale(.985);
+      transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, border-color .28s ease;
     }
-    .ow-pg-strip-head { padding-right:18px; display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
-    .ow-pg-strip-head h3 { font-size:21px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
-    .ow-pg-strip-head small { font-size:11px; font-weight:600; color:#64748B; white-space:nowrap; }
-    .ow-pg-peek-track {
-      display:flex;
-      gap:12px;
-      overflow-x:auto;
-      padding:4px 18px 10px 2px;
-      scroll-snap-type:x mandatory;
-      scrollbar-width:thin;
-      scrollbar-color:#CBD5E1 transparent;
-      flex:1;
-      align-items:stretch;
+    .ow-gal-card.is-vis {
+      opacity:1;
+      transform:translateY(0) scale(1);
     }
-    .ow-pg-peek-card {
+    .ow-gal-card.is-hidden { display:none; }
+    .ow-gal-card.is-featured { grid-column:span 2; }
+    .ow-gal-card:hover {
+      transform:translateY(-5px);
+      border-color:rgba(83,162,199,.55);
+      box-shadow:0 20px 44px rgba(20,34,68,.11);
+    }
+    .ow-gal-media {
       position:relative;
-      flex:0 0 68%;
-      min-height:270px;
       border-radius:16px;
       overflow:hidden;
-      border:2px solid transparent;
-      padding:0;
-      background:#E2E8F0;
-      cursor:pointer;
-      scroll-snap-align:start;
-      text-align:left;
-      font-family:inherit;
-      transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      background:#EEF4FA;
+      aspect-ratio:4 / 3;
+      width:100%;
     }
-    .ow-pg-peek-card img { width:100%; height:100%; object-fit:cover; display:block; }
-    .ow-pg-peek-card::after {
+    .ow-gal-card.is-featured .ow-gal-media { aspect-ratio:16 / 9; }
+    .ow-gal-media img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform .55s cubic-bezier(.22,1,.36,1);
+    }
+    .ow-gal-card:hover .ow-gal-media img { transform:scale(1.06); }
+    .ow-gal-media::after {
       content:""; position:absolute; inset:0;
-      background:linear-gradient(180deg, transparent 52%, rgba(15,23,42,.80) 100%);
+      background:linear-gradient(120deg, transparent 36%, rgba(255,255,255,.26) 50%, transparent 64%);
+      transform:translateX(-110%);
+      transition:transform .65s cubic-bezier(.22,1,.36,1);
       pointer-events:none;
     }
-    .ow-pg-peek-card span {
-      position:absolute; left:11px; right:11px; bottom:10px; z-index:2;
-      font-size:11.5px; font-weight:600; color:#FFFFFF; line-height:1.25;
-    }
-    .ow-pg-peek-card.is-active {
-      border-color:var(--navy);
-      box-shadow:0 10px 24px rgba(20,34,68,.18);
-    }
-    .ow-pg-strip-hint {
-      padding-right:18px;
-      font-size:11px; color:#64748B; display:flex; align-items:center; justify-content:space-between;
-    }
-
-    /* Panel 4: Full-Bleed Active Spotlight Photo */
-    .ow-pg-spot {
-      background:#EEF4FA;
-      display:flex;
-      flex-direction:column;
-    }
-    .ow-pg-spot img {
-      width:100%; height:100%; min-height:430px; object-fit:cover; display:block;
-      transition:opacity .22s ease;
-    }
-    .ow-pg-spot-zoom {
-      position:absolute; top:14px; right:14px; z-index:3;
-      width:36px; height:36px; border-radius:50%;
-      border:1px solid rgba(20,34,68,.12);
-      background:rgba(255,255,255,.90); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-      color:var(--ink); font-size:15px; font-weight:700; cursor:pointer;
+    .ow-gal-card:hover .ow-gal-media::after { transform:translateX(110%); }
+    .ow-gal-zoom {
+      position:absolute; top:12px; right:12px; z-index:2;
+      width:34px; height:34px; border-radius:50%;
+      background:rgba(255,255,255,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      color:var(--ink); font-size:14px; font-weight:700;
       display:grid; place-items:center;
-      box-shadow:0 6px 16px rgba(20,34,68,.14);
-      transition:background .18s, color .18s, transform .18s;
+      box-shadow:0 6px 16px rgba(20,34,68,.16);
+      opacity:0; transform:scale(.86);
+      transition:opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1), background .18s, color .18s;
     }
-    .ow-pg-spot-zoom:hover { background:var(--navy); color:#FFFFFF; transform:scale(1.06); }
-    .ow-pg-spot-bar {
-      position:absolute; left:12px; right:12px; bottom:12px; z-index:3;
-      padding:10px 12px;
-      border-radius:14px;
-      background:rgba(255,255,255,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-      border:1px solid rgba(255,255,255,.85);
-      box-shadow:0 10px 24px rgba(20,34,68,.14);
+    .ow-gal-card:hover .ow-gal-zoom { opacity:1; transform:scale(1); }
+    .ow-gal-info {
+      padding:13px 10px 8px;
       display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
-    .ow-pg-spot-bar small {
-      display:block; font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--navy);
+    .ow-gal-meta { min-width:0; }
+    .ow-gal-tag {
+      display:inline-block;
+      padding:3px 9px; border-radius:999px;
+      background:#EEF4FA; color:var(--navy);
+      font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+      margin-bottom:5px;
     }
-    .ow-pg-spot-bar strong {
-      display:block; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.25;
+    .ow-gal-info strong {
+      display:block; font-size:14px; font-weight:700; color:var(--ink); line-height:1.28;
     }
-    .ow-pg-spot-arrows { display:inline-flex; gap:6px; flex:none; }
-    .ow-pg-spot-arrows button {
-      width:30px; height:30px; border-radius:50%; border:1px solid #D1D5DB;
-      background:#FFFFFF; color:var(--ink); font-size:14px; font-weight:700;
-      cursor:pointer; display:grid; place-items:center; transition:all .16s;
+    .ow-gal-info small {
+      display:block; font-size:11.5px; color:#64748B; margin-top:2px;
     }
-    .ow-pg-spot-arrows button:hover { background:var(--navy); border-color:var(--navy); color:#FFFFFF; }
-
-    @media (max-width:1080px) {
-      .ow-gal-stage { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .ow-pg-panel, .ow-pg-spot img { min-height:360px; }
+    .ow-gal-arrow {
+      width:32px; height:32px; border-radius:50%; flex:none;
+      background:#F7F9FC; border:1px solid #E5E7EB; color:var(--navy);
+      display:grid; place-items:center; font-size:14px; font-weight:700;
+      transition:background .2s, color .2s, border-color .2s, transform .2s;
     }
-    @media (max-width:640px) {
-      .ow-gal-shell { padding:14px; border-radius:22px; }
-      .ow-gal-stage { grid-template-columns:1fr; gap:12px; }
-      .ow-pg-cover { min-height:220px; }
-      .ow-pg-cats { min-height:auto; }
-      .ow-pg-cat-tile { min-height:84px; }
-      .ow-pg-strip-panel { min-height:310px; }
-      .ow-pg-peek-card { flex:0 0 74%; min-height:220px; }
-      .ow-pg-spot, .ow-pg-spot img { min-height:320px; max-height:380px; }
+    .ow-gal-card:hover .ow-gal-arrow {
+      background:var(--navy); border-color:var(--navy); color:#FFFFFF;
+      transform:translate(2px, -2px);
     }
 
-    .ow-lb { position:fixed; inset:0; z-index:120; background:rgba(10,18,38,.86); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:20px; }
-    .ow-lb.is-open { display:flex; }
-    .ow-lb-box { position:relative; max-width:min(920px, 100%); max-height:calc(100vh - 40px); display:flex; flex-direction:column; align-items:center; gap:12px; }
-    .ow-lb-box img { max-width:100%; max-height:calc(100vh - 130px); border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.45); object-fit:contain; background:#0F172A; }
+    @media (max-width:900px) {
+      .ow-gal-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+      .ow-gal-card.is-featured { grid-column:span 1; }
+      .ow-gal-card.is-featured .ow-gal-media { aspect-ratio:4 / 3; }
+    }
+    @media (max-width:560px) {
+      .ow-gal-grid { grid-template-columns:1fr; gap:14px; }
+      .ow-gal-zoom { opacity:1; transform:scale(1); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .ow-gal-card { opacity:1; transform:none; transition:none; }
+      .ow-gal-media::after { display:none; }
+    }
+
+    .ow-lb { position:fixed; inset:0; z-index:120; background:rgba(14,26,56,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:20px; }
+    .ow-lb.is-open { display:flex; animation:owLbFade .22s ease both; }
+    @keyframes owLbFade { from { opacity:0; } to { opacity:1; } }
+    .ow-lb-box { position:relative; max-width:min(920px, 100%); max-height:calc(100vh - 40px); display:flex; flex-direction:column; align-items:center; gap:12px; animation:owLbPop .28s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes owLbPop { from { opacity:0; transform:scale(.94) translateY(8px); } to { opacity:1; transform:none; } }
+    .ow-lb-box img { max-width:100%; max-height:calc(100vh - 130px); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.45); object-fit:contain; background:#0F172A; }
     .ow-lb-meta { color:#FFFFFF; text-align:center; font-size:14px; font-weight:600; }
     .ow-lb-meta small { display:block; font-size:11px; color:var(--lime); text-transform:uppercase; letter-spacing:.08em; margin-bottom:2px; }
-    .ow-lb-close { position:fixed; top:18px; right:18px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.24); background:rgba(20,34,68,.72); color:#FFFFFF; font-size:22px; cursor:pointer; display:grid; place-items:center; }
-    .ow-lb-nav { position:fixed; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.24); background:rgba(20,34,68,.72); color:#FFFFFF; font-size:18px; cursor:pointer; display:grid; place-items:center; }
+    .ow-lb-close { position:fixed; top:18px; right:18px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.24); background:rgba(20,34,68,.78); color:#FFFFFF; font-size:22px; cursor:pointer; display:grid; place-items:center; transition:background .18s; }
+    .ow-lb-nav { position:fixed; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.24); background:rgba(20,34,68,.78); color:#FFFFFF; font-size:18px; cursor:pointer; display:grid; place-items:center; transition:background .18s; }
     .ow-lb-prev { left:14px; }
     .ow-lb-next { right:14px; }
     .ow-lb-close:hover, .ow-lb-nav:hover { background:var(--navy); }
@@ -406,90 +318,72 @@
       </div>
     </section>
 
-    <!-- 1B. Previous Work — 4-Panel Light-Mode Editorial Photo Gallery -->
+    <!-- 1B. Previous Work — Light-Mode Editorial Bento Photo Gallery -->
     <section class="ow-gal-sec" id="previousWorkGallery" aria-labelledby="galHeading">
-      <div class="ow-gal-shell">
-        <div class="ow-gal-stage">
-          <!-- Panel 1: Light Editorial Cover -->
-          <div class="ow-pg-panel ow-pg-cover">
-            <div>
-              <span class="ow-pg-eyebrow">ADL · Real Adelaide Sites</span>
-              <h2 id="galHeading">Photo<br>Gallery</h2>
-              <p>Real previous work from our Adelaide &amp; Regional SA cleaning crews.</p>
-            </div>
-            <div class="ow-pg-cover-foot">
-              <span class="ow-pg-count" id="pgCountPill">12 Site Photos</span>
-              <button class="ow-pg-next-circle" type="button" id="pgCoverNext" aria-label="Next photo">›</button>
-            </div>
-          </div>
-
-          <!-- Panel 2: 2x4 Category Thumbnail Grid -->
-          <div class="ow-pg-panel ow-pg-cats" aria-label="Gallery categories">
-            <div class="ow-pg-cat-grid">
-              <button class="ow-pg-cat-tile is-active" type="button" data-pg-cat="all">
-                <img src="hero-concepts/images/work/adl-work-01.jpg" alt="All Adelaide Sites" loading="lazy">
-                <span>All Sites</span>
-              </button>
-              <button class="ow-pg-cat-tile" type="button" data-pg-cat="commercial">
-                <img src="hero-concepts/images/work/adl-work-02.jpg" alt="Commercial" loading="lazy">
-                <span>Commercial</span>
-              </button>
-              <button class="ow-pg-cat-tile" type="button" data-pg-cat="offices">
-                <img src="hero-concepts/images/work/adl-work-03.jpg" alt="Offices" loading="lazy">
-                <span>Offices</span>
-              </button>
-              <button class="ow-pg-cat-tile" type="button" data-pg-cat="education">
-                <img src="hero-concepts/images/work/adl-work-07.jpg" alt="Education" loading="lazy">
-                <span>Education</span>
-              </button>
-              <button class="ow-pg-cat-tile" type="button" data-pg-cat="washrooms">
-                <img src="hero-concepts/images/work/adl-work-09.jpg" alt="Washrooms" loading="lazy">
-                <span>Washrooms</span>
-              </button>
-              <button class="ow-pg-cat-tile" type="button" data-pg-cat="floor-care">
-                <img src="hero-concepts/images/work/adl-work-10.jpg" alt="Floor Care" loading="lazy">
-                <span>Floor Care</span>
-              </button>
-              <button class="ow-pg-cat-tile" type="button" data-pg-cat="sanitisation">
-                <img src="hero-concepts/images/work/adl-work-11.jpg" alt="Sanitisation" loading="lazy">
-                <span>Sanitisation</span>
-              </button>
-              <button class="ow-pg-cat-tile" type="button" data-pg-cat="fogging">
-                <img src="hero-concepts/images/work/adl-work-12.jpg" alt="Bio-Fogging" loading="lazy" style="object-position:center 22%;">
-                <span>Bio-Fogging</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Panel 3: Active Category + Horizontal Peeking Cards -->
-          <div class="ow-pg-panel ow-pg-strip-panel">
-            <div class="ow-pg-strip-head">
-              <h3 id="pgCatTitle">All Sites</h3>
-              <small id="pgCatMeta">1 / 12</small>
-            </div>
-            <div class="ow-pg-peek-track" id="pgPeekTrack" aria-label="Photos in selected category"></div>
-            <div class="ow-pg-strip-hint">
-              <span>Tap any photo to preview</span>
-              <span>Swipe →</span>
-            </div>
-          </div>
-
-          <!-- Panel 4: Full-Bleed Active Spotlight Photo -->
-          <div class="ow-pg-panel ow-pg-spot">
-            <img id="pgSpotImg" src="hero-concepts/images/work/adl-work-01.jpg" alt="Corporate Foyer &amp; Hard-Floor Care">
-            <button class="ow-pg-spot-zoom" type="button" id="pgSpotZoom" aria-label="Open full-screen photo" title="Expand photo">⤢</button>
-            <div class="ow-pg-spot-bar">
-              <div>
-                <small id="pgSpotTag">Commercial</small>
-                <strong id="pgSpotTitle">Corporate Foyer &amp; Hard-Floor Care</strong>
-              </div>
-              <div class="ow-pg-spot-arrows">
-                <button type="button" id="pgSpotPrev" aria-label="Previous photo">‹</button>
-                <button type="button" id="pgSpotNext" aria-label="Next photo">›</button>
-              </div>
-            </div>
-          </div>
+      <div class="ow-gal-head">
+        <div>
+          <span class="ow-pill">Real Adelaide Sites</span>
+          <h2 id="galHeading">Previous Work Gallery</h2>
+          <p>Real photos from ADL Facility Services crews across Adelaide offices, early learning centres, hospitality venues, and bio-sanitisation jobs.</p>
         </div>
+        <div class="ow-gal-filters" role="tablist" aria-label="Filter previous work photos">
+          <button class="ow-gal-btn is-active" type="button" data-gal-filter="all">All (12)</button>
+          <button class="ow-gal-btn" type="button" data-gal-filter="commercial">Commercial</button>
+          <button class="ow-gal-btn" type="button" data-gal-filter="education">Education</button>
+          <button class="ow-gal-btn" type="button" data-gal-filter="floor-care">Floor Care</button>
+          <button class="ow-gal-btn" type="button" data-gal-filter="sanitisation">Sanitisation</button>
+        </div>
+      </div>
+
+      <div class="ow-gal-grid" id="owGalGrid">
+        <button class="ow-gal-card is-featured" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-01.jpg" data-tag="Commercial" data-title="Corporate Foyer &amp; Hard-Floor Care">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-01.jpg" alt="ADL crew mopping modern Adelaide commercial foyer" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Corporate Foyer &amp; Hard-Floor Care</strong><small>Adelaide CBD · After-Hours Crew</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-02.jpg" data-tag="Commercial" data-title="Adelaide CBD Lobby Vacuuming">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-02.jpg" alt="ADL cleaner vacuuming commercial lobby lounge" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Adelaide CBD Lobby Vacuuming</strong><small>Commercial Reception</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-03.jpg" data-tag="Commercial" data-title="Executive Boardroom Presentation">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-03.jpg" alt="Spotless executive boardroom and glass partition" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Executive Boardroom Presentation</strong><small>Glass &amp; Desk Detailing</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-04.jpg" data-tag="Commercial" data-title="Modern Office Lounge &amp; Reception">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-04.jpg" alt="Clean corporate office lounge and reception area" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Modern Office Lounge &amp; Reception</strong><small>Daily Corporate Care</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-05.jpg" data-tag="Commercial" data-title="Breakout &amp; Dining Area Upkeep">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-05.jpg" alt="ADL crew cleaning commercial breakout and dining zone" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Breakout &amp; Dining Area Upkeep</strong><small>High-Traffic Kitchens</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-06.jpg" data-tag="Commercial" data-title="Backpack Vacuuming — Glass Suites">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-06.jpg" alt="ADL technician backpack vacuuming office corridor" loading="lazy" style="object-position:center 20%;"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Backpack Vacuuming — Glass Suites</strong><small>HEPA Commercial Gear</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="education" data-src="hero-concepts/images/work/adl-work-07.jpg" data-tag="Education" data-title="Early Learning Timber Floor Polish">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-07.jpg" alt="Freshly cleaned gleaming early learning centre floor" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Education</span><strong>Early Learning Timber Floor Polish</strong><small>Child-Safe Sanitisation</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="education" data-src="hero-concepts/images/work/adl-work-08.jpg" data-tag="Education" data-title="Classroom Hygiene &amp; Presentation">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-08.jpg" alt="Spotless early learning classroom ready for morning" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Education</span><strong>Classroom Hygiene &amp; Presentation</strong><small>WWCC Cleared Crews</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="education" data-src="hero-concepts/images/work/adl-work-09.jpg" data-tag="Education" data-title="Childcare Washroom Sanitisation">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-09.jpg" alt="Sparkling sanitised early learning washroom cubicles" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Education</span><strong>Childcare Washroom Sanitisation</strong><small>Colour-Coded Microfibre</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="floor-care" data-src="hero-concepts/images/work/adl-work-10.jpg" data-tag="Floor Care" data-title="Hospitality Timber Floor Care">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-10.jpg" alt="Clean hospitality cafe timber flooring and dining area" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Floor Care</span><strong>Hospitality Timber Floor Care</strong><small>Venue &amp; Café Finishes</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-11.jpg" data-tag="Sanitisation" data-title="High-Touch Point Disinfection">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-11.jpg" alt="Gloved ADL cleaner disinfecting high-touch switches" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Sanitisation</span><strong>High-Touch Point Disinfection</strong><small>Hospital-Grade Routine</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="ow-gal-card" type="button" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-12.jpg" data-tag="Sanitisation" data-title="Full-PPE Electrostatic Fogging">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-12.jpg" alt="PPE-suited ADL technician performing electrostatic disinfection" loading="lazy" style="object-position:center 22%;"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
+          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Sanitisation</span><strong>Full-PPE Electrostatic Fogging</strong><small>Deep Bio-Sanitisation</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        </button>
       </div>
     </section>
 
@@ -605,92 +499,64 @@
         btn.setAttribute('aria-expanded', open);
       });
 
-      /* 4-Panel Light-Mode Photo Gallery + Lightbox */
-      var PHOTOS = [
-        { src:'hero-concepts/images/work/adl-work-01.jpg', cats:['all','commercial','floor-care'], tag:'Commercial', title:'Corporate Foyer & Hard-Floor Care', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-02.jpg', cats:['all','commercial'], tag:'Commercial', title:'Adelaide CBD Lobby Vacuuming', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-03.jpg', cats:['all','commercial','offices'], tag:'Offices', title:'Executive Boardroom Presentation', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-04.jpg', cats:['all','commercial','offices'], tag:'Offices', title:'Modern Office Lounge & Reception', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-05.jpg', cats:['all','commercial'], tag:'Commercial', title:'Breakout & Dining Area Upkeep', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-06.jpg', cats:['all','commercial','offices'], tag:'Offices', title:'Backpack Vacuuming — Glass Suites', pos:'center 20%' },
-        { src:'hero-concepts/images/work/adl-work-07.jpg', cats:['all','education','floor-care'], tag:'Education', title:'Early Learning Timber Floor Polish', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-08.jpg', cats:['all','education'], tag:'Education', title:'Classroom Hygiene & Presentation', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-09.jpg', cats:['all','education','washrooms'], tag:'Washrooms', title:'Childcare Washroom Sanitisation', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-10.jpg', cats:['all','floor-care'], tag:'Floor Care', title:'Hospitality Timber Floor Care', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-11.jpg', cats:['all','sanitisation'], tag:'Sanitisation', title:'High-Touch Point Disinfection', pos:'center center' },
-        { src:'hero-concepts/images/work/adl-work-12.jpg', cats:['all','sanitisation','fogging'], tag:'Bio-Fogging', title:'Full-PPE Electrostatic Fogging', pos:'center 22%' }
-      ];
-      var CAT_LABELS = { all:'All Sites', commercial:'Commercial', offices:'Offices', education:'Education', washrooms:'Washrooms', 'floor-care':'Floor Care', sanitisation:'Sanitisation', fogging:'Bio-Fogging' };
+      /* Editorial Bento Photo Gallery: Staggered Reveal + Filter + Lightbox */
+      var filterBtns = document.querySelectorAll('[data-gal-filter]');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.ow-gal-card'));
 
-      var catTiles = document.querySelectorAll('[data-pg-cat]');
-      var catTitleEl = document.getElementById('pgCatTitle');
-      var catMetaEl = document.getElementById('pgCatMeta');
-      var peekTrack = document.getElementById('pgPeekTrack');
-      var spotImg = document.getElementById('pgSpotImg');
-      var spotTag = document.getElementById('pgSpotTag');
-      var spotTitle = document.getElementById('pgSpotTitle');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if(e.isIntersecting){
+              e.target.classList.add('is-vis');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold:0.08 });
+        cards.forEach(function(c, idx){
+          c.style.transitionDelay = ((idx % 3) * 65) + 'ms';
+          io.observe(c);
+        });
+      } else {
+        cards.forEach(function(c){ c.classList.add('is-vis'); });
+      }
+
+      filterBtns.forEach(function(fb){
+        fb.addEventListener('click', function(){
+          var f = fb.getAttribute('data-gal-filter');
+          filterBtns.forEach(function(b){ b.classList.toggle('is-active', b === fb); });
+          var visIdx = 0;
+          cards.forEach(function(c, idx){
+            var show = (f === 'all' || c.getAttribute('data-cat') === f);
+            c.classList.toggle('is-hidden', !show);
+            c.classList.toggle('is-featured', f === 'all' && idx === 0);
+            if(show){
+              c.classList.remove('is-vis');
+              c.style.transitionDelay = (visIdx * 45) + 'ms';
+              visIdx++;
+              requestAnimationFrame(function(){ c.classList.add('is-vis'); });
+            }
+          });
+        });
+      });
+
       var lb = document.getElementById('owLightbox');
       var lbImg = document.getElementById('owLbImg');
       var lbTag = document.getElementById('owLbTag');
       var lbTitle = document.getElementById('owLbTitle');
+      var activeList = [], curIdx = 0;
 
-      var activeCat = 'all';
-      var activeList = PHOTOS.slice();
-      var curIdx = 0;
-
-      function updateSpotlight(idx){
+      function showLb(idx){
         if(!activeList.length) return;
         curIdx = (idx + activeList.length) % activeList.length;
-        var item = activeList[curIdx];
-        spotImg.src = item.src;
-        spotImg.alt = item.title;
-        spotImg.style.objectPosition = item.pos || 'center center';
-        spotTag.textContent = item.tag;
-        spotTitle.textContent = item.title;
-        catMetaEl.textContent = (curIdx + 1) + ' / ' + activeList.length;
-        Array.prototype.forEach.call(peekTrack.children, function(el, i){
-          el.classList.toggle('is-active', i === curIdx);
-        });
-        if(lb.classList.contains('is-open')){
-          lbImg.src = item.src;
-          lbImg.alt = item.title;
-          lbTag.textContent = item.tag;
-          lbTitle.textContent = item.title;
-        }
+        var card = activeList[curIdx];
+        lbImg.src = card.getAttribute('data-src');
+        lbImg.alt = card.getAttribute('data-title');
+        lbTag.textContent = card.getAttribute('data-tag') + ' · ' + (curIdx + 1) + ' / ' + activeList.length;
+        lbTitle.textContent = card.getAttribute('data-title');
       }
-
-      function renderCategory(cat){
-        activeCat = cat;
-        activeList = PHOTOS.filter(function(p){ return p.cats.indexOf(cat) !== -1; });
-        catTitleEl.textContent = CAT_LABELS[cat] || 'All Sites';
-        catTiles.forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-pg-cat') === cat); });
-        peekTrack.innerHTML = '';
-        activeList.forEach(function(item, i){
-          var card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'ow-pg-peek-card' + (i === 0 ? ' is-active' : '');
-          card.innerHTML = '<img src="' + item.src + '" alt="' + item.title + '" style="object-position:' + (item.pos || 'center') + ';"><span>' + item.title + '</span>';
-          card.addEventListener('click', function(){ updateSpotlight(i); });
-          peekTrack.appendChild(card);
-        });
-        peekTrack.scrollLeft = 0;
-        updateSpotlight(0);
-      }
-
-      catTiles.forEach(function(tile){
-        tile.addEventListener('click', function(){ renderCategory(tile.getAttribute('data-pg-cat')); });
-      });
-      document.getElementById('pgCoverNext').addEventListener('click', function(){ updateSpotlight(curIdx + 1); });
-      document.getElementById('pgSpotPrev').addEventListener('click', function(){ updateSpotlight(curIdx - 1); });
-      document.getElementById('pgSpotNext').addEventListener('click', function(){ updateSpotlight(curIdx + 1); });
-
-      function openLb(){
-        var item = activeList[curIdx];
-        if(!item) return;
-        lbImg.src = item.src;
-        lbImg.alt = item.title;
-        lbTag.textContent = item.tag;
-        lbTitle.textContent = item.title;
+      function openLb(card){
+        activeList = cards.filter(function(c){ return !c.classList.contains('is-hidden'); });
+        showLb(Math.max(0, activeList.indexOf(card)));
         lb.classList.add('is-open');
         lb.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -700,20 +566,17 @@
         lb.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
       }
-      document.getElementById('pgSpotZoom').addEventListener('click', openLb);
-      spotImg.addEventListener('click', openLb);
-      spotImg.style.cursor = 'zoom-in';
+      cards.forEach(function(c){ c.addEventListener('click', function(){ openLb(c); }); });
       document.getElementById('owLbClose').addEventListener('click', closeLb);
-      document.getElementById('owLbPrev').addEventListener('click', function(){ updateSpotlight(curIdx - 1); });
-      document.getElementById('owLbNext').addEventListener('click', function(){ updateSpotlight(curIdx + 1); });
+      document.getElementById('owLbPrev').addEventListener('click', function(){ showLb(curIdx - 1); });
+      document.getElementById('owLbNext').addEventListener('click', function(){ showLb(curIdx + 1); });
       lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
       document.addEventListener('keydown', function(e){
         if(!lb.classList.contains('is-open')) return;
         if(e.key === 'Escape') closeLb();
-        else if(e.key === 'ArrowLeft') updateSpotlight(curIdx - 1);
-        else if(e.key === 'ArrowRight') updateSpotlight(curIdx + 1);
+        else if(e.key === 'ArrowLeft') showLb(curIdx - 1);
+        else if(e.key === 'ArrowRight') showLb(curIdx + 1);
       });
-      renderCategory('all');
     })();
   </script>
   <script src="./adl-quote-drawer.js"></script>

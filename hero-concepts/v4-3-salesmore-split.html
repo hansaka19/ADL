@@ -70,16 +70,18 @@
     h1 span { color:var(--cream); font-weight:300; }
     p.lead { font-size:14.5px; line-height:1.58; color:rgba(251,253,216,0.9); max-width:44ch; margin-bottom:18px; }
 
-    /* Wave-Cut Editorial Hero Card — ADL Royal-Navy, Sky, Lime & White */
+    /* Compact Horizontal Wave-Cut Editorial Hero Card (~188px tall, fits cleanly above the fold) */
     .sphere-card {
-      margin-top:20px; width:332px; max-width:100%;
+      margin-top:22px; width:468px; max-width:100%;
       background:#FFFFFF;
-      border:1px solid rgba(255, 255, 255, 0.72);
-      border-radius:28px;
+      border:1px solid rgba(255, 255, 255, 0.78);
+      border-radius:24px;
       overflow:hidden;
+      display:grid;
+      grid-template-columns:144px minmax(0, 1fr);
       box-shadow:
-        0 28px 60px rgba(9, 19, 44, 0.36),
-        0 6px 18px rgba(20, 34, 68, 0.16);
+        0 24px 52px rgba(9, 19, 44, 0.34),
+        0 6px 16px rgba(20, 34, 68, 0.16);
       transform-style:preserve-3d;
       transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
       transition:transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease;
@@ -88,20 +90,19 @@
     .sphere-card:hover {
       animation-play-state:paused;
       box-shadow:
-        0 34px 70px rgba(9, 19, 44, 0.44),
-        0 8px 22px rgba(83, 162, 199, 0.22);
+        0 30px 62px rgba(9, 19, 44, 0.42),
+        0 8px 20px rgba(83, 162, 199, 0.22);
     }
     @keyframes adlHeroFloat {
       0%, 100% { transform:perspective(900px) translateY(0px); }
-      50% { transform:perspective(900px) translateY(-6px); }
+      50% { transform:perspective(900px) translateY(-5px); }
     }
     .hc-media {
       position:relative;
-      height:146px;
-      padding:14px 18px 34px;
+      padding:14px 22px 16px 15px;
       background:
-        radial-gradient(circle at 82% 24%, rgba(114, 185, 216, 0.92) 0%, rgba(83, 162, 199, 0.45) 36%, transparent 62%),
-        linear-gradient(140deg, #102042 0%, #24407E 54%, #53A2C7 100%);
+        radial-gradient(circle at 80% 22%, rgba(114, 185, 216, 0.90) 0%, rgba(83, 162, 199, 0.45) 40%, transparent 66%),
+        linear-gradient(155deg, #102042 0%, #24407E 56%, #53A2C7 100%);
       display:flex;
       flex-direction:column;
       justify-content:space-between;
@@ -121,106 +122,100 @@
       82% { transform:translateX(75%); }
     }
     .hc-grid-svg {
-      position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.38;
+      position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.36;
     }
     .hc-top-bar {
       position:relative; z-index:2;
-      display:flex; align-items:center; justify-content:space-between;
+      display:flex; align-items:center; justify-content:space-between; gap:6px;
     }
     .hc-live-pill {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      display:inline-flex; align-items:center; gap:5px;
+      font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
       color:rgba(255,255,255,.92);
     }
     .hc-live-dot {
-      width:7px; height:7px; border-radius:50%; background:var(--lime);
+      width:6px; height:6px; border-radius:50%; background:var(--lime);
       box-shadow:0 0 0 0 rgba(207,214,97,.7);
       animation:hcDotPulse 2.2s infinite;
     }
     @keyframes hcDotPulse {
       0% { box-shadow:0 0 0 0 rgba(207,214,97,.75); }
-      70% { box-shadow:0 0 0 7px rgba(207,214,97,0); }
+      70% { box-shadow:0 0 0 6px rgba(207,214,97,0); }
       100% { box-shadow:0 0 0 0 rgba(207,214,97,0); }
     }
     .hc-logo-badge {
       position:relative;
-      width:36px; height:36px; border-radius:50%;
-      background:#FFFFFF; padding:5px;
+      width:30px; height:30px; border-radius:50%;
+      background:#FFFFFF; padding:4px;
       display:grid; place-items:center;
-      box-shadow:0 6px 16px rgba(10,20,44,.26);
+      box-shadow:0 5px 12px rgba(10,20,44,.24);
+      flex:none;
     }
     .hc-logo-badge img { width:100%; height:100%; object-fit:contain; display:block; }
     .hc-logo-badge i {
-      position:absolute; top:-3px; right:-3px;
-      width:15px; height:15px; border-radius:50%;
+      position:absolute; top:-2px; right:-2px;
+      width:13px; height:13px; border-radius:50%;
       background:var(--lime); color:var(--ink);
-      font-style:normal; font-size:9px; font-weight:800;
+      font-style:normal; font-size:8px; font-weight:800;
       display:grid; place-items:center;
       border:1.5px solid #FFFFFF;
     }
     .hc-title {
       position:relative; z-index:2;
       color:#FFFFFF;
-      font-size:24px; font-weight:700; line-height:1.05; letter-spacing:-.025em;
-      text-shadow:0 4px 16px rgba(10, 20, 44, 0.28);
+      font-size:21px; font-weight:700; line-height:1.05; letter-spacing:-.025em;
+      text-shadow:0 4px 14px rgba(10, 20, 44, 0.28);
+      margin-top:16px;
     }
     .hc-title span { display:block; font-weight:300; color:var(--cream); }
     .hc-wave {
-      position:absolute; left:0; right:0; bottom:-1px; width:100%; height:40px; z-index:3; pointer-events:none;
+      position:absolute; top:0; right:-1px; bottom:0; width:22px; height:100%; z-index:3; pointer-events:none;
     }
-    .hc-wave-back {
-      animation:hcWaveDrift 5.5s ease-in-out infinite alternate;
-      transform-origin:center bottom;
-    }
-    @keyframes hcWaveDrift {
-      0% { transform:translateX(-4px) scaleY(1); }
-      100% { transform:translateX(4px) scaleY(1.06); }
+    .hc-right {
+      display:flex; flex-direction:column; justify-content:space-between;
+      background:#FFFFFF;
+      min-width:0;
     }
     .hc-body {
-      padding:6px 14px 14px;
+      padding:12px 14px 10px 10px;
       background:#FFFFFF;
       color:var(--ink);
     }
-    .hc-spec-lbl {
-      font-size:10px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
-      color:#94A3B8; margin-bottom:9px; padding-left:2px;
-    }
     .hc-spec-grid {
-      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:7px;
-      margin-bottom:14px;
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;
     }
     .hc-tile {
       position:relative;
       border:1px solid #EEF2F7;
-      border-radius:16px;
+      border-radius:14px;
       background:#F8FAFC;
-      padding:10px 7px 10px;
+      padding:8px 7px;
       text-align:left;
       cursor:pointer;
       font-family:inherit;
-      transition:transform .24s cubic-bezier(.22,1,.36,1), background .22s ease, color .22s ease, box-shadow .24s ease, border-color .22s ease;
+      transition:transform .22s cubic-bezier(.22,1,.36,1), background .2s ease, color .2s ease, box-shadow .22s ease, border-color .2s ease;
     }
     .hc-tile:hover {
       transform:translateY(-2px);
       border-color:rgba(83,162,199,.45);
       background:#FFFFFF;
-      box-shadow:0 8px 18px rgba(20,34,68,.08);
+      box-shadow:0 6px 14px rgba(20,34,68,.08);
     }
     .hc-tile.is-active {
       background:linear-gradient(155deg, #0F1C3A 0%, #1B3160 100%);
       border-color:transparent;
       color:#FFFFFF;
-      transform:translateY(-3px);
-      box-shadow:0 12px 24px rgba(15, 28, 58, 0.28);
+      transform:translateY(-2px);
+      box-shadow:0 10px 20px rgba(15, 28, 58, 0.26);
     }
     .hc-tile-dot {
-      display:block; width:6px; height:6px; border-radius:50%;
+      display:block; width:5px; height:5px; border-radius:50%;
       background:var(--dot, var(--sky));
-      margin-bottom:9px;
+      margin-bottom:6px;
     }
     .hc-tile strong {
       display:block; font-size:11px; font-weight:700; letter-spacing:-.015em; color:var(--ink);
-      line-height:1.2; white-space:nowrap;
+      line-height:1.18; white-space:nowrap;
       transition:opacity .22s ease, transform .22s ease;
     }
     .hc-tile strong.is-ticking { opacity:0; transform:translateY(4px); }
@@ -230,58 +225,42 @@
     }
     .hc-tile.is-active strong { color:#FFFFFF; }
     .hc-tile.is-active small { color:rgba(255,255,255,.68); }
-    .hc-info { padding:0 2px; }
-    .hc-info-title {
-      font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em;
-      margin-bottom:3px;
-    }
-    .hc-info-phone {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:14.5px; font-weight:800; color:var(--navy);
-      text-decoration:none; letter-spacing:.01em; margin-bottom:4px;
-      transition:color .2s;
-    }
-    .hc-info-phone:hover { color:var(--sky); }
-    .hc-info p {
-      font-size:11px; line-height:1.5; color:#64748B;
-    }
     .hc-dock {
-      display:flex; align-items:center; justify-content:space-between;
-      padding-left:14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding-left:12px;
       border-top:1px solid #F1F5F9;
       background:#FFFFFF;
       height:52px;
     }
-    .hc-dock-icons {
-      display:flex; align-items:center; gap:6px;
+    .hc-call-meta { min-width:0; }
+    .hc-call-meta small {
+      display:block; font-size:9px; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; color:#64748B; line-height:1.1;
     }
-    .hc-dock-icon {
-      width:34px; height:34px; border-radius:10px;
-      display:grid; place-items:center;
-      color:#94A3B8; text-decoration:none;
-      transition:color .2s, background .2s, transform .2s;
+    .hc-info-phone {
+      display:inline-block;
+      font-size:14.5px; font-weight:800; color:var(--ink);
+      text-decoration:none; letter-spacing:.01em; line-height:1.25;
+      transition:color .2s;
     }
-    .hc-dock-icon svg { width:16px; height:16px; }
-    .hc-dock-icon:hover, .hc-dock-icon.is-on {
-      color:var(--ink); background:#F1F5F9; transform:translateY(-1px);
-    }
+    .hc-info-phone:hover { color:var(--navy); }
     .hc-dock-cta {
-      height:100%; padding:0 22px 0 24px;
-      border-radius:24px 0 0 0;
+      height:100%; padding:0 18px 0 20px; flex:none;
+      border-radius:22px 0 0 0;
       background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 58%, var(--sky) 100%);
       color:#FFFFFF; text-decoration:none;
-      font-size:12.5px; font-weight:700; letter-spacing:.01em;
-      display:inline-flex; align-items:center; gap:7px;
-      transition:filter .2s, padding-left .2s, background .2s;
+      font-size:12px; font-weight:700; letter-spacing:.01em;
+      display:inline-flex; align-items:center; gap:6px;
+      transition:padding-left .2s, background .2s;
     }
     .hc-dock-cta svg {
-      width:14px; height:14px;
+      width:13px; height:13px;
       animation:adlPhoneRing 2.8s infinite ease-in-out;
       transform-origin:center;
     }
     .hc-dock-cta:hover {
       background:linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
-      padding-left:28px;
+      padding-left:24px;
     }
     @keyframes adlPhoneRing {
       0%, 62%, 100% { transform:rotate(0deg); }
@@ -291,8 +270,16 @@
       86% { transform:rotate(8deg); }
       92% { transform:rotate(0deg); }
     }
+    @media (max-width:520px) {
+      .sphere-card { grid-template-columns:1fr; width:100%; }
+      .hc-media { padding:14px 16px; flex-direction:row; align-items:center; }
+      .hc-title { margin-top:0; font-size:18px; }
+      .hc-title span { display:inline; margin-left:4px; }
+      .hc-wave { display:none; }
+      .hc-body { padding:12px; }
+    }
     @media (prefers-reduced-motion:reduce) {
-      .sphere-card, .hc-media::after, .hc-live-dot, .hc-wave-back, .hc-dock-cta svg { animation:none !important; }
+      .sphere-card, .hc-media::after, .hc-live-dot, .hc-dock-cta svg { animation:none !important; }
     }
 
     /* ==========================================================================
@@ -2142,70 +2129,56 @@
         </a>
         <div class="sphere-card" id="heroWaveCard">
           <div class="hc-media">
-            <svg class="hc-grid-svg" viewBox="0 0 320 150" fill="none" aria-hidden="true">
-              <circle cx="245" cy="48" r="54" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
-              <circle cx="245" cy="48" r="88" stroke="rgba(255,255,255,0.13)" stroke-width="0.9"/>
-              <circle cx="48" cy="36" r="1.4" fill="#FFFFFF"/>
-              <circle cx="268" cy="24" r="1.3" fill="#CFD661"/>
-              <circle cx="192" cy="96" r="1.2" fill="#FFFFFF"/>
+            <svg class="hc-grid-svg" viewBox="0 0 150 180" fill="none" aria-hidden="true">
+              <circle cx="115" cy="44" r="46" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+              <circle cx="115" cy="44" r="76" stroke="rgba(255,255,255,0.13)" stroke-width="0.9"/>
+              <circle cx="28" cy="40" r="1.3" fill="#FFFFFF"/>
+              <circle cx="112" cy="128" r="1.2" fill="#CFD661"/>
             </svg>
             <div class="hc-top-bar">
-              <span class="hc-live-pill"><span class="hc-live-dot" aria-hidden="true"></span>Adelaide · SA</span>
+              <span class="hc-live-pill"><span class="hc-live-dot" aria-hidden="true"></span>SA</span>
               <span class="hc-logo-badge">
                 <img src="../adl-logo-transparent.png" alt="ADL Facility Services">
                 <i aria-hidden="true">✓</i>
               </span>
             </div>
             <div class="hc-title">ADL<span>Facility</span></div>
-            <svg class="hc-wave" viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true">
-              <path class="hc-wave-back" d="M0 30 C76 12, 198 34, 320 6 L320 44 L0 44 Z" fill="rgba(255,255,255,0.30)"/>
-              <path d="M0 36 C74 14, 212 30, 320 8 L320 44 L0 44 Z" fill="#FFFFFF"/>
+            <svg class="hc-wave" viewBox="0 0 24 180" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M18 0 C2 48, 22 126, 4 180 L24 180 L24 0 Z" fill="#FFFFFF"/>
             </svg>
           </div>
 
-          <div class="hc-body">
-            <div class="hc-spec-lbl">Specification</div>
-            <div class="hc-spec-grid" role="tablist" aria-label="ADL Facility specifications">
-              <button class="hc-tile is-active" type="button" data-hc-tile>
-                <span class="hc-tile-dot" style="--dot:#CFD661;" aria-hidden="true"></span>
-                <strong>$20M · WHS</strong>
-                <small>Certificates</small>
-              </button>
-              <button class="hc-tile" type="button" data-hc-tile>
-                <span class="hc-tile-dot" style="--dot:#53A2C7;" aria-hidden="true"></span>
-                <strong id="s3Tick">Healthcare</strong>
-                <small>Industries</small>
-              </button>
-              <button class="hc-tile" type="button" data-hc-tile>
-                <span class="hc-tile-dot" style="--dot:#22C55E;" aria-hidden="true"></span>
-                <strong>24h</strong>
-                <small>Scope</small>
-              </button>
+          <div class="hc-right">
+            <div class="hc-body">
+              <div class="hc-spec-grid" role="tablist" aria-label="ADL Facility specifications">
+                <button class="hc-tile is-active" type="button" data-hc-tile>
+                  <span class="hc-tile-dot" style="--dot:#CFD661;" aria-hidden="true"></span>
+                  <strong>$20M · WHS</strong>
+                  <small>Certificates</small>
+                </button>
+                <button class="hc-tile" type="button" data-hc-tile>
+                  <span class="hc-tile-dot" style="--dot:#53A2C7;" aria-hidden="true"></span>
+                  <strong id="s3Tick">Healthcare</strong>
+                  <small>Industries</small>
+                </button>
+                <button class="hc-tile" type="button" data-hc-tile>
+                  <span class="hc-tile-dot" style="--dot:#22C55E;" aria-hidden="true"></span>
+                  <strong>24h</strong>
+                  <small>Scope</small>
+                </button>
+              </div>
             </div>
 
-            <div class="hc-info">
-              <div class="hc-info-title">Direct Adelaide Line</div>
-              <a class="hc-info-phone" href="tel:0452342956">0452 342 956</a>
-              <p>Written scopes, supervisor audits &amp; 100% police-cleared crews across Adelaide &amp; Regional SA.</p>
-            </div>
-          </div>
-
-          <div class="hc-dock">
-            <div class="hc-dock-icons">
-              <a class="hc-dock-icon is-on" href="#services" aria-label="Our Services" title="Our Services">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-              </a>
-              <a class="hc-dock-icon" href="#safetyTrust" aria-label="Safety &amp; WHS" title="Safety &amp; WHS">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              </a>
-              <a class="hc-dock-icon" href="../quote.html" aria-label="Request a 24h Scope" title="Request a 24h Scope">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <div class="hc-dock">
+              <div class="hc-call-meta">
+                <small>Direct Adelaide Line</small>
+                <a class="hc-info-phone" href="tel:0452342956">0452 342 956</a>
+              </div>
+              <a class="hc-dock-cta" href="tel:0452342956">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Call</span>
               </a>
             </div>
-            <a class="hc-dock-cta" href="tel:0452342956">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>Call</span>
-            </a>
           </div>
         </div>
       </div>

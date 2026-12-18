@@ -62,14 +62,22 @@
     .sf-avatars span:nth-child(3) { background:#22C55E; }
     .sf-hero-trust p { font-size:12px; color:rgba(255,255,255,.84); line-height:1.4; max-width:30ch; }
 
-    /* Floating Phone / Safety Pass Mockup */
-    .sf-phone { justify-self:center; width:260px; background:#0F172A; border:6px solid #1E293B; border-radius:34px; padding:18px 16px; box-shadow:0 28px 60px rgba(0,0,0,.45); color:#FFFFFF; }
-    .sf-phone-notch { width:72px; height:16px; background:#000000; border-radius:999px; margin:0 auto 14px; }
-    .sf-phone-card { background:linear-gradient(145deg,#1E3A8A,#0F172A); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:16px; }
-    .sf-phone-card small { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--lime); font-weight:700; margin-bottom:4px; }
-    .sf-phone-card h3 { font-size:16px; font-weight:700; margin-bottom:12px; }
-    .sf-pass-row { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-top:1px solid rgba(255,255,255,.1); font-size:11.5px; }
-    .sf-pass-ok { color:#4ADE80; font-weight:700; }
+    /* Floating Light-Mode CollectUI Hero Card */
+    .sf-hero-card-bezel { justify-self:center; width:284px; background:rgba(255,255,255,.68); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.9); border-radius:26px; padding:7px; box-shadow:0 28px 60px rgba(15,23,42,.28); }
+    .sf-hero-card { background:linear-gradient(180deg,#FFFFFF 0%,#F4F7FB 100%); border:1px solid rgba(20,34,68,.08); border-radius:20px; padding:22px; min-height:360px; display:flex; flex-direction:column; justify-content:space-between; color:var(--ink); position:relative; overflow:hidden; }
+    .sf-iso-wrap { height:185px; display:grid; place-items:center; position:relative; }
+    .sf-iso-wrap svg { width:160px; height:160px; overflow:visible; }
+    @keyframes isoPulse {
+      0%, 100% { opacity:.25; filter:drop-shadow(0 0 0 rgba(83,162,199,0)); transform:translateY(0); }
+      45%, 60% { opacity:1; filter:drop-shadow(0 0 12px rgba(83,162,199,.65)); transform:translateY(-2px); }
+    }
+    .iso-lit-1 { animation:isoPulse 3.6s ease-in-out infinite 0s; }
+    .iso-lit-2 { animation:isoPulse 3.6s ease-in-out infinite 1.2s; }
+    .iso-lit-3 { animation:isoPulse 3.6s ease-in-out infinite 2.4s; }
+    .sf-hc-copy { text-align:left; }
+    .sf-hc-idx { display:block; font-size:11px; font-weight:500; color:#64748B; letter-spacing:.04em; margin-bottom:4px; }
+    .sf-hc-copy h3 { font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.02em; margin-bottom:6px; }
+    .sf-hc-copy p { font-size:12px; color:#4B5563; line-height:1.5; max-width:26ch; }
 
     /* 2. Floating White Feature Card with Diagonal Ribbon */
     .sf-band { max-width:1100px; margin:-64px auto 0; padding:0 clamp(20px,5vw,48px); position:relative; z-index:4; }
@@ -166,16 +174,50 @@
           <p>100% of ADL sites operate with documented SWMS, SDS &amp; supervisor audits.</p>
         </div>
       </div>
-      <div class="sf-phone" aria-label="ADL Site Safety Pass">
-        <div class="sf-phone-notch"></div>
-        <div class="sf-phone-card">
-          <small>ADL Site Pass</small>
-          <h3>Adelaide Compliance</h3>
-          <div class="sf-pass-row"><span>Site-Specific SWMS</span><span class="sf-pass-ok">✓ Active</span></div>
-          <div class="sf-pass-row"><span>Police Clearance</span><span class="sf-pass-ok">✓ 100%</span></div>
-          <div class="sf-pass-row"><span>WWCC Child Safety</span><span class="sf-pass-ok">✓ Verified</span></div>
-          <div class="sf-pass-row"><span>Public Liability</span><span class="sf-pass-ok">$20M</span></div>
-          <div class="sf-pass-row"><span>Chemical SDS</span><span class="sf-pass-ok">✓ On-Site</span></div>
+      <div class="sf-hero-card-bezel" aria-label="ADL Site Safety Card">
+        <div class="sf-hero-card">
+          <div class="sf-iso-wrap" aria-hidden="true">
+            <svg viewBox="0 0 160 150" fill="none">
+              <!-- Base matte light-mode isometric cubes -->
+              <g stroke="#CBD5E1" stroke-width="1.2">
+                <polygon points="80,72 106,87 80,102 54,87" fill="#FFFFFF"/>
+                <polygon points="54,87 80,102 80,130 54,115" fill="#E2E8F0"/>
+                <polygon points="80,102 106,87 106,115 80,130" fill="#CBD5E1"/>
+
+                <polygon points="52,56 78,71 52,86 26,71" fill="#FFFFFF"/>
+                <polygon points="26,71 52,86 52,114 26,99" fill="#E2E8F0"/>
+                <polygon points="52,86 78,71 78,99 52,114" fill="#CBD5E1"/>
+
+                <polygon points="108,56 134,71 108,86 82,71" fill="#FFFFFF"/>
+                <polygon points="82,71 108,86 108,114 82,99" fill="#E2E8F0"/>
+                <polygon points="108,86 134,71 134,99 108,114" fill="#CBD5E1"/>
+              </g>
+              <!-- Animated illuminating cubes -->
+              <g class="iso-lit-1">
+                <polygon points="80,40 106,55 80,70 54,55" fill="#53A2C7" stroke="#324E90" stroke-width="1.2"/>
+                <polygon points="54,55 80,70 80,98 54,83" fill="#324E90"/>
+                <polygon points="80,70 106,55 106,83 80,98" fill="#142244"/>
+                <ellipse cx="80" cy="52" rx="8" ry="4.5" fill="#E0F2FE"/>
+              </g>
+              <g class="iso-lit-2">
+                <polygon points="52,24 78,39 52,54 26,39" fill="#CFD661" stroke="#94A3B8" stroke-width="1.2"/>
+                <polygon points="26,39 52,54 52,82 26,67" fill="#B8C148"/>
+                <polygon points="52,54 78,39 78,67 52,82" fill="#8C942B"/>
+                <ellipse cx="52" cy="36" rx="8" ry="4.5" fill="#FBFDD8"/>
+              </g>
+              <g class="iso-lit-3">
+                <polygon points="108,24 134,39 108,54 82,39" fill="#53A2C7" stroke="#324E90" stroke-width="1.2"/>
+                <polygon points="82,39 108,54 108,82 82,67" fill="#324E90"/>
+                <polygon points="108,54 134,39 134,67 108,82" fill="#142244"/>
+                <ellipse cx="108" cy="36" rx="8" ry="4.5" fill="#E0F2FE"/>
+              </g>
+            </svg>
+          </div>
+          <div class="sf-hc-copy">
+            <span class="sf-hc-idx">01 / 05</span>
+            <h3>Site Safety</h3>
+            <p>Documented SWMS, police-cleared crews &amp; $20M cover on every shift.</p>
+          </div>
         </div>
       </div>
     </div>

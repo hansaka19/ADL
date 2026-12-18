@@ -72,91 +72,218 @@
     h1 span { color:var(--cream); font-weight:300; }
     p.lead { font-size:14.5px; line-height:1.58; color:rgba(251,253,216,0.9); max-width:44ch; margin-bottom:18px; }
 
-    /* Exact 1:1 Sphere Card — Color-Matched to ADL Royal-Navy, Sky & Lime Hero */
+    /* Wave-Cut Editorial Hero Card — ADL Royal-Navy, Sky, Lime & White */
     .sphere-card {
-      margin-top:18px; width:304px; max-width:100%;
-      background:#132347;
-      border:1px solid rgba(165, 210, 235, 0.24);
-      border-radius:26px;
-      padding:9px 9px 11px;
+      margin-top:20px; width:332px; max-width:100%;
+      background:#FFFFFF;
+      border:1px solid rgba(255, 255, 255, 0.72);
+      border-radius:28px;
+      overflow:hidden;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 24px 52px rgba(9, 19, 44, 0.44);
+        0 28px 60px rgba(9, 19, 44, 0.36),
+        0 6px 18px rgba(20, 34, 68, 0.16);
+      transform-style:preserve-3d;
+      transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition:transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease;
+      animation:adlHeroFloat 5.6s ease-in-out infinite;
     }
-    .sc-art {
-      position:relative; height:168px; border-radius:19px; overflow:hidden;
-      background:radial-gradient(circle at 50% 42%, #72B9D8 0%, var(--sky) 50%, var(--navy) 100%);
-      display:flex; flex-direction:column; align-items:center; justify-content:space-between;
-      padding-top:11px;
-    }
-    .sc-grid-svg {
-      position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.48;
-    }
-    /* Glowing Frosted 3D Sphere + Dome Profile Stage holding ADL Logo */
-    .sc-avatar-wrap {
-      position:relative; z-index:2; width:100%; flex:1;
-      display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
-    }
-    .sc-orb-logo {
-      width:76px; height:76px; border-radius:50%;
-      background:radial-gradient(circle at 32% 28%, #FFFFFF 0%, #EAF5FA 54%, #9BC8DF 100%);
+    .sphere-card:hover {
+      animation-play-state:paused;
       box-shadow:
-        0 10px 26px rgba(20, 42, 92, 0.34),
-        inset -6px -8px 16px rgba(83, 162, 199, 0.38),
-        inset 3px 3px 8px #FFFFFF;
-      display:grid; place-items:center; padding:11px;
-      margin-bottom:6px; position:relative; z-index:2;
+        0 34px 70px rgba(9, 19, 44, 0.44),
+        0 8px 22px rgba(83, 162, 199, 0.22);
     }
-    .sc-orb-logo img { width:100%; height:100%; object-fit:contain; display:block; }
-    .sc-dome {
-      width:186px; height:52px;
-      border-radius:100px 100px 0 0;
-      background:radial-gradient(ellipse at 50% 18%, #FFFFFF 0%, #E3F2F8 56%, #8FC0DA 100%);
-      box-shadow:0 -4px 18px rgba(20, 42, 92, 0.22), inset 0 4px 10px #FFFFFF;
+    @keyframes adlHeroFloat {
+      0%, 100% { transform:perspective(900px) translateY(0px); }
+      50% { transform:perspective(900px) translateY(-6px); }
+    }
+    .hc-media {
       position:relative;
+      height:146px;
+      padding:14px 18px 34px;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(114, 185, 216, 0.92) 0%, rgba(83, 162, 199, 0.45) 36%, transparent 62%),
+        linear-gradient(140deg, #102042 0%, #24407E 54%, #53A2C7 100%);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow:hidden;
     }
-    .sc-dome::before {
-      content:""; position:absolute; top:3px; left:50%; transform:translateX(-50%);
-      width:54px; height:10px; border-radius:50%;
-      background:rgba(83, 162, 199, 0.36); filter:blur(3px);
+    .hc-media::after {
+      content:"";
+      position:absolute;
+      inset:-40% -60%;
+      background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.18) 50%, transparent 62%);
+      transform:translateX(-70%);
+      animation:hcSheen 6.5s ease-in-out infinite;
+      pointer-events:none;
     }
-    /* Upward-Protruding Royal-Ink Notch Tab (exact 2.4 SOL cutout with concave fillets) */
-    .sc-notch {
-      position:absolute; bottom:0; left:50%; transform:translateX(-50%); z-index:4;
-      background:#132347; color:var(--cream);
-      font-size:11.5px; font-weight:700; letter-spacing:.06em;
-      padding:6px 18px 3px; border-radius:14px 14px 0 0;
+    @keyframes hcSheen {
+      0%, 60%, 100% { transform:translateX(-70%); }
+      82% { transform:translateX(75%); }
+    }
+    .hc-grid-svg {
+      position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.38;
+    }
+    .hc-top-bar {
+      position:relative; z-index:2;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .hc-live-pill {
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      color:rgba(255,255,255,.92);
+    }
+    .hc-live-dot {
+      width:7px; height:7px; border-radius:50%; background:var(--lime);
+      box-shadow:0 0 0 0 rgba(207,214,97,.7);
+      animation:hcDotPulse 2.2s infinite;
+    }
+    @keyframes hcDotPulse {
+      0% { box-shadow:0 0 0 0 rgba(207,214,97,.75); }
+      70% { box-shadow:0 0 0 7px rgba(207,214,97,0); }
+      100% { box-shadow:0 0 0 0 rgba(207,214,97,0); }
+    }
+    .hc-logo-badge {
+      position:relative;
+      width:36px; height:36px; border-radius:50%;
+      background:#FFFFFF; padding:5px;
+      display:grid; place-items:center;
+      box-shadow:0 6px 16px rgba(10,20,44,.26);
+    }
+    .hc-logo-badge img { width:100%; height:100%; object-fit:contain; display:block; }
+    .hc-logo-badge i {
+      position:absolute; top:-3px; right:-3px;
+      width:15px; height:15px; border-radius:50%;
+      background:var(--lime); color:var(--ink);
+      font-style:normal; font-size:9px; font-weight:800;
+      display:grid; place-items:center;
+      border:1.5px solid #FFFFFF;
+    }
+    .hc-title {
+      position:relative; z-index:2;
+      color:#FFFFFF;
+      font-size:24px; font-weight:700; line-height:1.05; letter-spacing:-.025em;
+      text-shadow:0 4px 16px rgba(10, 20, 44, 0.28);
+    }
+    .hc-title span { display:block; font-weight:300; color:var(--cream); }
+    .hc-wave {
+      position:absolute; left:0; right:0; bottom:-1px; width:100%; height:40px; z-index:3; pointer-events:none;
+    }
+    .hc-wave-back {
+      animation:hcWaveDrift 5.5s ease-in-out infinite alternate;
+      transform-origin:center bottom;
+    }
+    @keyframes hcWaveDrift {
+      0% { transform:translateX(-4px) scaleY(1); }
+      100% { transform:translateX(4px) scaleY(1.06); }
+    }
+    .hc-body {
+      padding:6px 14px 14px;
+      background:#FFFFFF;
+      color:var(--ink);
+    }
+    .hc-spec-lbl {
+      font-size:10px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+      color:#94A3B8; margin-bottom:9px; padding-left:2px;
+    }
+    .hc-spec-grid {
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:7px;
+      margin-bottom:14px;
+    }
+    .hc-tile {
+      position:relative;
+      border:1px solid #EEF2F7;
+      border-radius:16px;
+      background:#F8FAFC;
+      padding:10px 7px 10px;
+      text-align:left;
+      cursor:pointer;
+      font-family:inherit;
+      transition:transform .24s cubic-bezier(.22,1,.36,1), background .22s ease, color .22s ease, box-shadow .24s ease, border-color .22s ease;
+    }
+    .hc-tile:hover {
+      transform:translateY(-2px);
+      border-color:rgba(83,162,199,.45);
+      background:#FFFFFF;
+      box-shadow:0 8px 18px rgba(20,34,68,.08);
+    }
+    .hc-tile.is-active {
+      background:linear-gradient(155deg, #0F1C3A 0%, #1B3160 100%);
+      border-color:transparent;
+      color:#FFFFFF;
+      transform:translateY(-3px);
+      box-shadow:0 12px 24px rgba(15, 28, 58, 0.28);
+    }
+    .hc-tile-dot {
+      display:block; width:6px; height:6px; border-radius:50%;
+      background:var(--dot, var(--sky));
+      margin-bottom:9px;
+    }
+    .hc-tile strong {
+      display:block; font-size:11px; font-weight:700; letter-spacing:-.015em; color:var(--ink);
+      line-height:1.2; white-space:nowrap;
+      transition:opacity .22s ease, transform .22s ease;
+    }
+    .hc-tile strong.is-ticking { opacity:0; transform:translateY(4px); }
+    .hc-tile small {
+      display:block; font-size:9px; font-weight:500; color:#64748B; margin-top:2px;
       white-space:nowrap;
     }
-    .sc-notch::before, .sc-notch::after {
-      content:""; position:absolute; bottom:0; width:11px; height:11px; pointer-events:none;
+    .hc-tile.is-active strong { color:#FFFFFF; }
+    .hc-tile.is-active small { color:rgba(255,255,255,.68); }
+    .hc-info { padding:0 2px; }
+    .hc-info-title {
+      font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em;
+      margin-bottom:3px;
     }
-    .sc-notch::before {
-      left:-11px;
-      background:radial-gradient(circle at 0 0, transparent 11px, #132347 11.4px);
+    .hc-info-phone {
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:14.5px; font-weight:800; color:var(--navy);
+      text-decoration:none; letter-spacing:.01em; margin-bottom:4px;
+      transition:color .2s;
     }
-    .sc-notch::after {
-      right:-11px;
-      background:radial-gradient(circle at 100% 0, transparent 11px, #132347 11.4px);
+    .hc-info-phone:hover { color:var(--sky); }
+    .hc-info p {
+      font-size:11px; line-height:1.5; color:#64748B;
     }
-    /* Middle Identity / Call Row */
-    .sc-head {
-      display:flex; align-items:center; gap:11px;
-      padding:12px 6px 12px; text-decoration:none; color:#FFF;
+    .hc-dock {
+      display:flex; align-items:center; justify-content:space-between;
+      padding-left:14px;
+      border-top:1px solid #F1F5F9;
+      background:#FFFFFF;
+      height:52px;
     }
-    .sc-head:hover strong { color:var(--lime); }
-    .sc-ico {
-      width:38px; height:38px; border-radius:11px;
-      background:linear-gradient(145deg, #1E3568 0%, var(--ink) 100%);
-      border:1.5px solid rgba(83, 162, 199, 0.38);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);
-      display:grid; place-items:center; flex:none; color:var(--lime);
-      animation:adlIcoPulse 2.6s infinite ease-in-out;
+    .hc-dock-icons {
+      display:flex; align-items:center; gap:6px;
     }
-    .sc-ico svg { width:17px; height:17px; animation:adlPhoneRing 2.6s infinite ease-in-out; transform-origin:center; }
-    @keyframes adlIcoPulse {
-      0%, 100% { box-shadow:inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 0 rgba(207, 214, 97, 0.45); transform:scale(1); }
-      50% { box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 0 0 7px rgba(207, 214, 97, 0); transform:scale(1.05); }
+    .hc-dock-icon {
+      width:34px; height:34px; border-radius:10px;
+      display:grid; place-items:center;
+      color:#94A3B8; text-decoration:none;
+      transition:color .2s, background .2s, transform .2s;
+    }
+    .hc-dock-icon svg { width:16px; height:16px; }
+    .hc-dock-icon:hover, .hc-dock-icon.is-on {
+      color:var(--ink); background:#F1F5F9; transform:translateY(-1px);
+    }
+    .hc-dock-cta {
+      height:100%; padding:0 22px 0 24px;
+      border-radius:24px 0 0 0;
+      background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 58%, var(--sky) 100%);
+      color:#FFFFFF; text-decoration:none;
+      font-size:12.5px; font-weight:700; letter-spacing:.01em;
+      display:inline-flex; align-items:center; gap:7px;
+      transition:filter .2s, padding-left .2s, background .2s;
+    }
+    .hc-dock-cta svg {
+      width:14px; height:14px;
+      animation:adlPhoneRing 2.8s infinite ease-in-out;
+      transform-origin:center;
+    }
+    .hc-dock-cta:hover {
+      background:linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+      padding-left:28px;
     }
     @keyframes adlPhoneRing {
       0%, 62%, 100% { transform:rotate(0deg); }
@@ -166,25 +293,9 @@
       86% { transform:rotate(8deg); }
       92% { transform:rotate(0deg); }
     }
-    .sc-head strong { display:block; font-size:15px; font-weight:700; letter-spacing:.01em; line-height:1.15; transition:color .2s; }
-    .sc-head small { display:block; font-size:10px; font-weight:600; color:#92B4D1; letter-spacing:.07em; text-transform:uppercase; margin-top:2px; }
-    /* Bottom 2-Column Inset Pill Box */
-    .sc-stats {
-      position:relative;
-      display:grid; grid-template-columns:1fr 1fr; align-items:center;
-      background:rgba(34, 58, 112, 0.62);
-      border:1px solid rgba(130, 190, 222, 0.18);
-      border-radius:16px; padding:11px 15px;
+    @media (prefers-reduced-motion:reduce) {
+      .sphere-card, .hc-media::after, .hc-live-dot, .hc-wave-back, .hc-dock-cta svg { animation:none !important; }
     }
-    .sc-stats::after {
-      content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-      width:1px; height:24px; background:rgba(165, 210, 235, 0.18);
-    }
-    .sc-stat:first-child { padding-right:10px; text-align:left; }
-    .sc-stat:last-child { padding-left:10px; text-align:right; }
-    .sc-stat small { display:block; font-size:9px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#92B4D1; margin-bottom:3px; }
-    .sc-stat strong { display:block; font-size:12.5px; font-weight:700; color:#FFFFFF; white-space:nowrap; }
-    .sc-stat:last-child strong { color:var(--cream); }
 
     /* ==========================================================================
        OUR SERVICES SECTION — Light Off-White Theme (#F7F9FC) + CollectUI Motion
@@ -2011,46 +2122,72 @@
           <span class="lbl">Get a 24h Tailored Scope</span>
           <span class="gel-chev-cap">→</span>
         </a>
-        <div class="sphere-card">
-          <div class="sc-art">
-            <svg class="sc-grid-svg" viewBox="0 0 300 180" fill="none" aria-hidden="true">
-              <circle cx="150" cy="86" r="56" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
-              <circle cx="150" cy="86" r="88" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
-              <line x1="30" y1="10" x2="270" y2="170" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
-              <line x1="270" y1="10" x2="30" y2="170" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
-              <circle cx="48" cy="44" r="1.3" fill="#FFF"/>
-              <circle cx="246" cy="36" r="1.2" fill="#FFF"/>
-              <circle cx="258" cy="112" r="1.1" fill="#FFF"/>
-              <circle cx="64" cy="118" r="1.1" fill="#FFF"/>
+        <div class="sphere-card" id="heroWaveCard">
+          <div class="hc-media">
+            <svg class="hc-grid-svg" viewBox="0 0 320 150" fill="none" aria-hidden="true">
+              <circle cx="245" cy="48" r="54" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
+              <circle cx="245" cy="48" r="88" stroke="rgba(255,255,255,0.13)" stroke-width="0.9"/>
+              <circle cx="48" cy="36" r="1.4" fill="#FFFFFF"/>
+              <circle cx="268" cy="24" r="1.3" fill="#CFD661"/>
+              <circle cx="192" cy="96" r="1.2" fill="#FFFFFF"/>
             </svg>
-            <div class="sc-avatar-wrap">
-              <div class="sc-orb-logo">
+            <div class="hc-top-bar">
+              <span class="hc-live-pill"><span class="hc-live-dot" aria-hidden="true"></span>Adelaide · SA</span>
+              <span class="hc-logo-badge">
                 <img src="../adl-logo-transparent.png" alt="ADL Facility Services">
-              </div>
-              <div class="sc-dome" aria-hidden="true"></div>
+                <i aria-hidden="true">✓</i>
+              </span>
             </div>
-            <div class="sc-notch">ADL FACILITY</div>
+            <div class="hc-title">ADL<span>Facility</span></div>
+            <svg class="hc-wave" viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true">
+              <path class="hc-wave-back" d="M0 30 C76 12, 198 34, 320 6 L320 44 L0 44 Z" fill="rgba(255,255,255,0.30)"/>
+              <path d="M0 36 C74 14, 212 30, 320 8 L320 44 L0 44 Z" fill="#FFFFFF"/>
+            </svg>
           </div>
 
-          <a class="sc-head" href="tel:0452342956">
-            <span class="sc-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </span>
-            <div>
-              <strong>0452 342 956</strong>
-              <small>Direct Adelaide Line</small>
+          <div class="hc-body">
+            <div class="hc-spec-lbl">Specification</div>
+            <div class="hc-spec-grid" role="tablist" aria-label="ADL Facility specifications">
+              <button class="hc-tile is-active" type="button" data-hc-tile>
+                <span class="hc-tile-dot" style="--dot:#CFD661;" aria-hidden="true"></span>
+                <strong>$20M · WHS</strong>
+                <small>Certificates</small>
+              </button>
+              <button class="hc-tile" type="button" data-hc-tile>
+                <span class="hc-tile-dot" style="--dot:#53A2C7;" aria-hidden="true"></span>
+                <strong id="s3Tick">Healthcare</strong>
+                <small>Industries</small>
+              </button>
+              <button class="hc-tile" type="button" data-hc-tile>
+                <span class="hc-tile-dot" style="--dot:#22C55E;" aria-hidden="true"></span>
+                <strong>24h</strong>
+                <small>Scope</small>
+              </button>
             </div>
-          </a>
 
-          <div class="sc-stats">
-            <div class="sc-stat">
-              <small>Industries</small>
-              <strong id="s3Tick">Healthcare</strong>
+            <div class="hc-info">
+              <div class="hc-info-title">Direct Adelaide Line</div>
+              <a class="hc-info-phone" href="tel:0452342956">0452 342 956</a>
+              <p>Written scopes, supervisor audits &amp; 100% police-cleared crews across Adelaide &amp; Regional SA.</p>
             </div>
-            <div class="sc-stat">
-              <small>Certificates</small>
-              <strong>$20M · WHS</strong>
+          </div>
+
+          <div class="hc-dock">
+            <div class="hc-dock-icons">
+              <a class="hc-dock-icon is-on" href="#services" aria-label="Our Services" title="Our Services">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              </a>
+              <a class="hc-dock-icon" href="#safetyTrust" aria-label="Safety &amp; WHS" title="Safety &amp; WHS">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </a>
+              <a class="hc-dock-icon" href="../quote.html" aria-label="Request a 24h Scope" title="Request a 24h Scope">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              </a>
             </div>
+            <a class="hc-dock-cta" href="tel:0452342956">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Call</span>
+            </a>
           </div>
         </div>
       </div>
@@ -2631,9 +2768,41 @@
         nav.classList.toggle('is-open', open);
       });
       if (nav) nav.querySelectorAll('.pd-link,.pd-cta').forEach(function(link){ link.addEventListener('click', function(){ nav.classList.remove('is-open'); if(menu){ menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','Open navigation menu'); } }); });
-      /* Keep the current page marker stable; hover/focus only adds a temporary highlight. */
+      /* Hero Wave Card: smooth industry ticker, interactive spec tiles & 3D hover tilt */
       var tk = document.getElementById('s3Tick'), list = ['Commercial', 'Healthcare', 'Industrial', 'Education'], i = 0;
-      setInterval(function(){ i = (i + 1) % list.length; tk.textContent = list[i]; }, 2400);
+      if (tk) {
+        setInterval(function(){
+          tk.classList.add('is-ticking');
+          setTimeout(function(){
+            i = (i + 1) % list.length;
+            tk.textContent = list[i];
+            tk.classList.remove('is-ticking');
+          }, 200);
+        }, 2400);
+      }
+      var heroCard = document.getElementById('heroWaveCard');
+      if (heroCard) {
+        var hcTiles = heroCard.querySelectorAll('[data-hc-tile]');
+        hcTiles.forEach(function(tile){
+          tile.addEventListener('click', function(){
+            hcTiles.forEach(function(t){ t.classList.remove('is-active'); });
+            tile.classList.add('is-active');
+          });
+        });
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          heroCard.addEventListener('mousemove', function(e){
+            var r = heroCard.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            heroCard.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+            heroCard.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+          });
+          heroCard.addEventListener('mouseleave', function(){
+            heroCard.style.setProperty('--rx', '0deg');
+            heroCard.style.setProperty('--ry', '0deg');
+          });
+        }
+      }
 
       var cards = document.querySelectorAll('.srv-bezel');
       if ('IntersectionObserver' in window) {

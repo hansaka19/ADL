@@ -287,7 +287,8 @@
     .cr-drawer-avatars { display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; }
     .cr-av { width:44px; height:44px; border-radius:50%; border:3px solid #FFFFFF; display:grid; place-items:center; font-size:13px; font-weight:800; color:#FFFFFF; box-shadow:0 8px 18px rgba(20,34,68,.14); transform:scale(.5); opacity:0; transition:transform .45s cubic-bezier(.22,1.35,.36,1), opacity .3s ease; }
     .cr-av:nth-child(1) { background:linear-gradient(135deg,#38BDF8,#2563EB); margin-right:-10px; transition-delay:.10s; }
-    .cr-av:nth-child(2) { width:52px; height:52px; z-index:2; background:linear-gradient(135deg,#F472B6,#FB923C); font-size:15px; transition-delay:.18s; }
+    .cr-av:nth-child(2) { width:54px; height:54px; z-index:2; background:#FFFFFF; padding:7px; transition-delay:.18s; }
+    .cr-av img { width:100%; height:100%; object-fit:contain; display:block; }
     .cr-av:nth-child(3) { background:linear-gradient(135deg,#A78BFA,#4F46E5); margin-left:-10px; transition-delay:.26s; }
     .cr-drawer-backdrop.is-open .cr-av { transform:scale(1); opacity:1; }
 
@@ -620,7 +621,7 @@
         <button class="cr-drawer-close" type="button" id="closeDrawerBtn" aria-label="Close application drawer">×</button>
         <div class="cr-drawer-avatars" aria-hidden="true">
           <span class="cr-av">SA</span>
-          <span class="cr-av">ADL</span>
+          <span class="cr-av"><img src="./adl-logo-transparent.png" alt="ADL"></span>
           <span class="cr-av">✓</span>
         </div>
         <h2 id="drawerTitle">Join the ADL Crew</h2>

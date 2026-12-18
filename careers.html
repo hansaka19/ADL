@@ -481,6 +481,20 @@
     .cr-chip:hover span { border-color:var(--sky); }
     .cr-chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#FFFFFF; font-weight:600; box-shadow:0 4px 10px rgba(50,78,144,.22); }
 
+    /* Step 3: Interactive Yes / No Quick Quiz */
+    .cr-quiz-list { display:flex; flex-direction:column; gap:10px; }
+    .cr-quiz-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-radius:14px; background:#F8FAFC; border:1px solid #E2E8F0; transition:border-color .2s, background .2s; }
+    .cr-quiz-row:hover { border-color:rgba(83,162,199,.45); background:#FFFFFF; }
+    .cr-quiz-q { font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.35; }
+    .cr-quiz-q small { display:block; font-size:11px; font-weight:400; color:#64748B; margin-top:2px; }
+    .cr-yn-pair { display:inline-flex; gap:6px; flex:none; }
+    .cr-yn { position:relative; cursor:pointer; }
+    .cr-yn input { position:absolute; opacity:0; pointer-events:none; }
+    .cr-yn span { display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:32px; padding:0 11px; border-radius:999px; border:1px solid #CBD5E1; background:#FFFFFF; font-size:12px; font-weight:700; color:#475569; transition:all .18s ease; user-select:none; }
+    .cr-yn.is-yes input:checked + span { background:#16A34A; border-color:#16A34A; color:#FFFFFF; box-shadow:0 4px 10px rgba(22,163,74,.25); }
+    .cr-yn.is-no input:checked + span { background:var(--ink); border-color:var(--ink); color:#FFFFFF; box-shadow:0 4px 10px rgba(20,34,68,.20); }
+    @media (max-width:520px) { .cr-quiz-row { flex-direction:column; align-items:flex-start; } }
+
     .cr-drawer-foot { margin-top:auto; padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .cr-btn-ghost { height:40px; padding:0 18px; border-radius:999px; border:1px solid #D1D5DB; background:#FFFFFF; color:#475569; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .18s; }
     .cr-btn-ghost:hover { background:#F8FAFC; }
@@ -929,7 +943,7 @@
             <span class="chev">›</span>
           </button>
           <button class="cr-step-tab" type="button" data-step="3">
-            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Clearances</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Quick Quiz</span>
             <span class="chev">›</span>
           </button>
 
@@ -1006,29 +1020,54 @@
               </div>
               <div class="cr-drawer-foot">
                 <button class="cr-btn-ghost" type="button" data-goto="1">← Back</button>
-                <button class="cr-btn-next" type="button" data-goto="3">Next: Clearances →</button>
+                <button class="cr-btn-next" type="button" data-goto="3">Next: Quick Quiz →</button>
               </div>
             </div>
 
-            <!-- Step 3: Clearances & Submit -->
+            <!-- Step 3: Yes / No Quick Quiz -->
             <div class="cr-step-pane" data-pane="3">
-              <div class="cr-pane-title">Clearances &amp; Experience</div>
-              <div class="cr-form">
-                <div class="cr-field full">
-                  <label>Clearances &amp; Essentials (Tick what you have)</label>
-                  <div class="cr-chip-group">
-                    <label class="cr-chip"><input type="checkbox" name="check" value="Police Clearance" checked><span>✓ Police Clearance</span></label>
-                    <label class="cr-chip"><input type="checkbox" name="check" value="WWCC"><span>✓ WWCC (Child Safety)</span></label>
-                    <label class="cr-chip"><input type="checkbox" name="check" value="Work Rights" checked><span>✓ AU Work Rights</span></label>
-                    <label class="cr-chip"><input type="checkbox" name="check" value="Licence & Car"><span>✓ Licence &amp; Car</span></label>
+              <div class="cr-pane-title">Quick Yes / No Quiz</div>
+              <div class="cr-quiz-list">
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">Australian working rights?<small>Citizen, PR, or valid work visa</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_work" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_work" value="No"><span>No</span></label>
                   </div>
                 </div>
-                <div class="cr-field full">
-                  <label>Experience Level</label>
-                  <div class="cr-chip-group">
-                    <label class="cr-chip"><input type="radio" name="exp" value="1+ Year" checked><span>1+ Year Experience</span></label>
-                    <label class="cr-chip"><input type="radio" name="exp" value="3+ Years"><span>3+ Years Experience</span></label>
-                    <label class="cr-chip"><input type="radio" name="exp" value="Entry Level"><span>Entry Level (Willing to Train)</span></label>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">National Police Clearance?<small>Current or willing to obtain</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_police" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_police" value="No"><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">Working With Children Check (WWCC)?<small>Required for schools &amp; childcare</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_wwcc" value="Yes"><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_wwcc" value="No" checked><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">Driver’s licence &amp; own car?<small>Helps match mobile &amp; outer sites</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_car" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_car" value="No"><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">1+ year cleaning experience?<small>No worries if No — full training provided</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_exp" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_exp" value="No"><span>No</span></label>
+                  </div>
+                </div>
+                <div class="cr-quiz-row">
+                  <div class="cr-quiz-q">Available to start within 2 weeks?<small>Immediate Adelaide shifts available</small></div>
+                  <div class="cr-yn-pair">
+                    <label class="cr-yn is-yes"><input type="radio" name="q_start" value="Yes" checked><span>Yes</span></label>
+                    <label class="cr-yn is-no"><input type="radio" name="q_start" value="No"><span>No</span></label>
                   </div>
                 </div>
               </div>

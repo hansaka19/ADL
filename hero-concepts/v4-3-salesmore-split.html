@@ -1548,18 +1548,28 @@
     .av-ft-brand-lockup strong { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
     .av-ft-copy { font-size:12px; color:#64748B; }
     .av-ft-certs {
-      display:flex; flex-wrap:wrap; align-items:center; gap:10px;
-      padding:18px 0 24px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+      padding:20px 0 26px;
       border-top:1px solid rgba(50, 78, 144, 0.10);
     }
+    .av-ft-cert-badges {
+      display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+    }
     .av-ft-cert {
-      display:inline-flex; align-items:center; gap:7px;
-      padding:6px 13px; border-radius:999px;
+      display:inline-flex; align-items:center; gap:9px;
+      padding:7px 14px 7px 9px; border-radius:14px;
       background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14);
       font-size:11.5px; font-weight:600; color:var(--ink);
-      box-shadow:0 4px 12px rgba(20, 34, 68, 0.04);
+      box-shadow:0 6px 16px rgba(20, 34, 68, 0.05);
+      transition:transform .2s ease, box-shadow .2s ease;
     }
-    .av-ft-cert b { color:var(--navy); font-weight:700; }
+    .av-ft-cert:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(20, 34, 68, 0.10); }
+    .av-ft-cert img {
+      height:36px; width:auto; object-fit:contain; display:block; flex:none;
+    }
+    .av-ft-cert b { display:block; color:var(--ink); font-size:12px; font-weight:700; line-height:1.2; }
+    .av-ft-cert small { display:block; color:#64748B; font-size:10px; font-weight:500; line-height:1.2; }
+    .av-ft-cert-abn { padding:9px 14px; }
     .av-ft-cert-dot { width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 2px rgba(50,78,144,.16); flex:none; }
 
     /* Giant Edge-to-Edge Outlined Watermark */
@@ -3021,11 +3031,13 @@
           </div>
 
           <div class="av-ft-certs" aria-label="Certifications and accreditations">
-            <span class="av-ft-cert"><span class="av-ft-cert-dot" aria-hidden="true"></span><b>ISO 9001</b> Quality Management</span>
-            <span class="av-ft-cert"><span class="av-ft-cert-dot" aria-hidden="true"></span><b>ISO 14001</b> Environmental</span>
-            <span class="av-ft-cert"><span class="av-ft-cert-dot" aria-hidden="true"></span><b>ISO 45001</b> OH&amp;S Management</span>
-            <span class="av-ft-cert"><span class="av-ft-cert-dot" aria-hidden="true"></span><b>BSCAA</b> Member Australia</span>
-            <span class="av-ft-cert"><span class="av-ft-cert-dot" aria-hidden="true"></span><b>ABN</b> 94 694 260 994</span>
+            <div class="av-ft-cert-badges">
+              <span class="av-ft-cert"><img src="images/certs/cert-iso-9001.png" alt="ISO 9001 Quality Management System"><span><b>ISO 9001</b><small>Quality Management</small></span></span>
+              <span class="av-ft-cert"><img src="images/certs/cert-iso-14001.png" alt="ISO 14001 Environmental Management System"><span><b>ISO 14001</b><small>Environmental</small></span></span>
+              <span class="av-ft-cert"><img src="images/certs/cert-iso-45001.png" alt="ISO 45001 OH&amp;S Management System"><span><b>ISO 45001</b><small>OH&amp;S Management</small></span></span>
+              <span class="av-ft-cert"><img src="images/certs/cert-bscaa.png" alt="BSCAA Member Australia"><span><b>BSCAA Member</b><small>Australia Ltd</small></span></span>
+            </div>
+            <span class="av-ft-cert av-ft-cert-abn"><span class="av-ft-cert-dot" aria-hidden="true"></span><span><b>ABN 94 694 260 994</b><small>ADL Facility Services Pty Ltd</small></span></span>
           </div>
         </div>
         <div class="av-ft-watermark" aria-hidden="true">adl facility</div>

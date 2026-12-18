@@ -867,7 +867,7 @@
        MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
        ========================================================================== */
     .trust-spec-sec {
-      padding:36px 4.5% 110px;
+      padding:36px 4.5% 0;
       background:#F7F9FC;
       color:var(--ink);
     }
@@ -1534,15 +1534,15 @@
     .av-ft-socials {
       display:flex; align-items:center; gap:10px; margin-bottom:30px;
     }
-    .av-ft-soc {
-      width:36px; height:36px; border-radius:10px;
+    .av-ft-col a.av-ft-soc {
+      width:36px; height:36px; padding:0; border-radius:10px;
       background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14);
-      color:var(--ink); display:grid; place-items:center; text-decoration:none;
+      color:var(--ink); display:flex; align-items:center; justify-content:center; text-decoration:none;
       box-shadow:0 4px 12px rgba(20, 34, 68, 0.05);
       transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
     }
-    .av-ft-soc:hover { transform:translateY(-2px); background:var(--navy); color:#FFFFFF; border-color:var(--navy); }
-    .av-ft-soc svg { width:16px; height:16px; }
+    .av-ft-col a.av-ft-soc:hover { transform:translateY(-2px); background:var(--navy); color:#FFFFFF; border-color:var(--navy); }
+    .av-ft-soc svg { width:16px; height:16px; display:block; }
     .av-ft-brand-lockup { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
     .av-ft-brand-lockup img { width:28px; height:28px; object-fit:contain; background:#FFFFFF; border-radius:8px; padding:3px; border:1px solid rgba(50,78,144,.12); }
     .av-ft-brand-lockup strong { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }

@@ -377,7 +377,6 @@
               <small id="tvSub">Commercial · Adelaide CBD · After-Hours · Police-Cleared</small>
               <div class="ow-tv-ctrls">
                 <button class="ow-tv-ctrl-btn" type="button" id="tvPrev" aria-label="Previous photo">‹ Prev</button>
-                <button class="ow-tv-ctrl-btn is-primary" type="button" id="tvExpand">Expand Photo ⤢</button>
                 <button class="ow-tv-ctrl-btn" type="button" id="tvNext" aria-label="Next photo">Next ›</button>
               </div>
             </div>
@@ -605,7 +604,6 @@
       navBtns.forEach(function(b){ b.addEventListener('click', function(){ renderCat(b.getAttribute('data-tv-cat')); }); });
       document.getElementById('tvPrev').addEventListener('click', function(){ setActive(curIdx - 1, true); });
       document.getElementById('tvNext').addEventListener('click', function(){ setActive(curIdx + 1, true); });
-      document.getElementById('tvExpand').addEventListener('click', openLb);
       document.getElementById('owLbClose').addEventListener('click', closeLb);
       document.getElementById('owLbPrev').addEventListener('click', function(){ setActive(curIdx - 1, false); });
       document.getElementById('owLbNext').addEventListener('click', function(){ setActive(curIdx + 1, false); });

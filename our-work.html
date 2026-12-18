@@ -126,71 +126,197 @@
       font-size:13.5px; line-height:1.6; color:#4B5563; max-width:50ch; margin:0 auto;
     }
 
-    /* 3-Card Spotlight Row with Center ADL Aura Glow & < > Arrows */
-    .ow-af-spot-wrap {
+    /* YDK Explorer x Artfolio Hybrid Previous Work Showcase */
+    .ow-hy-shell {
       position:relative;
-      max-width:1020px;
-      margin:0 auto 42px;
-      padding:0 48px;
+      max-width:1120px;
+      margin:0 auto 38px;
+      border-radius:26px;
+      background:#FFFFFF;
+      border:1px solid rgba(50,78,144,.14);
+      box-shadow:0 24px 60px rgba(20,34,68,.10), 0 0 0 1px rgba(83,162,199,.10);
+      overflow:hidden;
     }
-    .ow-af-spot-grid {
+    .ow-hy-top {
       display:grid;
-      grid-template-columns:repeat(3, minmax(0, 1fr));
-      gap:16px;
-      align-items:stretch;
+      grid-template-columns:1fr 290px;
+      min-height:360px;
     }
-    .ow-af-card {
+    .ow-hy-hero {
       position:relative;
-      border-radius:20px;
-      padding:22px 18px 18px;
-      background:#F8FAFD;
-      border:1px solid #E5E7EB;
-      text-align:center;
-      display:flex; flex-direction:column; align-items:center; gap:10px;
-      cursor:pointer;
-      transition:transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s ease, border-color .28s ease, background .32s ease;
+      min-height:360px;
+      background:var(--ink);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:24px 28px;
     }
-    .ow-af-card:hover { transform:translateY(-4px); border-color:rgba(83,162,199,.45); }
-    .ow-af-card.is-active {
+    .ow-hy-hero-img {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover;
+      transition:transform .55s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+    }
+    .ow-hy-hero:hover .ow-hy-hero-img { transform:scale(1.03); }
+    .ow-hy-hero::after {
+      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
       background:
-        radial-gradient(circle at 50% 28%, rgba(83,162,199,.20) 0%, rgba(207,214,97,.16) 48%, #FFFFFF 82%);
-      border-color:rgba(50,78,144,.26);
-      transform:translateY(-6px) scale(1.02);
-      box-shadow:0 22px 44px rgba(20,34,68,.12), 0 0 0 1px rgba(83,162,199,.22);
+        linear-gradient(180deg, rgba(20,34,68,.46) 0%, rgba(20,34,68,.16) 42%, rgba(20,34,68,.84) 100%);
     }
-    .ow-af-avatar {
-      width:56px; height:56px; border-radius:50%; overflow:hidden;
-      border:2.5px solid #FFFFFF;
-      box-shadow:0 6px 16px rgba(20,34,68,.16);
-      flex:none;
+    .ow-hy-hero-bar, .ow-hy-hero-foot { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .ow-hy-brand-pill {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 12px; border-radius:999px;
+      background:rgba(20,34,68,.55); border:1px solid rgba(255,255,255,.22);
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      color:#FFFFFF; font-size:11.5px; font-weight:600;
     }
-    .ow-af-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
-    .ow-af-card strong { font-size:15px; font-weight:700; color:var(--ink); line-height:1.2; }
-    .ow-af-handle { font-size:11px; font-weight:600; color:var(--navy); margin-top:-6px; }
-    .ow-af-card p { font-size:12px; line-height:1.5; color:#4B5563; flex:1; }
-    .ow-af-stats {
-      display:flex; flex-wrap:wrap; justify-content:center; gap:6px;
-      padding-top:10px; border-top:1px solid rgba(20,34,68,.08); width:100%;
+    .ow-hy-brand-pill img { width:18px; height:18px; object-fit:contain; background:#FFF; border-radius:50%; padding:2px; }
+    .ow-hy-sector-tag {
+      padding:5px 12px; border-radius:999px;
+      background:var(--lime); color:var(--ink);
+      font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
     }
-    .ow-af-stat {
-      font-size:10.5px; font-weight:700; color:var(--ink);
-      background:#FFFFFF; border:1px solid #E2E8F0;
-      padding:4px 9px; border-radius:999px;
+    .ow-hy-hero-mid { position:relative; z-index:2; margin:auto 0 18px; }
+    .ow-hy-hero-mid h3 {
+      font-size:clamp(24px, 3vw, 34px); font-weight:700; color:#FFFFFF;
+      line-height:1.12; letter-spacing:-.025em; margin-bottom:12px; max-width:20ch;
+      text-shadow:0 4px 18px rgba(20,34,68,.45);
     }
-    .ow-af-nav {
-      position:absolute; top:50%; transform:translateY(-50%); z-index:4;
-      width:36px; height:36px; border-radius:50%;
-      border:1px solid #D1D5DB; background:#FFFFFF; color:var(--ink);
-      font-size:18px; font-weight:700; cursor:pointer;
-      display:grid; place-items:center;
-      box-shadow:0 6px 16px rgba(20,34,68,.10);
-      transition:background .18s, color .18s, border-color .18s, transform .18s;
+    .ow-hy-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .ow-hy-expand-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      height:36px; padding:0 16px; border-radius:999px; border:0;
+      background:#FFFFFF; color:var(--ink);
+      font-family:inherit; font-size:12px; font-weight:700; cursor:pointer;
+      box-shadow:0 8px 20px rgba(20,34,68,.25);
+      transition:transform .2s ease, background .2s ease;
     }
-    .ow-af-nav:hover { background:var(--navy); border-color:var(--navy); color:#FFFFFF; transform:translateY(-50%) scale(1.06); }
-    .ow-af-prev { left:6px; }
-    .ow-af-next { right:6px; }
+    .ow-hy-expand-btn:hover { transform:translateY(-2px); background:var(--cream); }
+    .ow-hy-loc {
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:12px; font-weight:500; color:rgba(255,255,255,.88);
+    }
+    .ow-hy-avatars { display:flex; align-items:center; }
+    .ow-hy-av {
+      width:34px; height:34px; border-radius:50%; overflow:hidden; padding:0;
+      border:2px solid #FFFFFF; margin-left:-8px; cursor:pointer;
+      background:var(--ink); transition:transform .2s ease, border-color .2s ease;
+    }
+    .ow-hy-av:first-child { margin-left:0; }
+    .ow-hy-av:hover, .ow-hy-av.is-on { transform:translateY(-3px) scale(1.1); border-color:var(--lime); z-index:3; }
+    .ow-hy-av img { width:100%; height:100%; object-fit:cover; display:block; }
 
-    /* 3-Row Counter-Scrolling Infinite Square Photo Wall with Soft White Edge Masks */
+    /* Right YDK-Inspired Interactive Sector Sidebar (Strictly ADL Navy/Ink) */
+    .ow-hy-side {
+      background:linear-gradient(165deg, var(--ink) 0%, var(--navy) 100%);
+      color:#FFFFFF;
+      padding:24px 20px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+    }
+    .ow-hy-side-head { text-align:center; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.12); }
+    .ow-hy-side-logo {
+      width:52px; height:52px; border-radius:50%; margin:0 auto 10px;
+      background:#FFFFFF; padding:6px; display:grid; place-items:center;
+      box-shadow:0 10px 24px rgba(0,0,0,.22), 0 0 0 3px rgba(83,162,199,.35);
+    }
+    .ow-hy-side-logo img { width:100%; height:100%; object-fit:contain; }
+    .ow-hy-side-head strong { display:block; font-size:15px; font-weight:700; color:#FFFFFF; }
+    .ow-hy-side-head span { font-size:11.5px; color:rgba(255,255,255,.72); }
+    .ow-hy-nav-lbl { font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.55); margin-bottom:6px; padding:0 10px; }
+    .ow-hy-nav { display:flex; flex-direction:column; gap:4px; }
+    .ow-hy-tab {
+      width:100%; display:flex; align-items:center; justify-content:space-between;
+      padding:9px 12px; border-radius:11px; border:0;
+      background:transparent; color:rgba(255,255,255,.80);
+      font-family:inherit; font-size:12.5px; font-weight:500; cursor:pointer;
+      transition:background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .ow-hy-tab:hover { background:rgba(255,255,255,.10); color:#FFFFFF; }
+    .ow-hy-tab.is-active {
+      background:rgba(83,162,199,.28); color:#FFFFFF; font-weight:700;
+      box-shadow:inset 3px 0 0 var(--lime);
+    }
+    .ow-hy-tab em {
+      font-style:normal; font-size:11px; font-weight:700;
+      padding:2px 8px; border-radius:999px;
+      background:rgba(255,255,255,.12); color:rgba(255,255,255,.9);
+    }
+    .ow-hy-tab.is-active em { background:var(--lime); color:var(--ink); }
+    .ow-hy-search {
+      width:100%; height:38px; padding:0 12px; border-radius:10px;
+      border:1px solid rgba(255,255,255,.18); background:rgba(20,34,68,.42);
+      color:#FFFFFF; font-family:inherit; font-size:12px; outline:none;
+      transition:border-color .2s ease, background .2s ease;
+    }
+    .ow-hy-search::placeholder { color:rgba(255,255,255,.55); }
+    .ow-hy-search:focus { border-color:var(--lime); background:rgba(20,34,68,.65); }
+
+    /* YDK Asymmetric Bento Photo Grid */
+    .ow-hy-grid-wrap {
+      padding:18px;
+      background:linear-gradient(180deg, #F7F9FC 0%, #FFFFFF 100%);
+      border-top:1px solid #E5E7EB;
+    }
+    .ow-hy-grid {
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:14px;
+    }
+    .ow-hy-card {
+      position:relative;
+      aspect-ratio:4 / 3;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(20,34,68,.08);
+      background:var(--ink);
+      padding:0;
+      cursor:zoom-in;
+      text-align:left;
+      box-shadow:0 8px 20px rgba(20,34,68,.08);
+      transition:transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s ease, border-color .25s ease;
+    }
+    .ow-hy-card.is-wide { grid-column:span 2; aspect-ratio:auto; min-height:220px; }
+    .ow-hy-card img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:transform .5s cubic-bezier(.22,1,.36,1);
+    }
+    .ow-hy-card::after {
+      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:linear-gradient(180deg, rgba(20,34,68,.18) 0%, transparent 40%, rgba(20,34,68,.84) 100%);
+    }
+    .ow-hy-card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 18px 36px rgba(20,34,68,.18), 0 0 0 1px rgba(83,162,199,.45);
+    }
+    .ow-hy-card:hover img { transform:scale(1.07); }
+    .ow-hy-card-top {
+      position:absolute; top:10px; left:10px; right:10px; z-index:2;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .ow-hy-card-tag {
+      padding:4px 9px; border-radius:999px;
+      background:rgba(20,34,68,.62); border:1px solid rgba(255,255,255,.22);
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      color:#FFFFFF; font-size:10px; font-weight:700; letter-spacing:.04em;
+    }
+    .ow-hy-card-zoom {
+      width:28px; height:28px; border-radius:50%;
+      background:rgba(255,255,255,.92); color:var(--ink);
+      display:grid; place-items:center; font-size:12px; font-weight:800;
+      opacity:.88; transition:transform .2s ease, background .2s ease;
+    }
+    .ow-hy-card:hover .ow-hy-card-zoom { transform:scale(1.1); background:var(--lime); opacity:1; }
+    .ow-hy-card-cap {
+      position:absolute; left:12px; right:12px; bottom:11px; z-index:2;
+      color:#FFFFFF;
+    }
+    .ow-hy-card-cap strong { display:block; font-size:13.5px; font-weight:700; line-height:1.25; }
+    .ow-hy-card-cap span { font-size:11px; color:rgba(255,255,255,.78); }
+    .ow-hy-empty { grid-column:1 / -1; text-align:center; padding:32px 16px; color:#4B5563; font-size:13.5px; }
+
+    /* Artfolio 2-Row Counter-Scrolling Ambient Photo Wall */
     .ow-af-wall {
       position:relative;
       display:flex; flex-direction:column; gap:14px;
@@ -204,9 +330,8 @@
       gap:14px;
       will-change:transform;
     }
-    .ow-af-row.dir-l { animation:owWallLeft 38s linear infinite; }
-    .ow-af-row.dir-r { animation:owWallRight 42s linear infinite; }
-    .ow-af-row.dir-l2 { animation:owWallLeft 46s linear infinite; }
+    .ow-af-row.dir-l { animation:owWallLeft 40s linear infinite; }
+    .ow-af-row.dir-r { animation:owWallRight 44s linear infinite; }
     .ow-af-wall:hover .ow-af-row { animation-play-state:paused; }
     @keyframes owWallLeft {
       0% { transform:translateX(0); }
@@ -218,7 +343,7 @@
     }
     .ow-af-tile {
       position:relative;
-      width:168px; height:168px; flex:none;
+      width:154px; height:154px; flex:none;
       border-radius:18px; overflow:hidden;
       border:1px solid rgba(20,34,68,.08);
       padding:0; background:#EEF4FA;
@@ -237,12 +362,18 @@
     }
     .ow-af-tile:hover img { transform:scale(1.08); }
 
-    @media (max-width:860px) {
-      .ow-af-spot-wrap { padding:0 16px; }
-      .ow-af-spot-grid { grid-template-columns:1fr; gap:12px; }
-      .ow-af-nav { display:none; }
-      .ow-af-card.is-active { transform:none; }
-      .ow-af-tile { width:124px; height:124px; border-radius:14px; }
+    @media (max-width:920px) {
+      .ow-hy-top { grid-template-columns:1fr; }
+      .ow-hy-hero { min-height:290px; padding:18px; }
+      .ow-hy-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .ow-hy-card.is-wide { grid-column:span 2; }
+    }
+    @media (max-width:600px) {
+      .ow-hy-shell { border-radius:20px; }
+      .ow-hy-grid-wrap { padding:12px; }
+      .ow-hy-grid { grid-template-columns:1fr; gap:12px; }
+      .ow-hy-card.is-wide { grid-column:span 1; min-height:210px; }
+      .ow-af-tile { width:118px; height:118px; border-radius:14px; }
       .ow-af-wall { gap:10px; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%); }
       .ow-af-row { gap:10px; }
     }
@@ -341,46 +472,62 @@
       </div>
     </section>
 
-    <!-- 1B. Previous Work — Light-Mode Artfolio Showcase -->
+    <!-- 1B. Previous Work — YDK Explorer x Artfolio Hybrid Showcase -->
     <section class="ow-gal-sec" id="previousWorkGallery" aria-labelledby="galHeading">
       <div class="ow-af-head">
-        <span class="ow-af-pill">Previous Work</span>
         <h2 id="galHeading">Real Adelaide <em>sites</em><br><em>we care for</em> every shift</h2>
-        <p>Spotless commercial, education, floor care, and bio-sanitisation results delivered by our police-cleared South Australian crews.</p>
+        <p>Explore verified commercial, education, floor care, and bio-sanitisation results delivered by our police-cleared South Australian crews.</p>
       </div>
 
-      <div class="ow-af-spot-wrap">
-        <button class="ow-af-nav ow-af-prev" type="button" id="afPrev" aria-label="Previous highlight">‹</button>
-        <div class="ow-af-spot-grid" id="afSpotGrid">
-          <div class="ow-af-card" data-af-idx="0">
-            <span class="ow-af-avatar"><img src="hero-concepts/images/work/adl-work-01.jpg" alt="Commercial &amp; CBD"></span>
-            <strong>Commercial &amp; CBD</strong>
-            <span class="ow-af-handle">@adelaide.offices</span>
-            <p>After-hours foyers, executive boardrooms, glass suites, and daily reception upkeep.</p>
-            <div class="ow-af-stats"><span class="ow-af-stat">6 Sites</span><span class="ow-af-stat">After-Hours</span></div>
+      <div class="ow-hy-shell">
+        <div class="ow-hy-top">
+          <div class="ow-hy-hero" id="hyHero">
+            <img class="ow-hy-hero-img" id="hyHeroImg" src="hero-concepts/images/work/adl-work-01.jpg" alt="Corporate Foyer &amp; Hard-Floor Care">
+            <div class="ow-hy-hero-bar">
+              <span class="ow-hy-brand-pill"><img src="./adl-logo-transparent.png" alt="">ADL Site Showcase</span>
+              <span class="ow-hy-sector-tag" id="hyHeroTag">Commercial</span>
+            </div>
+            <div class="ow-hy-hero-mid">
+              <h3 id="hyHeroTitle">Corporate Foyer &amp; Hard-Floor Care</h3>
+              <div class="ow-hy-hero-actions">
+                <button class="ow-hy-expand-btn" type="button" id="hyHeroExpand">Expand Photo ⤢</button>
+                <span class="ow-hy-loc">📍 Adelaide &amp; Regional SA</span>
+              </div>
+            </div>
+            <div class="ow-hy-hero-foot">
+              <div class="ow-hy-avatars" id="hyAvatars" aria-label="Quick site switcher"></div>
+              <span class="ow-hy-loc" id="hyHeroCount">01 / 12</span>
+            </div>
           </div>
-          <div class="ow-af-card is-active" data-af-idx="1">
-            <span class="ow-af-avatar"><img src="hero-concepts/images/work/adl-work-07.jpg" alt="Education &amp; Childcare"></span>
-            <strong>Education &amp; Childcare</strong>
-            <span class="ow-af-handle">@sa.earlylearning</span>
-            <p>Child-safe timber floors, spotless classrooms, and colour-coded washroom hygiene.</p>
-            <div class="ow-af-stats"><span class="ow-af-stat">WWCC Cleared</span><span class="ow-af-stat">SDS Pack</span></div>
-          </div>
-          <div class="ow-af-card" data-af-idx="2">
-            <span class="ow-af-avatar"><img src="hero-concepts/images/work/adl-work-11.jpg" alt="Sanitisation &amp; Floors"></span>
-            <strong>Sanitisation &amp; Floors</strong>
-            <span class="ow-af-handle">@adl.clinical</span>
-            <p>Hospital-grade touchpoint disinfection, electrostatic fogging, and periodic floor care.</p>
-            <div class="ow-af-stats"><span class="ow-af-stat">Full PPE</span><span class="ow-af-stat">24h Response</span></div>
-          </div>
+
+          <aside class="ow-hy-side" aria-label="Filter previous work by sector">
+            <div class="ow-hy-side-head">
+              <div class="ow-hy-side-logo"><img src="./adl-logo-transparent.png" alt="ADL"></div>
+              <strong>ADL Facility Services</strong>
+              <span>12 Verified SA Site Photos</span>
+            </div>
+            <div>
+              <div class="ow-hy-nav-lbl">Browse Sectors</div>
+              <div class="ow-hy-nav" id="hyNav">
+                <button class="ow-hy-tab is-active" type="button" data-cat="All"><span>All Sites</span><em>12</em></button>
+                <button class="ow-hy-tab" type="button" data-cat="Commercial"><span>Commercial</span><em>6</em></button>
+                <button class="ow-hy-tab" type="button" data-cat="Education"><span>Education</span><em>3</em></button>
+                <button class="ow-hy-tab" type="button" data-cat="Floor Care"><span>Floor Care</span><em>1</em></button>
+                <button class="ow-hy-tab" type="button" data-cat="Sanitisation"><span>Sanitisation</span><em>2</em></button>
+              </div>
+            </div>
+            <input class="ow-hy-search" id="hySearch" type="search" placeholder="Search Adelaide sites..." aria-label="Search previous work sites">
+          </aside>
         </div>
-        <button class="ow-af-nav ow-af-next" type="button" id="afNext" aria-label="Next highlight">›</button>
+
+        <div class="ow-hy-grid-wrap">
+          <div class="ow-hy-grid" id="hyGrid"></div>
+        </div>
       </div>
 
       <div class="ow-af-wall" id="afPhotoWall" aria-label="Previous work photo wall">
         <div class="ow-af-row dir-l" id="afRow1"></div>
         <div class="ow-af-row dir-r" id="afRow2"></div>
-        <div class="ow-af-row dir-l2" id="afRow3"></div>
       </div>
     </section>
 
@@ -512,15 +659,91 @@
         { src:'hero-concepts/images/work/adl-work-12.jpg', tag:'Sanitisation', title:'Full-PPE Electrostatic Fogging', pos:'center 22%' }
       ];
 
-      var spotCards = Array.prototype.slice.call(document.querySelectorAll('.ow-af-card'));
-      var spotIdx = 1;
-      function setSpot(i){
-        spotIdx = (i + spotCards.length) % spotCards.length;
-        spotCards.forEach(function(c, idx){ c.classList.toggle('is-active', idx === spotIdx); });
+      var activeCat = 'All';
+      var activeQuery = '';
+      var heroIdx = 0;
+
+      var heroImg = document.getElementById('hyHeroImg');
+      var heroTag = document.getElementById('hyHeroTag');
+      var heroTitle = document.getElementById('hyHeroTitle');
+      var heroCount = document.getElementById('hyHeroCount');
+      var avatarsWrap = document.getElementById('hyAvatars');
+      var gridWrap = document.getElementById('hyGrid');
+
+      function setHero(idx){
+        heroIdx = idx;
+        var item = ITEMS[idx];
+        heroImg.src = item.src;
+        heroImg.alt = item.title;
+        heroImg.style.objectPosition = item.pos;
+        heroTag.textContent = item.tag;
+        heroTitle.textContent = item.title;
+        heroCount.textContent = (idx < 9 ? '0' : '') + (idx + 1) + ' / ' + ITEMS.length;
+        avatarsWrap.querySelectorAll('.ow-hy-av').forEach(function(a){
+          a.classList.toggle('is-on', Number(a.getAttribute('data-idx')) === idx);
+        });
       }
-      spotCards.forEach(function(c, idx){ c.addEventListener('click', function(){ setSpot(idx); }); });
-      document.getElementById('afPrev').addEventListener('click', function(){ setSpot(spotIdx - 1); });
-      document.getElementById('afNext').addEventListener('click', function(){ setSpot(spotIdx + 1); });
+
+      [0, 2, 6, 9, 11].forEach(function(idx){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ow-hy-av' + (idx === 0 ? ' is-on' : '');
+        b.setAttribute('data-idx', idx);
+        b.setAttribute('aria-label', ITEMS[idx].title);
+        b.innerHTML = '<img src="' + ITEMS[idx].src + '" alt="" style="object-position:' + ITEMS[idx].pos + ';">';
+        b.addEventListener('click', function(){ setHero(idx); });
+        avatarsWrap.appendChild(b);
+      });
+
+      document.getElementById('hyHeroExpand').addEventListener('click', function(){ openLb(heroIdx); });
+
+      function renderGrid(){
+        gridWrap.innerHTML = '';
+        var q = activeQuery.trim().toLowerCase();
+        var filtered = [];
+        ITEMS.forEach(function(item, idx){
+          var matchCat = activeCat === 'All' || item.tag === activeCat;
+          var matchQ = !q || item.title.toLowerCase().indexOf(q) !== -1 || item.tag.toLowerCase().indexOf(q) !== -1;
+          if(matchCat && matchQ) filtered.push({ item:item, idx:idx });
+        });
+        if(!filtered.length){
+          gridWrap.innerHTML = '<div class="ow-hy-empty">No matching Adelaide sites found. Try another keyword or sector.</div>';
+          return;
+        }
+        filtered.forEach(function(entry, pos){
+          var item = entry.item;
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'ow-hy-card' + (activeCat === 'All' && !q && pos === 1 ? ' is-wide' : '');
+          card.setAttribute('aria-label', item.title);
+          card.innerHTML =
+            '<img src="' + item.src + '" alt="' + item.title + '" loading="lazy" style="object-position:' + item.pos + ';">' +
+            '<div class="ow-hy-card-top"><span class="ow-hy-card-tag">' + item.tag + '</span><span class="ow-hy-card-zoom" aria-hidden="true">⤢</span></div>' +
+            '<div class="ow-hy-card-cap"><strong>' + item.title + '</strong><span>Adelaide · Verified Site</span></div>';
+          card.addEventListener('click', function(){
+            setHero(entry.idx);
+            openLb(entry.idx);
+          });
+          gridWrap.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('#hyNav .ow-hy-tab').forEach(function(tab){
+        tab.addEventListener('click', function(){
+          activeCat = tab.getAttribute('data-cat');
+          document.querySelectorAll('#hyNav .ow-hy-tab').forEach(function(t){ t.classList.toggle('is-active', t === tab); });
+          var firstMatch = ITEMS.findIndex(function(it){ return activeCat === 'All' || it.tag === activeCat; });
+          if(firstMatch >= 0) setHero(firstMatch);
+          renderGrid();
+        });
+      });
+
+      document.getElementById('hySearch').addEventListener('input', function(e){
+        activeQuery = e.target.value || '';
+        renderGrid();
+      });
+
+      renderGrid();
 
       var lb = document.getElementById('owLightbox');
       var lbImg = document.getElementById('owLbImg');
@@ -565,7 +788,6 @@
       }
       fillRow('afRow1', [0, 1, 2, 3, 4, 5, 6, 7]);
       fillRow('afRow2', [6, 7, 8, 9, 10, 11, 0, 1]);
-      fillRow('afRow3', [2, 9, 4, 11, 1, 8, 5, 10]);
 
       document.getElementById('owLbClose').addEventListener('click', closeLb);
       document.getElementById('owLbPrev').addEventListener('click', function(){ showLb(curIdx - 1); });

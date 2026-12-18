@@ -46,10 +46,11 @@
     }
 
     /* 1. Full-Bleed Atmospheric Hero */
-    .sf-hero { position:relative; min-height:560px; padding:118px clamp(20px,5vw,64px) 64px; display:flex; align-items:center; overflow:hidden; color:#FFFFFF; background:var(--ink); }
+    .sf-hero { position:relative; min-height:580px; padding:118px clamp(20px,5vw,64px) 110px; display:flex; align-items:center; overflow:hidden; color:#FFFFFF; background:var(--ink); }
     .sf-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:.72; }
+    .sf-hero::before { content:""; position:absolute; left:0; right:0; bottom:0; height:160px; background:linear-gradient(180deg, rgba(247,249,252,0) 0%, rgba(247,249,252,.65) 55%, #F7F9FC 100%); z-index:2; pointer-events:none; }
     .sf-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(95deg, rgba(20,34,68,.92) 0%, rgba(20,34,68,.65) 52%, rgba(20,34,68,.28) 100%); z-index:1; }
-    .sf-hero-inner { position:relative; z-index:2; max-width:1200px; width:100%; margin:0 auto; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+    .sf-hero-inner { position:relative; z-index:3; max-width:1200px; width:100%; margin:0 auto; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
     .sf-hero h1 { font-size:clamp(36px,4.8vw,60px); font-weight:700; line-height:1.06; letter-spacing:-.03em; margin-bottom:14px; max-width:12ch; }
     .sf-hero-sub { font-size:15px; line-height:1.6; color:rgba(255,255,255,.86); max-width:44ch; margin-bottom:24px; }
     .sf-hero-cta { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 26px; border-radius:999px; background:#22C55E; color:#FFFFFF; text-decoration:none; font-size:13.5px; font-weight:700; box-shadow:0 10px 24px rgba(34,197,94,.32); transition:transform .2s, background .2s; }
@@ -71,7 +72,7 @@
     .sf-pass-ok { color:#4ADE80; font-weight:700; }
 
     /* 2. Floating White Feature Card with Diagonal Ribbon */
-    .sf-band { max-width:1100px; margin:-28px auto 0; padding:0 clamp(20px,5vw,48px); position:relative; z-index:4; }
+    .sf-band { max-width:1100px; margin:-64px auto 0; padding:0 clamp(20px,5vw,48px); position:relative; z-index:4; }
     .sf-feature-card { position:relative; overflow:hidden; background:#FFFFFF; border:1px solid #E5E7EB; border-radius:26px; padding:clamp(32px,4.5vw,52px); box-shadow:0 20px 50px rgba(20,34,68,.08); display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
     .sf-ribbon { position:absolute; top:22px; left:-42px; width:168px; text-align:center; background:#22C55E; color:#FFFFFF; font-size:10px; font-weight:800; letter-spacing:.08em; padding:6px 0; transform:rotate(-45deg); box-shadow:0 4px 10px rgba(34,197,94,.25); }
     .sf-pack-visual { display:flex; flex-direction:column; align-items:center; gap:18px; }

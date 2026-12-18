@@ -232,7 +232,7 @@
 
   <section class="sec">
     <div class="ind-grid">
-      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#7C5CE6 0%,#C084FC 100%);">
+      <a class="ind-card" href="#sector" style="--card-grad:linear-gradient(135deg,#7C5CE6 0%,#C084FC 100%);">
         <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h6M9 10h6M9 14h6"/></svg></span>
           <h2>Commercial Offices</h2>
@@ -245,7 +245,7 @@
         </div>
       </a>
 
-      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#E14D43 0%,#F59E0B 100%);">
+      <a class="ind-card" href="#sector" style="--card-grad:linear-gradient(135deg,#E14D43 0%,#F59E0B 100%);">
         <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
           <h2>Healthcare &amp; Clinics</h2>
@@ -258,7 +258,7 @@
         </div>
       </a>
 
-      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#0EA5E9 0%,#14B8A6 100%);">
+      <a class="ind-card" href="#sector" style="--card-grad:linear-gradient(135deg,#0EA5E9 0%,#14B8A6 100%);">
         <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
           <h2>Education &amp; Childcare</h2>
@@ -271,7 +271,7 @@
         </div>
       </a>
 
-      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#324E90 0%,#53A2C7 100%);">
+      <a class="ind-card" href="#sector" style="--card-grad:linear-gradient(135deg,#324E90 0%,#53A2C7 100%);">
         <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg></span>
           <h2>Industrial &amp; Construction</h2>
@@ -284,7 +284,7 @@
         </div>
       </a>
 
-      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#6366F1 0%,#38BDF8 100%);">
+      <a class="ind-card" href="#sector" style="--card-grad:linear-gradient(135deg,#6366F1 0%,#38BDF8 100%);">
         <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           <h2>Retail &amp; Major Venues</h2>
@@ -297,7 +297,7 @@
         </div>
       </a>
 
-      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#10B981 0%,#3B82F6 100%);">
+      <a class="ind-card" href="#sector" style="--card-grad:linear-gradient(135deg,#10B981 0%,#3B82F6 100%);">
         <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
           <h2>Community &amp; Council</h2>
@@ -455,6 +455,7 @@
       document.querySelectorAll('.ind-card').forEach(function(card){
         card.addEventListener('click', function(e){
           e.preventDefault();
+          e.stopPropagation();
           var title = card.querySelector('h2').textContent.trim();
           var info = data[title];
           if(!info) return;

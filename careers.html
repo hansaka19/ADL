@@ -263,8 +263,23 @@
     .cr-acc-all-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
     .cr-acc-all-head h3 { font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
     .cr-acc-all-head span { font-size:12px; font-weight:600; color:#64748B; }
-    .cr-acc-all-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .cr-acc-all-grid .cr-acc-card { min-height:290px; }
+    .cr-acc-all-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .cr-pos-card { background:#FFFFFF; border:1px solid rgba(20,34,68,.08); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 18px 42px rgba(20,34,68,.09); transition:transform .28s cubic-bezier(.22,1.15,.36,1), box-shadow .28s ease; }
+    .cr-pos-card:hover { transform:translateY(-6px); box-shadow:0 26px 54px rgba(20,34,68,.14); }
+    .cr-pos-media { position:relative; height:148px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; }
+    .cr-pos-media.m-sky { background:linear-gradient(135deg,#D7EFFA 0%,#B4E0F5 100%); color:#23577A; }
+    .cr-pos-media.m-mint { background:linear-gradient(135deg,#BCEFD7 0%,#9FE3C3 100%); color:#1C6447; }
+    .cr-pos-media.m-ice { background:linear-gradient(135deg,#DCE8FA 0%,#C2D7F6 100%); color:#25407A; }
+    .cr-pos-media.m-lime { background:linear-gradient(135deg,#F2F6C8 0%,#E1EA9C 100%); color:#4A5518; }
+    .cr-pos-media svg { width:40px; height:40px; opacity:.78; }
+    .cr-pos-media-meta { font-size:11.5px; font-weight:600; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,.68); color:var(--ink); backdrop-filter:blur(6px); }
+    .cr-pos-body { padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; gap:10px; }
+    .cr-pos-label { align-self:flex-start; padding:5px 14px; border-radius:999px; background:#E5E7EB; color:#374151; font-size:12px; font-weight:600; letter-spacing:.01em; }
+    .cr-pos-body h4 { font-size:19px; font-weight:700; line-height:1.25; color:#142244; letter-spacing:-.02em; }
+    .cr-pos-sub { font-size:12.5px; font-weight:600; color:var(--navy); }
+    .cr-pos-body p { font-size:13.5px; line-height:1.58; color:#6B7280; margin-bottom:8px; }
+    .cr-pos-action { margin-top:auto; width:100%; height:46px; border:0; border-radius:16px; background:linear-gradient(95deg,#324E90 0%,#53A2C7 100%); color:#FFFFFF; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 10px 22px rgba(50,78,144,.22); transition:transform .22s ease, box-shadow .22s ease, filter .22s ease; }
+    .cr-pos-action:hover { transform:translateY(-2px); box-shadow:0 14px 28px rgba(50,78,144,.30); filter:brightness(1.04); }
     @media (max-width:960px) { .cr-acc-all-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:640px) { .cr-acc-all-grid { grid-template-columns:1fr; } }
 
@@ -368,8 +383,23 @@
     .cr-acc-all-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
     .cr-acc-all-head h3 { font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
     .cr-acc-all-head span { font-size:12px; font-weight:600; color:#64748B; }
-    .cr-acc-all-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .cr-acc-all-grid .cr-acc-card { min-height:290px; }
+    .cr-acc-all-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .cr-pos-card { background:#FFFFFF; border:1px solid rgba(20,34,68,.08); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 18px 42px rgba(20,34,68,.09); transition:transform .28s cubic-bezier(.22,1.15,.36,1), box-shadow .28s ease; }
+    .cr-pos-card:hover { transform:translateY(-6px); box-shadow:0 26px 54px rgba(20,34,68,.14); }
+    .cr-pos-media { position:relative; height:148px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; }
+    .cr-pos-media.m-sky { background:linear-gradient(135deg,#D7EFFA 0%,#B4E0F5 100%); color:#23577A; }
+    .cr-pos-media.m-mint { background:linear-gradient(135deg,#BCEFD7 0%,#9FE3C3 100%); color:#1C6447; }
+    .cr-pos-media.m-ice { background:linear-gradient(135deg,#DCE8FA 0%,#C2D7F6 100%); color:#25407A; }
+    .cr-pos-media.m-lime { background:linear-gradient(135deg,#F2F6C8 0%,#E1EA9C 100%); color:#4A5518; }
+    .cr-pos-media svg { width:40px; height:40px; opacity:.78; }
+    .cr-pos-media-meta { font-size:11.5px; font-weight:600; padding:4px 12px; border-radius:999px; background:rgba(255,255,255,.68); color:var(--ink); backdrop-filter:blur(6px); }
+    .cr-pos-body { padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; gap:10px; }
+    .cr-pos-label { align-self:flex-start; padding:5px 14px; border-radius:999px; background:#E5E7EB; color:#374151; font-size:12px; font-weight:600; letter-spacing:.01em; }
+    .cr-pos-body h4 { font-size:19px; font-weight:700; line-height:1.25; color:#142244; letter-spacing:-.02em; }
+    .cr-pos-sub { font-size:12.5px; font-weight:600; color:var(--navy); }
+    .cr-pos-body p { font-size:13.5px; line-height:1.58; color:#6B7280; margin-bottom:8px; }
+    .cr-pos-action { margin-top:auto; width:100%; height:46px; border:0; border-radius:16px; background:linear-gradient(95deg,#324E90 0%,#53A2C7 100%); color:#FFFFFF; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 10px 22px rgba(50,78,144,.22); transition:transform .22s ease, box-shadow .22s ease, filter .22s ease; }
+    .cr-pos-action:hover { transform:translateY(-2px); box-shadow:0 14px 28px rgba(50,78,144,.30); filter:brightness(1.04); }
     @media (max-width:960px) { .cr-acc-all-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:640px) { .cr-acc-all-grid { grid-template-columns:1fr; } }
 
@@ -756,87 +786,87 @@
           <span>Click any role card to apply in 60 seconds</span>
         </div>
         <div class="cr-acc-all-grid">
-          <article class="cr-acc-card theme-blue" data-open-apply data-role="Industrial & Floors" tabindex="0" role="button">
-            <div class="cr-acc-card-top"><span class="cr-acc-badge">Full-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
-            <div class="cr-acc-preview">
-              <div class="cr-acc-prev-row"><span>Location</span><b>Wingfield &amp; North</b></div>
-              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>Day Shifts</b></div>
-              <div class="cr-acc-prev-row"><span>Pay Rate</span><b>Award + Super</b></div>
+          <article class="cr-pos-card">
+            <div class="cr-pos-media m-ice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span class="cr-pos-media-meta">Wingfield &amp; North · Day Shifts</span>
             </div>
-            <div class="cr-acc-card-body">
-              <small>03 · WINGFIELD &amp; NORTHERN SUBURBS</small>
-              <h3>Industrial &amp; Floor Scrubber Operator</h3>
+            <div class="cr-pos-body">
+              <span class="cr-pos-label">Full-Time</span>
+              <h4>Industrial &amp; Floor Scrubber Operator</h4>
+              <div class="cr-pos-sub">Award + Super · Equipment Provided</div>
               <p>Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.</p>
+              <button class="cr-pos-action" type="button" data-open-apply data-role="Industrial & Floors">Apply Now</button>
             </div>
           </article>
 
-          <article class="cr-acc-card theme-teal" data-open-apply data-role="School & Childcare" tabindex="0" role="button">
-            <div class="cr-acc-card-top"><span class="cr-acc-badge">Permanent PT</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
-            <div class="cr-acc-preview">
-              <div class="cr-acc-prev-row"><span>Location</span><b>Greater Adelaide</b></div>
-              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>3:30 PM – 7:30 PM</b></div>
-              <div class="cr-acc-prev-row"><span>Clearance</span><b>WWCC Required</b></div>
+          <article class="cr-pos-card">
+            <div class="cr-pos-media m-mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+              <span class="cr-pos-media-meta">Greater Adelaide · 3:30 PM – 7:30 PM</span>
             </div>
-            <div class="cr-acc-card-body">
-              <small>04 · GREATER ADELAIDE</small>
-              <h3>School &amp; Childcare Cleaner</h3>
+            <div class="cr-pos-body">
+              <span class="cr-pos-label">Permanent PT</span>
+              <h4>School &amp; Childcare Cleaner</h4>
+              <div class="cr-pos-sub">WWCC Required · Afternoon Shifts</div>
               <p>Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).</p>
+              <button class="cr-pos-action" type="button" data-open-apply data-role="School & Childcare">Apply Now</button>
             </div>
           </article>
 
-          <article class="cr-acc-card theme-purple" data-open-apply data-role="Aged Care & NDIS" tabindex="0" role="button">
-            <div class="cr-acc-card-top"><span class="cr-acc-badge">Casual / PT</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
-            <div class="cr-acc-preview">
-              <div class="cr-acc-prev-row"><span>Location</span><b>South &amp; East Suburbs</b></div>
-              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>7:30 AM – 1:30 PM</b></div>
-              <div class="cr-acc-prev-row"><span>Clearance</span><b>NDIS + Police Check</b></div>
+          <article class="cr-pos-card">
+            <div class="cr-pos-media m-sky">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span class="cr-pos-media-meta">South &amp; East · 7:30 AM – 1:30 PM</span>
             </div>
-            <div class="cr-acc-card-body">
-              <small>05 · SOUTHERN &amp; EASTERN SUBURBS</small>
-              <h3>Aged Care &amp; NDIS Support Cleaner</h3>
-              <p>Respectful, resident-safe hygiene for aged care facilities and NDIS homes. Requires Police Check &amp; NDIS Worker Screening.</p>
+            <div class="cr-pos-body">
+              <span class="cr-pos-label">Casual / PT</span>
+              <h4>Aged Care &amp; NDIS Support Cleaner</h4>
+              <div class="cr-pos-sub">NDIS Screening + Police Check</div>
+              <p>Respectful, resident-safe hygiene for aged care facilities and NDIS homes across Southern and Eastern Adelaide.</p>
+              <button class="cr-pos-action" type="button" data-open-apply data-role="Aged Care & NDIS">Apply Now</button>
             </div>
           </article>
 
-          <article class="cr-acc-card theme-mint" data-open-apply data-role="Retail & Hospitality" tabindex="0" role="button">
-            <div class="cr-acc-card-top"><span class="cr-acc-badge">Part-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
-            <div class="cr-acc-preview">
-              <div class="cr-acc-prev-row"><span>Location</span><b>CBD, Glenelg &amp; Marion</b></div>
-              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>Late Night / Early AM</b></div>
-              <div class="cr-acc-prev-row"><span>Pay Rate</span><b>Award + Penalty</b></div>
+          <article class="cr-pos-card">
+            <div class="cr-pos-media m-lime">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span class="cr-pos-media-meta">CBD, Glenelg &amp; Marion · Late Night</span>
             </div>
-            <div class="cr-acc-card-body">
-              <small>06 · ADELAIDE CBD, GLENELG &amp; MARION</small>
-              <h3>Retail &amp; Hospitality Night Cleaner</h3>
+            <div class="cr-pos-body">
+              <span class="cr-pos-label">Part-Time</span>
+              <h4>Retail &amp; Hospitality Night Cleaner</h4>
+              <div class="cr-pos-sub">Award + Night Penalty Rates</div>
               <p>High-traffic retail floors, glass frontages, kitchens, and amenities prepared spotless before morning opening.</p>
+              <button class="cr-pos-action" type="button" data-open-apply data-role="Retail & Hospitality">Apply Now</button>
             </div>
           </article>
 
-          <article class="cr-acc-card theme-blue" data-open-apply data-role="Window & Pressure Wash" tabindex="0" role="button">
-            <div class="cr-acc-card-top"><span class="cr-acc-badge">Full-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
-            <div class="cr-acc-preview">
-              <div class="cr-acc-prev-row"><span>Location</span><b>Greater Adelaide &amp; Hills</b></div>
-              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>Day Shifts (Mon–Fri)</b></div>
-              <div class="cr-acc-prev-row"><span>Required</span><b>Licence + White Card</b></div>
+          <article class="cr-pos-card">
+            <div class="cr-pos-media m-sky">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <span class="cr-pos-media-meta">Adelaide &amp; Hills · Day Shifts</span>
             </div>
-            <div class="cr-acc-card-body">
-              <small>07 · GREATER ADELAIDE &amp; HILLS</small>
-              <h3>Window &amp; Pressure Wash Technician</h3>
-              <p>Pure-water pole window systems, exterior facade washing, carparks, and periodic detail work. Licence &amp; White Card required.</p>
+            <div class="cr-pos-body">
+              <span class="cr-pos-label">Full-Time</span>
+              <h4>Window &amp; Pressure Wash Technician</h4>
+              <div class="cr-pos-sub">Driver’s Licence + White Card</div>
+              <p>Pure-water pole window systems, exterior facade washing, carparks, and periodic detail work across Adelaide.</p>
+              <button class="cr-pos-action" type="button" data-open-apply data-role="Window & Pressure Wash">Apply Now</button>
             </div>
           </article>
 
-          <article class="cr-acc-card theme-teal" data-open-apply data-role="Site Supervisor" tabindex="0" role="button">
-            <div class="cr-acc-card-top"><span class="cr-acc-badge">Full-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
-            <div class="cr-acc-preview">
-              <div class="cr-acc-prev-row"><span>Location</span><b>Adelaide Metro</b></div>
-              <div class="cr-acc-prev-row"><span>Roster</span><b>Flexible Full-Time</b></div>
-              <div class="cr-acc-prev-row"><span>Vehicle</span><b>Allowance Provided</b></div>
+          <article class="cr-pos-card">
+            <div class="cr-pos-media m-mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="cr-pos-media-meta">Adelaide Metro · Flexible Roster</span>
             </div>
-            <div class="cr-acc-card-body">
-              <small>08 · ADELAIDE METRO</small>
-              <h3>Site Supervisor &amp; Quality Auditor</h3>
+            <div class="cr-pos-body">
+              <span class="cr-pos-label">Full-Time</span>
+              <h4>Site Supervisor &amp; Quality Auditor</h4>
+              <div class="cr-pos-sub">Vehicle Allowance Provided</div>
               <p>Lead site crews, run WHS &amp; ISO 9001 quality audits, onboard new cleaners, and coordinate client walk-throughs.</p>
+              <button class="cr-pos-action" type="button" data-open-apply data-role="Site Supervisor">Apply Now</button>
             </div>
           </article>
         </div>

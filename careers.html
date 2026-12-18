@@ -645,7 +645,14 @@
           <h3>Ready to Join the ADL Crew?</h3>
           <p>No long cover letters required. Open our quick 3-step side drawer, pick your preferred Adelaide shift &amp; clearances with a tap, and our local operations team will call you within 2 business days.</p>
         </div>
-        <button class="cr-open-btn" type="button" data-open-apply>Open Quick Application →</button>
+        <button class="cr-apply-cta" type="button" data-open-apply style="align-self:flex-start;cursor:pointer;">
+          <span class="cr-apply-glass" aria-hidden="true"></span>
+          <span class="cr-apply-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="cr-apply-dot"></span>
+          </span>
+          <span class="cr-apply-label">Open Quick Application <span class="cr-apply-arrow">→</span></span>
+        </button>
       </div>
     </section>
   </main>
@@ -945,21 +952,22 @@
           openDrawer('');
         });
       });
-      /* Magnetic Liquid Refraction on Quick Apply CTA */
-      var ctaBtn = document.querySelector('.cr-apply-cta');
-      if(ctaBtn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-        ctaBtn.addEventListener('mousemove', function(e){
-          var r = ctaBtn.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width;
-          var y = (e.clientY - r.top) / r.height;
-          ctaBtn.style.setProperty('--bx', (x * 100).toFixed(1) + '%');
-          ctaBtn.style.setProperty('--by', (y * 100).toFixed(1) + '%');
-          ctaBtn.style.setProperty('--tx', ((x - 0.5) * 8).toFixed(2) + 'px');
-          ctaBtn.style.setProperty('--ty', ((y - 0.5) * 6).toFixed(2) + 'px');
-        });
-        ctaBtn.addEventListener('mouseleave', function(){
-          ctaBtn.style.setProperty('--tx', '0px');
-          ctaBtn.style.setProperty('--ty', '0px');
+      /* Magnetic Liquid Refraction on all Liquid Glass CTAs */
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        document.querySelectorAll('.cr-apply-cta').forEach(function(ctaBtn){
+          ctaBtn.addEventListener('mousemove', function(e){
+            var r = ctaBtn.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width;
+            var y = (e.clientY - r.top) / r.height;
+            ctaBtn.style.setProperty('--bx', (x * 100).toFixed(1) + '%');
+            ctaBtn.style.setProperty('--by', (y * 100).toFixed(1) + '%');
+            ctaBtn.style.setProperty('--tx', ((x - 0.5) * 8).toFixed(2) + 'px');
+            ctaBtn.style.setProperty('--ty', ((y - 0.5) * 6).toFixed(2) + 'px');
+          });
+          ctaBtn.addEventListener('mouseleave', function(){
+            ctaBtn.style.setProperty('--tx', '0px');
+            ctaBtn.style.setProperty('--ty', '0px');
+          });
         });
       }
     })();

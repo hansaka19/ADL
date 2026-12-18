@@ -88,7 +88,7 @@
     '.aqd-success h3{font-size:19px;font-weight:700;color:#142244;margin:0 0 8px;}',
     '.aqd-success p{font-size:13px;color:#4B5563;line-height:1.6;max-width:40ch;margin:0 auto 16px;}',
     '.aqd-summary-card{background:#F8FAFD;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px;font-size:12px;color:#142244;margin:0 auto 18px;max-width:360px;text-align:left;line-height:1.6;}',
-    '@media (max-width:740px){.aqd-backdrop{padding:10px;}.aqd-drawer{width:100%;max-height:calc(100vh - 20px);border-radius:20px;}.aqd-body{grid-template-columns:1fr;}.aqd-side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #F1F5F9;padding:10px 12px;}.aqd-side-lbl,.aqd-live-box{display:none;}.aqd-tab{width:auto;white-space:nowrap;}.aqd-fac-grid,.aqd-form{grid-template-columns:1fr;}.aqd-qrow{flex-direction:column;align-items:flex-start;}}'
+    '@media (max-width:740px){.aqd-backdrop{padding:10px;}.aqd-drawer{width:100%;max-height:calc(100vh - 20px);border-radius:20px;}.aqd-body{grid-template-columns:1fr;}.aqd-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:hidden;border-right:0;border-bottom:1px solid #F1F5F9;padding:10px 10px;}.aqd-side-lbl,.aqd-live-box{display:none;}.aqd-tab{width:100%;min-width:0;padding:8px 4px;font-size:10px;justify-content:center;text-align:center;white-space:nowrap;}.aqd-tab span{gap:3px;overflow:hidden;text-overflow:ellipsis;}.aqd-tab b{width:15px;height:15px;font-size:9px;}.aqd-main{padding:16px 14px 20px;}.aqd-fac-grid,.aqd-form{grid-template-columns:1fr;}.aqd-qrow{flex-direction:column;align-items:flex-start;}.aqd-foot{gap:8px;flex-wrap:nowrap;}.aqd-ghost{white-space:nowrap;padding:0 12px;font-size:12px;flex:none;}.aqd-cta{white-space:nowrap;padding:0 14px 0 6px;font-size:12px;gap:6px;}}'
   ].join('');
 
   var styleEl = document.createElement('style');
@@ -218,6 +218,8 @@
     tabs.forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-aqd-step') === String(num)); });
     panes.forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-aqd-pane') === String(num)); });
     bar.style.width = (num * 33.333) + '%';
+    var mainEl = backdrop.querySelector('.aqd-main');
+    if (mainEl) mainEl.scrollTop = 0;
   }
 
   function openDrawer(opts){

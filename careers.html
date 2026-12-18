@@ -263,27 +263,95 @@
     .cr-role p { font-size:13.5px; line-height:1.6; color:#4B5563; }
     .cr-role-btn { align-self:flex-start; font-size:12.5px; font-weight:700; color:var(--navy); text-decoration:none; }
 
-    .cr-bottom-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:24px; margin-top:52px; align-items:start; }
-    .cr-req-box, .cr-form-box { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:24px; padding:28px; box-shadow:0 12px 32px rgba(20,34,68,.05); }
-    .cr-req-box h3, .cr-form-box h3 { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:12px; }
+    .cr-bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:52px; align-items:stretch; }
+    .cr-req-box, .cr-cta-box { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:24px; padding:30px; box-shadow:0 12px 32px rgba(20,34,68,.05); }
+    .cr-req-box h3, .cr-cta-box h3 { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:12px; }
     .cr-req-list { list-style:none; display:flex; flex-direction:column; gap:12px; font-size:13.5px; color:#4B5563; }
     .cr-req-list li { display:flex; align-items:flex-start; gap:10px; line-height:1.5; }
     .cr-req-list li::before { content:"✓"; color:#22C55E; font-weight:800; flex:none; }
+    .cr-cta-box { background:linear-gradient(155deg,#EEF5FF 0%,#FFFFFF 65%); display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .cr-cta-box p { font-size:14px; line-height:1.65; color:#4B5563; }
+    .cr-open-btn { align-self:flex-start; display:inline-flex; align-items:center; gap:10px; height:46px; padding:0 26px; border:0; border-radius:999px; background:var(--navy); color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; box-shadow:0 12px 26px rgba(50,78,144,.24); transition:transform .22s, background .22s, box-shadow .22s; }
+    .cr-open-btn:hover { transform:translateY(-2px); background:var(--ink); box-shadow:0 16px 32px rgba(20,34,68,.3); }
+
+    /* Floating Right-Side Application Drawer (Circle-style 2-Col Sheet) */
+    .cr-drawer-backdrop { position:fixed; inset:0; z-index:120; background:rgba(15,23,42,.38); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); opacity:0; pointer-events:none; transition:opacity .32s ease; display:flex; justify-content:flex-end; align-items:stretch; padding:16px; }
+    .cr-drawer-backdrop.is-open { opacity:1; pointer-events:auto; }
+    .cr-drawer { position:relative; width:min(700px, calc(100vw - 32px)); max-height:calc(100vh - 32px); background:#FFFFFF; border-radius:24px; box-shadow:-24px 28px 80px rgba(15,23,42,.24), 0 0 0 1px rgba(20,34,68,.06); display:flex; flex-direction:column; overflow:hidden; transform:translateX(64px) scale(.96); opacity:0; transition:transform .48s cubic-bezier(.22,1.12,.36,1), opacity .32s ease; }
+    .cr-drawer-backdrop.is-open .cr-drawer { transform:translateX(0) scale(1); opacity:1; }
+
+    .cr-drawer-head { position:relative; padding:28px 28px 22px; text-align:center; background:linear-gradient(180deg,#E5F1FF 0%,#F5F9FF 62%,#FFFFFF 100%); border-bottom:1px solid #F1F5F9; flex:none; }
+    .cr-drawer-close { position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; border:1px solid rgba(20,34,68,.10); background:rgba(255,255,255,.85); color:var(--ink); font-size:18px; line-height:1; cursor:pointer; display:grid; place-items:center; transition:background .18s, transform .18s; }
+    .cr-drawer-close:hover { background:#FFFFFF; transform:rotate(90deg); }
+
+    .cr-drawer-avatars { display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; }
+    .cr-av { width:44px; height:44px; border-radius:50%; border:3px solid #FFFFFF; display:grid; place-items:center; font-size:13px; font-weight:800; color:#FFFFFF; box-shadow:0 8px 18px rgba(20,34,68,.14); transform:scale(.5); opacity:0; transition:transform .45s cubic-bezier(.22,1.35,.36,1), opacity .3s ease; }
+    .cr-av:nth-child(1) { background:linear-gradient(135deg,#38BDF8,#2563EB); margin-right:-10px; transition-delay:.10s; }
+    .cr-av:nth-child(2) { width:52px; height:52px; z-index:2; background:linear-gradient(135deg,#F472B6,#FB923C); font-size:15px; transition-delay:.18s; }
+    .cr-av:nth-child(3) { background:linear-gradient(135deg,#A78BFA,#4F46E5); margin-left:-10px; transition-delay:.26s; }
+    .cr-drawer-backdrop.is-open .cr-av { transform:scale(1); opacity:1; }
+
+    .cr-drawer-head h2 { font-size:21px; font-weight:700; color:var(--ink); letter-spacing:-.02em; margin-bottom:4px; }
+    .cr-drawer-head p { font-size:12.5px; color:#64748B; }
+
+    .cr-drawer-body { display:grid; grid-template-columns:182px 1fr; flex:1; min-height:0; overflow:hidden; }
+    .cr-drawer-side { padding:20px 14px; border-right:1px solid #F1F5F9; background:#FAFBFD; display:flex; flex-direction:column; gap:6px; }
+    .cr-side-label { font-size:11px; font-weight:600; color:#94A3B8; padding:0 10px 8px; }
+    .cr-step-tab { width:100%; border:1px solid transparent; background:transparent; border-radius:12px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-family:inherit; font-size:12.5px; font-weight:600; color:#475569; cursor:pointer; transition:all .2s ease; text-align:left; }
+    .cr-step-tab span { display:inline-flex; align-items:center; gap:8px; }
+    .cr-step-tab:hover { background:#F1F5F9; color:var(--ink); }
+    .cr-step-tab.is-active { background:#FFFFFF; border-color:#DCE7F8; color:#2563EB; box-shadow:0 4px 14px rgba(37,99,235,.08); }
+    .cr-step-tab .chev { font-size:13px; opacity:.5; transition:transform .2s; }
+    .cr-step-tab.is-active .chev { opacity:1; transform:translateX(2px); }
+
+    .cr-side-prog { margin-top:auto; padding:12px 10px 4px; }
+    .cr-side-prog small { display:flex; justify-content:space-between; font-size:11px; font-weight:600; color:#64748B; margin-bottom:6px; }
+    .cr-prog-track { height:6px; border-radius:999px; background:#E2E8F0; overflow:hidden; }
+    .cr-prog-bar { height:100%; width:33.3%; border-radius:999px; background:linear-gradient(90deg,var(--navy),var(--sky)); transition:width .35s cubic-bezier(.22,1,.36,1); }
+
+    .cr-drawer-main { padding:22px 26px 26px; overflow-y:auto; display:flex; flex-direction:column; }
+    .cr-step-pane { display:none; animation:crStepSlide .34s cubic-bezier(.22,1,.36,1) both; }
+    .cr-step-pane.is-active { display:block; }
+    @keyframes crStepSlide {
+      from { opacity:0; transform:translateX(16px); }
+      to { opacity:1; transform:translateX(0); }
+    }
+    .cr-pane-title { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:14px; }
 
     .cr-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .cr-field { display:flex; flex-direction:column; gap:6px; }
     .cr-field.full { grid-column:1 / -1; }
-    .cr-field label { font-size:12px; font-weight:600; color:var(--ink); }
-    .cr-field input { width:100%; padding:10px 14px; border-radius:12px; border:1px solid #D1D5DB; background:#F7F9FC; font-family:inherit; font-size:13px; color:var(--ink); outline:none; }
-    .cr-field input:focus { border-color:var(--navy); background:#FFFFFF; }
+    .cr-field label { font-size:12px; font-weight:600; color:#64748B; }
+    .cr-field input { width:100%; padding:10px 14px; border-radius:12px; border:1px solid #E2E8F0; background:#FFFFFF; font-family:inherit; font-size:13px; color:var(--ink); outline:none; transition:border-color .18s, box-shadow .18s; }
+    .cr-field input:focus { border-color:#2563EB; box-shadow:0 0 0 3px rgba(37,99,235,.12); }
     .cr-chip-group { display:flex; flex-wrap:wrap; gap:8px; }
     .cr-chip { position:relative; cursor:pointer; }
     .cr-chip input { position:absolute; opacity:0; pointer-events:none; }
-    .cr-chip span { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid #D1D5DB; background:#F7F9FC; font-size:12px; font-weight:500; color:var(--ink); transition:all .16s ease; user-select:none; }
-    .cr-chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#FFFFFF; font-weight:600; box-shadow:0 4px 10px rgba(50,78,144,.2); }
-    .cr-submit { grid-column:1 / -1; height:44px; border:0; border-radius:999px; background:var(--navy); color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; transition:background .2s; margin-top:4px; }
-    .cr-submit:hover { background:var(--ink); }
-    .cr-msg { grid-column:1 / -1; display:none; padding:12px 16px; border-radius:12px; background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; font-size:13px; font-weight:600; }
+    .cr-chip span { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid #E2E8F0; background:#F8FAFC; font-size:12px; font-weight:500; color:var(--ink); transition:all .16s ease; user-select:none; }
+    .cr-chip:hover span { border-color:var(--sky); }
+    .cr-chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#FFFFFF; font-weight:600; box-shadow:0 4px 10px rgba(50,78,144,.22); }
+
+    .cr-drawer-foot { margin-top:auto; padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .cr-btn-ghost { height:40px; padding:0 18px; border-radius:999px; border:1px solid #D1D5DB; background:#FFFFFF; color:#475569; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:background .18s; }
+    .cr-btn-ghost:hover { background:#F8FAFC; }
+    .cr-btn-next, .cr-submit { height:42px; padding:0 24px; border:0; border-radius:999px; background:var(--navy); color:#FFFFFF; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 8px 20px rgba(50,78,144,.22); transition:transform .18s, background .18s; margin-left:auto; }
+    .cr-btn-next:hover, .cr-submit:hover { background:var(--ink); transform:translateY(-1px); }
+
+    .cr-success-pane { display:none; text-align:center; padding:32px 16px; animation:crStepSlide .38s cubic-bezier(.22,1,.36,1) both; }
+    .cr-success-pane.is-active { display:block; }
+    .cr-success-ring { width:64px; height:64px; border-radius:50%; background:#DCFCE7; color:#16A34A; display:grid; place-items:center; margin:0 auto 14px; font-size:28px; font-weight:800; box-shadow:0 10px 24px rgba(22,163,74,.2); }
+    .cr-success-pane h3 { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+    .cr-success-pane p { font-size:13.5px; color:#4B5563; line-height:1.6; max-width:38ch; margin:0 auto 20px; }
+
+    @media (max-width:720px) {
+      .cr-drawer-backdrop { padding:10px; }
+      .cr-drawer { width:100%; max-height:calc(100vh - 20px); border-radius:20px; }
+      .cr-drawer-body { grid-template-columns:1fr; }
+      .cr-drawer-side { flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid #F1F5F9; padding:10px 14px; }
+      .cr-side-label, .cr-side-prog { display:none; }
+      .cr-step-tab { width:auto; white-space:nowrap; }
+      .cr-form { grid-template-columns:1fr; }
+    }
 
     @media (max-width:900px) {
       .cr-why-grid, .cr-roles-grid, .cr-bottom-grid, .cr-form { grid-template-columns:1fr; }
@@ -378,7 +446,7 @@
             <div class="cr-sc-center-dock"><i></i><span>Open Roles</span><span>Award Pay</span><span>Training</span><span>Apply</span></div>
             <h3>Join Adelaide’s <span class="cr-hl-amber">trusted crews</span> with <span class="cr-hl-lilac">steady local shifts</span> &amp; fair pay.</h3>
             <p>Commercial, medical, school, and floor-care roles across Greater Adelaide with full gear &amp; paid WHS onboarding.</p>
-            <a class="cr-sc-green-cta" href="#apply-form">Tap to Apply Now →</a>
+            <a class="cr-sc-green-cta" href="#apply-form" data-open-apply>Tap to Apply Now →</a>
 
             <div class="cr-sc-table">
               <div class="cr-sc-table-head">
@@ -421,8 +489,8 @@
         <h1>Join Adelaide’s Trusted<span>Facility Cleaning Team</span></h1>
         <div class="cr-hero-meta">Adelaide &amp; Regional SA &nbsp;|&nbsp; Cleaning Services Award + Super</div>
         <div class="cr-hero-actions">
-          <a class="cr-apply-cta" href="#apply-form">Quick Apply in 60s →</a>
-          <a class="cr-circle-arrow" href="#apply-form" aria-label="Scroll to application form">→</a>
+          <a class="cr-apply-cta" href="#apply-form" data-open-apply>Quick Apply in 60s →</a>
+          <a class="cr-circle-arrow" href="#apply-form" data-open-apply aria-label="Open quick application drawer">→</a>
         </div>
         <div class="cr-perks">
           <span class="cr-perk">Award-Rate Pay + Super</span>
@@ -476,7 +544,7 @@
           </div>
           <p>Daily upkeep of corporate offices, boardrooms, kitchens, and washrooms. Ideal for detail-oriented cleaners seeking steady evening hours.</p>
         </div>
-        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+        <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="Commercial Office">Apply for this role →</a>
       </article>
 
       <article class="cr-role">
@@ -490,7 +558,7 @@
           </div>
           <p>Infection-control cleaning using colour-coded microfibre and hospital-grade disinfectants. Full clinical training provided.</p>
         </div>
-        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+        <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="Medical & Dental">Apply for this role →</a>
       </article>
 
       <article class="cr-role">
@@ -504,7 +572,7 @@
           </div>
           <p>Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.</p>
         </div>
-        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+        <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="Industrial & Floors">Apply for this role →</a>
       </article>
 
       <article class="cr-role">
@@ -518,7 +586,7 @@
           </div>
           <p>Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).</p>
         </div>
-        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+        <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="School & Childcare">Apply for this role →</a>
       </article>
     </section>
 
@@ -534,78 +602,159 @@
         </ul>
       </div>
 
-      <div class="cr-form-box">
-        <h3>Quick Application (Tap &amp; Apply)</h3>
-        <form class="cr-form" id="careersForm">
-          <div class="cr-field">
-            <label for="cName">Full Name</label>
-            <input id="cName" type="text" placeholder="e.g. Sarah Jenkins" required>
-          </div>
-          <div class="cr-field">
-            <label for="cPhone">Phone Number</label>
-            <input id="cPhone" type="tel" placeholder="04XX XXX XXX" required>
-          </div>
-          <div class="cr-field full">
-            <label for="cEmail">Email Address</label>
-            <input id="cEmail" type="email" placeholder="you@example.com.au" required>
-          </div>
-
-          <div class="cr-field full">
-            <label>Preferred Role (Select one)</label>
-            <div class="cr-chip-group">
-              <label class="cr-chip"><input type="radio" name="role" value="Commercial Office" checked><span>Commercial Office</span></label>
-              <label class="cr-chip"><input type="radio" name="role" value="Medical & Dental"><span>Medical &amp; Dental</span></label>
-              <label class="cr-chip"><input type="radio" name="role" value="Industrial & Floors"><span>Industrial &amp; Floors</span></label>
-              <label class="cr-chip"><input type="radio" name="role" value="School & Childcare"><span>School &amp; Childcare</span></label>
-            </div>
-          </div>
-
-          <div class="cr-field full">
-            <label>Preferred Adelaide Region</label>
-            <div class="cr-chip-group">
-              <label class="cr-chip"><input type="radio" name="region" value="Adelaide CBD" checked><span>Adelaide CBD</span></label>
-              <label class="cr-chip"><input type="radio" name="region" value="North"><span>Northern Suburbs</span></label>
-              <label class="cr-chip"><input type="radio" name="region" value="South"><span>Southern Suburbs</span></label>
-              <label class="cr-chip"><input type="radio" name="region" value="East/West"><span>East / West</span></label>
-              <label class="cr-chip"><input type="radio" name="region" value="Regional SA"><span>Regional SA</span></label>
-            </div>
-          </div>
-
-          <div class="cr-field full">
-            <label>Shift Availability (Tick all that apply)</label>
-            <div class="cr-chip-group">
-              <label class="cr-chip"><input type="checkbox" name="shift" value="Morning"><span>✓ Morning</span></label>
-              <label class="cr-chip"><input type="checkbox" name="shift" value="Afternoon"><span>✓ Afternoon</span></label>
-              <label class="cr-chip"><input type="checkbox" name="shift" value="Evening" checked><span>✓ Evening / After-Hours</span></label>
-              <label class="cr-chip"><input type="checkbox" name="shift" value="Weekends"><span>✓ Weekends</span></label>
-            </div>
-          </div>
-
-          <div class="cr-field full">
-            <label>Clearances &amp; Essentials (Tick what you have)</label>
-            <div class="cr-chip-group">
-              <label class="cr-chip"><input type="checkbox" name="check" value="Police Clearance" checked><span>✓ Police Clearance</span></label>
-              <label class="cr-chip"><input type="checkbox" name="check" value="WWCC"><span>✓ WWCC (Child Safety)</span></label>
-              <label class="cr-chip"><input type="checkbox" name="check" value="Work Rights" checked><span>✓ AU Work Rights</span></label>
-              <label class="cr-chip"><input type="checkbox" name="check" value="Licence & Car"><span>✓ Licence &amp; Car</span></label>
-            </div>
-          </div>
-
-          <div class="cr-field full">
-            <label>Experience Level</label>
-            <div class="cr-chip-group">
-              <label class="cr-chip"><input type="radio" name="exp" value="1+ Year" checked><span>1+ Year Experience</span></label>
-              <label class="cr-chip"><input type="radio" name="exp" value="3+ Years"><span>3+ Years Experience</span></label>
-              <label class="cr-chip"><input type="radio" name="exp" value="Entry Level"><span>Entry Level (Willing to Train)</span></label>
-            </div>
-          </div>
-
-          <button class="cr-submit" type="submit">Submit Application →</button>
-          <div class="cr-msg" id="careersMsg">Thank you! Your application has been received. Our Adelaide operations team will contact you within 2 business days.</div>
-        </form>
+      <div class="cr-cta-box">
+        <div>
+          <span class="cr-role-tag" style="margin-bottom:12px;display:inline-block;">60-Second Tap &amp; Apply</span>
+          <h3>Ready to Join the ADL Crew?</h3>
+          <p>No long cover letters required. Open our quick 3-step side drawer, pick your preferred Adelaide shift &amp; clearances with a tap, and our local operations team will call you within 2 business days.</p>
+        </div>
+        <button class="cr-open-btn" type="button" data-open-apply>Open Quick Application →</button>
       </div>
     </section>
   </main>
+
+  <!-- Floating Right-Side Application Drawer -->
+  <div class="cr-drawer-backdrop" id="applyDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="cr-drawer">
+      <div class="cr-drawer-head">
+        <button class="cr-drawer-close" type="button" id="closeDrawerBtn" aria-label="Close application drawer">×</button>
+        <div class="cr-drawer-avatars" aria-hidden="true">
+          <span class="cr-av">SA</span>
+          <span class="cr-av">ADL</span>
+          <span class="cr-av">✓</span>
+        </div>
+        <h2 id="drawerTitle">Join the ADL Crew</h2>
+        <p>Complete your quick tap-to-apply profile in under 60 seconds.</p>
+      </div>
+
+      <div class="cr-drawer-body">
+        <aside class="cr-drawer-side" aria-label="Application steps">
+          <div class="cr-side-label">Application Steps</div>
+          <button class="cr-step-tab is-active" type="button" data-step="1">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> Your Details</span>
+            <span class="chev">›</span>
+          </button>
+          <button class="cr-step-tab" type="button" data-step="2">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg> Role &amp; Shifts</span>
+            <span class="chev">›</span>
+          </button>
+          <button class="cr-step-tab" type="button" data-step="3">
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Clearances</span>
+            <span class="chev">›</span>
+          </button>
+
+          <div class="cr-side-prog">
+            <small><span>Progress</span><span id="stepPct">Step 1/3</span></small>
+            <div class="cr-prog-track"><div class="cr-prog-bar" id="stepBar"></div></div>
+          </div>
+        </aside>
+
+        <div class="cr-drawer-main">
+          <form id="careersForm" style="display:flex;flex-direction:column;flex:1;">
+            <!-- Step 1: Details -->
+            <div class="cr-step-pane is-active" data-pane="1">
+              <div class="cr-pane-title">Your Details</div>
+              <div class="cr-form">
+                <div class="cr-field">
+                  <label for="cName">First Name</label>
+                  <input id="cName" type="text" placeholder="e.g. Sarah" required>
+                </div>
+                <div class="cr-field">
+                  <label for="cLast">Last Name</label>
+                  <input id="cLast" type="text" placeholder="e.g. Jenkins" required>
+                </div>
+                <div class="cr-field full">
+                  <label for="cPhone">Phone Number</label>
+                  <input id="cPhone" type="tel" placeholder="04XX XXX XXX" required>
+                </div>
+                <div class="cr-field full">
+                  <label for="cEmail">Email Address</label>
+                  <input id="cEmail" type="email" placeholder="you@example.com.au" required>
+                </div>
+              </div>
+              <div class="cr-drawer-foot">
+                <button class="cr-btn-next" type="button" data-goto="2">Next: Role &amp; Shifts →</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Role & Shifts -->
+            <div class="cr-step-pane" data-pane="2">
+              <div class="cr-pane-title">Role &amp; Shifts</div>
+              <div class="cr-form">
+                <div class="cr-field full">
+                  <label>Preferred Role (Tap one)</label>
+                  <div class="cr-chip-group">
+                    <label class="cr-chip"><input type="radio" name="role" value="Commercial Office" checked><span>Commercial Office</span></label>
+                    <label class="cr-chip"><input type="radio" name="role" value="Medical & Dental"><span>Medical &amp; Dental</span></label>
+                    <label class="cr-chip"><input type="radio" name="role" value="Industrial & Floors"><span>Industrial &amp; Floors</span></label>
+                    <label class="cr-chip"><input type="radio" name="role" value="School & Childcare"><span>School &amp; Childcare</span></label>
+                  </div>
+                </div>
+                <div class="cr-field full">
+                  <label>Preferred Adelaide Region</label>
+                  <div class="cr-chip-group">
+                    <label class="cr-chip"><input type="radio" name="region" value="Adelaide CBD" checked><span>Adelaide CBD</span></label>
+                    <label class="cr-chip"><input type="radio" name="region" value="North"><span>Northern Suburbs</span></label>
+                    <label class="cr-chip"><input type="radio" name="region" value="South"><span>Southern Suburbs</span></label>
+                    <label class="cr-chip"><input type="radio" name="region" value="East/West"><span>East / West</span></label>
+                    <label class="cr-chip"><input type="radio" name="region" value="Regional SA"><span>Regional SA</span></label>
+                  </div>
+                </div>
+                <div class="cr-field full">
+                  <label>Shift Availability (Tick all that apply)</label>
+                  <div class="cr-chip-group">
+                    <label class="cr-chip"><input type="checkbox" name="shift" value="Morning"><span>✓ Morning</span></label>
+                    <label class="cr-chip"><input type="checkbox" name="shift" value="Afternoon"><span>✓ Afternoon</span></label>
+                    <label class="cr-chip"><input type="checkbox" name="shift" value="Evening" checked><span>✓ Evening / After-Hours</span></label>
+                    <label class="cr-chip"><input type="checkbox" name="shift" value="Weekends"><span>✓ Weekends</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="cr-drawer-foot">
+                <button class="cr-btn-ghost" type="button" data-goto="1">← Back</button>
+                <button class="cr-btn-next" type="button" data-goto="3">Next: Clearances →</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Clearances & Submit -->
+            <div class="cr-step-pane" data-pane="3">
+              <div class="cr-pane-title">Clearances &amp; Experience</div>
+              <div class="cr-form">
+                <div class="cr-field full">
+                  <label>Clearances &amp; Essentials (Tick what you have)</label>
+                  <div class="cr-chip-group">
+                    <label class="cr-chip"><input type="checkbox" name="check" value="Police Clearance" checked><span>✓ Police Clearance</span></label>
+                    <label class="cr-chip"><input type="checkbox" name="check" value="WWCC"><span>✓ WWCC (Child Safety)</span></label>
+                    <label class="cr-chip"><input type="checkbox" name="check" value="Work Rights" checked><span>✓ AU Work Rights</span></label>
+                    <label class="cr-chip"><input type="checkbox" name="check" value="Licence & Car"><span>✓ Licence &amp; Car</span></label>
+                  </div>
+                </div>
+                <div class="cr-field full">
+                  <label>Experience Level</label>
+                  <div class="cr-chip-group">
+                    <label class="cr-chip"><input type="radio" name="exp" value="1+ Year" checked><span>1+ Year Experience</span></label>
+                    <label class="cr-chip"><input type="radio" name="exp" value="3+ Years"><span>3+ Years Experience</span></label>
+                    <label class="cr-chip"><input type="radio" name="exp" value="Entry Level"><span>Entry Level (Willing to Train)</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="cr-drawer-foot">
+                <button class="cr-btn-ghost" type="button" data-goto="2">← Back</button>
+                <button class="cr-submit" type="submit">Submit Application →</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="cr-success-pane" id="careersSuccess">
+            <div class="cr-success-ring">✓</div>
+            <h3>Application Received!</h3>
+            <p>Thank you for applying to ADL Facility Services. Our Adelaide operations team will call or email you within 2 business days.</p>
+            <button class="cr-btn-next" type="button" id="doneDrawerBtn" style="margin:0 auto;">Back to Careers</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer class="av-footer">
     <div class="av-footer-inner">
@@ -668,15 +817,74 @@
         var open = dock.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', open);
       });
+      /* Floating Right-Side Application Drawer */
+      var drawer = document.getElementById('applyDrawer');
       var form = document.getElementById('careersForm');
-      var msg = document.getElementById('careersMsg');
-      if(form && msg) form.addEventListener('submit', function(e){
+      var successPane = document.getElementById('careersSuccess');
+      var tabs = drawer ? drawer.querySelectorAll('.cr-step-tab') : [];
+      var panes = drawer ? drawer.querySelectorAll('.cr-step-pane') : [];
+      var stepBar = document.getElementById('stepBar');
+      var stepPct = document.getElementById('stepPct');
+
+      function setStep(num){
+        tabs.forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-step') === String(num)); });
+        panes.forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-pane') === String(num)); });
+        if(stepBar) stepBar.style.width = (num * 33.333) + '%';
+        if(stepPct) stepPct.textContent = 'Step ' + num + '/3';
+      }
+      function openDrawer(roleName){
+        if(!drawer) return;
+        if(form) form.style.display = 'flex';
+        if(successPane) successPane.classList.remove('is-active');
+        setStep(1);
+        if(roleName){
+          var radio = drawer.querySelector('input[name="role"][value="' + roleName + '"]');
+          if(radio) radio.checked = true;
+        }
+        drawer.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDrawer(){
+        if(!drawer) return;
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-apply]').forEach(function(el){
+        el.addEventListener('click', function(e){
+          e.preventDefault();
+          openDrawer(el.getAttribute('data-role') || '');
+        });
+      });
+      var closeBtn = document.getElementById('closeDrawerBtn');
+      var doneBtn = document.getElementById('doneDrawerBtn');
+      if(closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if(doneBtn) doneBtn.addEventListener('click', closeDrawer);
+      if(drawer) drawer.addEventListener('click', function(e){ if(e.target === drawer) closeDrawer(); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) closeDrawer(); });
+
+      tabs.forEach(function(t){
+        t.addEventListener('click', function(){
+          if(form && form.style.display === 'none') return;
+          setStep(Number(t.getAttribute('data-step')));
+        });
+      });
+      drawer && drawer.querySelectorAll('[data-goto]').forEach(function(b){
+        b.addEventListener('click', function(){ setStep(Number(b.getAttribute('data-goto'))); });
+      });
+
+      if(form && successPane) form.addEventListener('submit', function(e){
         e.preventDefault();
-        msg.style.display = 'block';
+        form.style.display = 'none';
+        successPane.classList.add('is-active');
+        if(stepBar) stepBar.style.width = '100%';
+        if(stepPct) stepPct.textContent = 'Done ✓';
         form.reset();
       });
 
-      /* Interactive 3D hover tilt + specular spotlight + click-to-apply on hero showcase frames */
+      /* Interactive 3D hover tilt + specular spotlight + click-to-open-drawer on hero showcase frames */
       if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         document.querySelectorAll('.cr-frame').forEach(function(card){
           card.addEventListener('mousemove', function(e){
@@ -697,8 +905,7 @@
       document.querySelectorAll('.cr-frame[data-jump]').forEach(function(card){
         card.addEventListener('click', function(e){
           if(e.target.closest('a')) return;
-          var target = document.querySelector(card.getAttribute('data-jump'));
-          if(target) target.scrollIntoView({ behavior:'smooth' });
+          openDrawer('');
         });
       });
     })();

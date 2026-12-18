@@ -1395,130 +1395,184 @@
       gap:12px;
     }
 
-    /* Clean Light-Mode SaaS Footer (Dorik / Dreamflow inspired) */
+    /* Clean Light-Mode Concentric-Hexagon Footer (ADL Palette) */
     .av-footer {
+      position:relative;
       width:100vw;
       margin-left:calc(50% - 50vw);
       margin-top:84px;
-      padding:80px clamp(24px, 5vw, 72px) 24px;
-      background:#EEF4FA;
-      border-top:1px solid #E5E7EB;
+      padding:72px clamp(24px, 5vw, 72px) 0;
+      background:linear-gradient(180deg, #F7F9FC 0%, #EEF4FA 100%);
+      border-top:1px solid rgba(50, 78, 144, 0.10);
       color:var(--ink);
       overflow:hidden;
     }
     .av-footer-inner {
+      position:relative;
+      z-index:2;
       width:100%;
-      max-width:1200px;
+      max-width:1180px;
       margin:0 auto;
     }
-    .av-footer-grid {
+    .av-ft-top {
       display:grid;
-      grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr;
-      gap:32px;
-      padding-bottom:40px;
-      border-bottom:1px solid rgba(50, 78, 144, 0.12);
+      grid-template-columns:1.15fr 0.85fr;
+      gap:40px;
+      align-items:center;
+      padding-bottom:44px;
     }
-    .av-footer-brand strong {
-      display:block;
-      font-size:18px;
+    .av-ft-sub h3 {
+      font-size:clamp(24px, 2.8vw, 32px);
+      font-weight:700;
+      letter-spacing:-.03em;
+      color:var(--ink);
+      margin-bottom:10px;
+    }
+    .av-ft-sub p {
+      font-size:13.5px;
+      line-height:1.65;
+      color:#64748B;
+      max-width:46ch;
+      margin-bottom:22px;
+    }
+    .av-ft-form {
+      display:flex;
+      align-items:center;
+      max-width:420px;
+      height:48px;
+      padding:4px 4px 4px 14px;
+      border-radius:12px;
+      background:#FFFFFF;
+      border:1px solid rgba(50, 78, 144, 0.16);
+      box-shadow:0 8px 24px rgba(20, 34, 68, 0.05);
+      transition:border-color .2s ease, box-shadow .2s ease;
+    }
+    .av-ft-form:focus-within {
+      border-color:var(--sky);
+      box-shadow:0 10px 28px rgba(83, 162, 199, 0.18);
+    }
+    .av-ft-mail-ico {
+      width:16px; height:16px; color:#94A3B8; flex:none; margin-right:10px;
+    }
+    .av-ft-input {
+      flex:1; min-width:0; border:0; background:transparent;
+      color:var(--ink); font-family:inherit; font-size:13px; outline:none;
+    }
+    .av-ft-input::placeholder { color:#94A3B8; }
+    .av-ft-btn {
+      height:38px; padding:0 18px; border-radius:9px; border:0;
+      background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 100%);
+      color:#FFFFFF; font-family:inherit; font-size:12.5px; font-weight:600;
+      cursor:pointer; flex:none;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .av-ft-btn:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(20, 34, 68, 0.22); }
+    .av-ft-rule {
+      width:100%; max-width:540px; height:1px;
+      background:rgba(50, 78, 144, 0.12);
+      margin-top:38px;
+    }
+
+    /* Right Concentric Frosted Hexagon Emblem */
+    .av-ft-emblem {
+      position:relative;
+      width:260px; height:260px;
+      margin:0 auto 0 auto;
+      display:grid; place-items:center;
+    }
+    .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core {
+      position:absolute;
+      display:grid; place-items:center;
+    }
+    .av-ft-hex-outer { width:246px; height:246px; opacity:.55; }
+    .av-ft-hex-mid { width:178px; height:178px; opacity:.82; }
+    .av-ft-hex-core {
+      width:112px; height:122px;
+      filter:drop-shadow(0 18px 34px rgba(20, 34, 68, 0.14)) drop-shadow(0 0 22px rgba(83, 162, 199, 0.22));
+    }
+    .av-ft-hex-core img {
+      position:relative; z-index:2;
+      width:54px; height:54px; object-fit:contain;
+    }
+    .av-ft-sat {
+      position:absolute; z-index:3;
+      width:34px; height:34px; border-radius:50%;
+      background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14);
+      box-shadow:0 8px 18px rgba(20, 34, 68, 0.10);
+      display:grid; place-items:center;
+      font-size:9px; font-weight:800; color:var(--navy);
+      letter-spacing:-.02em;
+    }
+    .av-ft-sat.s1 { top:16px; left:62px; }
+    .av-ft-sat.s2 { top:54px; right:10px; background:var(--lime); color:var(--ink); border-color:transparent; }
+    .av-ft-sat.s3 { bottom:58px; left:14px; }
+
+    /* Middle Minimal Links & Brand Row */
+    .av-ft-links-row {
+      display:grid;
+      grid-template-columns:180px 180px 1fr;
+      gap:32px;
+      padding:8px 0 42px;
+      align-items:start;
+    }
+    .av-ft-col h5 {
+      font-size:13px;
       font-weight:700;
       color:var(--ink);
-      margin-bottom:8px;
-    }
-    .av-footer-brand p {
-      font-size:13px;
-      line-height:1.6;
-      color:#4B5563;
-      max-width:30ch;
       margin-bottom:16px;
     }
-    .av-footer-badges-col {
-      display:flex;
-      flex-direction:column;
-      gap:8px;
-      align-items:flex-start;
-    }
-    .av-footer-chip {
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:6px 12px;
-      border-radius:10px;
-      background:#FFFFFF;
-      border:1px solid #E5E7EB;
-      font-size:11.5px;
-      font-weight:600;
-      color:var(--ink);
-    }
-    .av-footer-dot {
-      width:7px;
-      height:7px;
-      border-radius:50%;
-      background:#22C55E;
-    }
-    .av-footer-col h5 {
-      font-size:11.5px;
-      font-weight:700;
-      text-transform:uppercase;
-      letter-spacing:.08em;
-      color:var(--navy);
-      margin-bottom:14px;
-    }
-    .av-footer-col a {
+    .av-ft-col a {
       display:block;
       font-size:13px;
-      color:#4B5563;
+      color:#64748B;
       text-decoration:none;
-      padding:4px 0;
-      transition:color .18s;
+      padding:6px 0;
+      transition:color .18s ease, transform .18s ease;
     }
-    .av-footer-col a:hover { color:var(--navy); }
-    .av-footer-form {
-      display:flex;
-      align-items:center;
-      gap:8px;
-      margin-top:8px;
+    .av-ft-col a:hover { color:var(--navy); transform:translateX(2px); }
+
+    .av-ft-socials {
+      display:flex; align-items:center; gap:10px; margin-bottom:30px;
     }
-    .av-footer-input {
-      flex:1;
-      height:40px;
-      padding:0 14px;
-      border-radius:10px;
-      border:1px solid #D1D5DB;
-      background:#FFFFFF;
-      color:var(--ink);
-      font-family:inherit;
-      font-size:12.5px;
-      outline:none;
+    .av-ft-soc {
+      width:36px; height:36px; border-radius:10px;
+      background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14);
+      color:var(--ink); display:grid; place-items:center; text-decoration:none;
+      box-shadow:0 4px 12px rgba(20, 34, 68, 0.05);
+      transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
     }
-    .av-footer-input:focus { border-color:var(--navy); }
-    .av-footer-submit {
-      width:40px;
-      height:40px;
-      border-radius:10px;
-      border:0;
-      background:var(--navy);
-      color:#FFFFFF;
-      font-size:15px;
-      cursor:pointer;
-      flex:none;
-      transition:background .18s;
+    .av-ft-soc:hover { transform:translateY(-2px); background:var(--navy); color:#FFFFFF; border-color:var(--navy); }
+    .av-ft-soc svg { width:16px; height:16px; }
+    .av-ft-brand-lockup { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .av-ft-brand-lockup img { width:28px; height:28px; object-fit:contain; background:#FFFFFF; border-radius:8px; padding:3px; border:1px solid rgba(50,78,144,.12); }
+    .av-ft-brand-lockup strong { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
+    .av-ft-copy { font-size:12px; color:#64748B; }
+
+    /* Giant Edge-to-Edge Outlined Watermark */
+    .av-ft-watermark {
+      position:relative;
+      z-index:1;
+      text-align:center;
+      font-size:clamp(64px, 14.5vw, 210px);
+      font-weight:800;
+      letter-spacing:-.045em;
+      line-height:0.74;
+      color:transparent;
+      -webkit-text-stroke:1.5px rgba(50, 78, 144, 0.18);
+      user-select:none;
+      pointer-events:none;
+      margin:8px -24px -10px;
+      white-space:nowrap;
     }
-    .av-footer-submit:hover { background:var(--ink); }
-    .av-footer-bottom {
-      display:flex;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding-top:20px;
-      font-size:12px;
-      color:#6B7280;
-    }
-    .av-footer-bottom a { color:#4B5563; text-decoration:none; }
-    .av-footer-bottom a:hover { color:var(--navy); }
     @media (max-width:900px) {
-      .av-footer-grid { grid-template-columns:1fr; }
+      .av-ft-top { grid-template-columns:1fr; gap:28px; padding-bottom:28px; }
+      .av-ft-emblem { width:210px; height:210px; }
+      .av-ft-hex-outer { width:200px; height:200px; }
+      .av-ft-hex-mid { width:146px; height:146px; }
+      .av-ft-hex-core { width:94px; height:102px; }
+      .av-ft-links-row { grid-template-columns:1fr 1fr; gap:24px; }
+      .av-ft-connect { grid-column:1 / -1; }
+      .av-ft-watermark { font-size:clamp(48px, 16vw, 96px); margin:12px 0 -6px; }
     }
     @media (max-width:1080px) {
       .sp-rat-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -2893,63 +2947,66 @@
         </div>
       </aside>
 
-      <!-- 6. CLEAN LIGHT-MODE SAAS FOOTER -->
+      <!-- 6. CLEAN LIGHT-MODE CONCENTRIC-HEXAGON FOOTER -->
       <footer class="av-footer">
         <div class="av-footer-inner">
-          <div class="av-footer-grid">
-            <div class="av-footer-brand">
-              <strong>ADL Facility Services</strong>
-              <p>Commercial, medical, and industrial cleaning across Adelaide &amp; Regional South Australia.</p>
-              <div class="av-footer-badges-col">
-                <span class="av-footer-chip">★ 100% Police-Cleared Crews</span>
-                <span class="av-footer-chip"><span class="av-footer-dot"></span> 24h Scope Turnaround Active</span>
+          <div class="av-ft-top">
+            <div class="av-ft-sub">
+              <h3>Request a 24h site scope</h3>
+              <p>Enter your business email and our Adelaide operations team will send a tailored written cleaning scope, WHS &amp; SWMS pack.</p>
+              <form class="av-ft-form" action="../quote.html" method="get">
+                <svg class="av-ft-mail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input class="av-ft-input" type="email" name="email" placeholder="you@company.com.au" aria-label="Email address">
+                <button class="av-ft-btn" type="submit">Get Scope</button>
+              </form>
+              <div class="av-ft-rule" aria-hidden="true"></div>
+            </div>
+
+            <div class="av-ft-emblem" aria-hidden="true">
+              <svg class="av-ft-hex-outer" viewBox="0 0 246 246" fill="none"><path d="M108 10C117.3 4.6 128.7 4.6 138 10L215 54.5C224.3 59.9 230 69.8 230 80.5V165.5C230 176.2 224.3 186.1 215 191.5L138 236C128.7 241.4 117.3 241.4 108 236L31 191.5C21.7 186.1 16 176.2 16 165.5V80.5C16 69.8 21.7 59.9 31 54.5L108 10Z" fill="#FFFFFF" stroke="rgba(50,78,144,0.16)" stroke-width="1.5"/></svg>
+              <svg class="av-ft-hex-mid" viewBox="0 0 178 178" fill="none"><path d="M77 8C84.4 3.7 93.6 3.7 101 8L154 38.6C161.4 42.9 166 50.8 166 59.4V118.6C166 127.2 161.4 135.1 154 139.4L101 170C93.6 174.3 84.4 174.3 77 170L24 139.4C16.6 135.1 12 127.2 12 118.6V59.4C12 50.8 16.6 42.9 24 38.6L77 8Z" fill="rgba(83,162,199,0.12)" stroke="rgba(83,162,199,0.28)" stroke-width="1.5"/></svg>
+              <div class="av-ft-hex-core">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 112 122" fill="none"><path d="M47.5 5.4C52.8 2.3 59.2 2.3 64.5 5.4L99.5 25.6C104.8 28.7 108 34.3 108 40.4V81.6C108 87.7 104.8 93.3 99.5 96.4L64.5 116.6C59.2 119.7 52.8 119.7 47.5 116.6L12.5 96.4C7.2 93.3 4 87.7 4 81.6V40.4C4 34.3 7.2 28.7 12.5 25.6L47.5 5.4Z" fill="#FFFFFF" stroke="rgba(50,78,144,0.14)" stroke-width="1.5"/></svg>
+                <img src="../adl-logo-transparent.png" alt="">
               </div>
+              <span class="av-ft-sat s1">WHS</span>
+              <span class="av-ft-sat s2">$20M</span>
+              <span class="av-ft-sat s3">SA</span>
             </div>
+          </div>
 
-            <div class="av-footer-col">
-              <h5>Services</h5>
-              <a href="../services.html">Infection Control</a>
-              <a href="../services.html">Commercial Office</a>
-              <a href="../services.html">Periodic Services</a>
-              <a href="../services.html">Industrial &amp; Handover</a>
-            </div>
-
-            <div class="av-footer-col">
-              <h5>Company</h5>
+          <div class="av-ft-links-row">
+            <div class="av-ft-col">
+              <h5>Useful links</h5>
+              <a href="../services.html">Services</a>
               <a href="../industries.html">Industries</a>
               <a href="../our-work.html">Our Work</a>
               <a href="../safety.html">Safety &amp; WHS</a>
+            </div>
+            <div class="av-ft-col">
+              <h5>Company</h5>
               <a href="../careers.html">Careers</a>
               <a href="../contact.html">Contact</a>
-            </div>
-
-            <div class="av-footer-col">
-              <h5>Request a 24h Scope</h5>
-              <p style="font-size:12.5px;color:#4B5563;line-height:1.5;margin-bottom:10px;">Enter your email and we will send a tailored site scope.</p>
-              <form class="av-footer-form" action="../quote.html" method="get">
-                <input class="av-footer-input" type="email" placeholder="you@company.com.au" aria-label="Email address">
-                <button class="av-footer-submit" type="submit" aria-label="Request scope">→</button>
-              </form>
-            </div>
-          </div>
-
-          <div class="av-footer-bottom" style="padding-bottom:24px;border-bottom:1px solid rgba(50,78,144,0.10);">
-            <span>© 2026 ADL Facility Services. All rights reserved.</span>
-            <div style="display:flex;gap:18px;">
               <a href="../terms-and-scope.html">Terms &amp; Scope</a>
               <a href="../privacy-policy.html">Privacy Policy</a>
             </div>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 12px;">
-            <span class="av-footer-chip">ISO 9001 Quality</span>
-            <span class="av-footer-chip">WHS &amp; SWMS Certified</span>
-            <span class="av-footer-chip">$20M Public Liability</span>
-            <span class="av-footer-chip">100% Police-Cleared</span>
-            <span class="av-footer-chip">SA Owned &amp; Operated</span>
+            <div class="av-ft-col av-ft-connect">
+              <h5>Connect with us</h5>
+              <div class="av-ft-socials">
+                <a class="av-ft-soc" href="tel:0452342956" aria-label="Call 0452 342 956"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+                <a class="av-ft-soc" href="mailto:adlfacilityservices@gmail.com" aria-label="Email ADL Facility Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+                <a class="av-ft-soc" href="../quote.html" aria-label="Request a 24h Quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></a>
+                <a class="av-ft-soc" href="../contact.html" aria-label="Adelaide Location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></a>
+              </div>
+              <div class="av-ft-brand-lockup">
+                <img src="../adl-logo-transparent.png" alt="ADL">
+                <strong>ADL Facility Services</strong>
+              </div>
+              <p class="av-ft-copy">© Copyright 2026 ADL Facility Services Pty Ltd. All rights reserved.</p>
+            </div>
           </div>
         </div>
-        <div style="text-align:center;font-size:clamp(54px,11vw,144px);font-weight:800;letter-spacing:-.04em;line-height:0.86;color:rgba(20,34,68,0.06);user-select:none;margin-top:12px;" aria-hidden="true">adl facility</div>
+        <div class="av-ft-watermark" aria-hidden="true">adl facility</div>
       </footer>
     </div>
   </section>

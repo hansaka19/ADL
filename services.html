@@ -104,20 +104,153 @@
     .zb-glass-card strong { display:block; font-size:26px; font-weight:800; margin-bottom:12px; }
     .zb-glass-row { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:12px; background:#FFFFFF; color:var(--ink); font-size:12.5px; font-weight:700; }
 
-    /* 2. Bento Grid Section */
+    /* 2. Bento Grid Section — Sculpted Folder-Tab x Light Editorial Bento Fusion (ADL Palette) */
     .zb-sec { max-width:1200px; margin:0 auto; padding:76px clamp(20px,5vw,48px); }
     .zb-head { text-align:center; max-width:56ch; margin:0 auto 44px; }
     .zb-head h2 { font-size:clamp(26px,3.2vw,38px); font-weight:800; letter-spacing:-.025em; text-transform:uppercase; color:var(--ink); line-height:1.08; margin-bottom:10px; }
     .zb-head p { font-size:14px; color:#4B5563; line-height:1.6; }
-    .zb-bento { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-    .zb-col { display:flex; flex-direction:column; gap:18px; }
-    .zb-tile { border-radius:18px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; min-height:180px; }
-    .zb-tile.is-stone { background:#E8EDF3; color:var(--ink); }
-    .zb-tile.is-dark { background:linear-gradient(155deg,var(--ink) 0%,var(--navy) 100%); color:#FFFFFF; min-height:378px; }
-    .zb-tile.is-olive { background:#4E5D52; color:#FFFFFF; }
-    .zb-tile.is-white { background:#FFFFFF; border:1px solid #E5E7EB; color:var(--ink); }
-    .zb-tile strong { font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1.05; }
-    .zb-tile span { font-size:13px; line-height:1.5; opacity:.86; }
+
+    .zb-bento { display:flex; flex-direction:column; gap:18px; }
+    .zb-bento-row { display:grid; gap:18px; }
+    .zb-bento-row.r1 { grid-template-columns:1.42fr 1fr 1fr; }
+    .zb-bento-row.r2 { grid-template-columns:1fr 1.38fr; }
+
+    .zb-tile {
+      border-radius:26px;
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:16px;
+      min-height:270px;
+      transition:transform .34s cubic-bezier(.22,1,.36,1), box-shadow .32s ease;
+    }
+
+    /* Card 1 (Row 1 Left): Editorial Photo + Circular Spec Rings (Ref 2 DNA) */
+    .zb-tile.is-photo-split {
+      background:#FFFFFF;
+      border:1px solid rgba(50,78,144,.12);
+      box-shadow:0 14px 36px rgba(20,34,68,.06);
+      display:grid;
+      grid-template-columns:0.92fr 1.08fr;
+      gap:20px;
+      padding:16px;
+      align-items:stretch;
+    }
+    .zb-bphoto {
+      border-radius:18px;
+      overflow:hidden;
+      background:var(--ink);
+      min-height:230px;
+    }
+    .zb-bphoto img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s cubic-bezier(.22,1,.36,1); }
+    .zb-tile:hover .zb-bphoto img { transform:scale(1.06); }
+    .zb-binfo { display:flex; flex-direction:column; justify-content:space-between; padding:6px 6px 6px 0; }
+    .zb-rings { display:flex; align-items:center; gap:10px; }
+    .zb-ring {
+      width:74px; height:74px; border-radius:50%;
+      border:1.5px solid rgba(50,78,144,.16);
+      background:#F7F9FC;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+      color:var(--ink);
+    }
+    .zb-ring b { font-size:16px; font-weight:800; line-height:1.1; color:var(--navy); }
+    .zb-ring small { font-size:9px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:.04em; }
+    .zb-binfo h3 { font-size:24px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.1; margin:12px 0 6px; }
+    .zb-binfo p { font-size:12.5px; line-height:1.55; color:#64748B; margin:0; }
+    .zb-bfoot { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; }
+    .zb-bfoot span { font-size:11.5px; font-weight:600; color:var(--ink); }
+    .zb-circ-go {
+      width:36px; height:36px; border-radius:50%; flex:none;
+      background:var(--ink); color:#FFFFFF; text-decoration:none;
+      display:grid; place-items:center; font-size:14px; font-weight:700;
+      transition:transform .22s ease, background .22s ease;
+    }
+    .zb-circ-go:hover { transform:scale(1.08); background:var(--navy); }
+
+    /* Cards 2 & 3 (Row 1 Mid & Right): Sculpted Folder-Tab Notched Cards (Ref 1 DNA) */
+    .zb-tile.is-tab-navy {
+      background:linear-gradient(155deg, var(--ink) 0%, var(--navy) 100%);
+      color:#FFFFFF;
+      box-shadow:0 18px 40px rgba(20,34,68,.18);
+    }
+    .zb-tile.is-tab-lime {
+      background:linear-gradient(145deg, #DCE371 0%, var(--lime) 68%, #C5CE55 100%);
+      color:var(--ink);
+      box-shadow:0 18px 40px rgba(20,34,68,.10);
+    }
+    .zb-tab-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .zb-tab-pill {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:6px 12px; border-radius:999px;
+      font-size:11px; font-weight:700; letter-spacing:.03em;
+    }
+    .is-tab-navy .zb-tab-pill { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); color:var(--cream); }
+    .is-tab-lime .zb-tab-pill { background:rgba(20,34,68,.09); border:1px solid rgba(20,34,68,.12); color:var(--ink); }
+    .zb-tab-acts { display:flex; align-items:center; gap:7px; }
+    .zb-tab-ico {
+      width:34px; height:34px; border-radius:50%;
+      display:grid; place-items:center; text-decoration:none; font-size:13px; font-weight:700;
+      transition:transform .2s ease;
+    }
+    .zb-tab-ico:hover { transform:scale(1.1); }
+    .is-tab-navy .zb-tab-ico { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:#FFFFFF; }
+    .is-tab-lime .zb-tab-ico { background:var(--ink); color:#FFFFFF; }
+    .zb-tab-mid strong { display:block; font-size:clamp(30px, 3vw, 38px); font-weight:800; letter-spacing:-.035em; line-height:1.05; margin-bottom:8px; }
+    .zb-tab-mid p { font-size:13px; line-height:1.55; margin:0; opacity:.86; }
+    .zb-status-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      padding:10px 14px; border-radius:14px;
+      font-size:11.5px; font-weight:600;
+    }
+    .is-tab-navy .zb-status-bar { background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); color:#FFFFFF; }
+    .is-tab-lime .zb-status-bar { background:rgba(255,255,255,.68); border:1px solid rgba(20,34,68,.10); color:var(--ink); }
+    .zb-status-dot { width:7px; height:7px; border-radius:50%; background:var(--lime); flex:none; }
+    .is-tab-lime .zb-status-dot { background:var(--navy); }
+
+    /* Row 2 Cards: Clinical Photo Card + Police-Cleared Checklist Card */
+    .zb-tile.is-clinical {
+      position:relative; overflow:hidden; min-height:240px; padding:22px;
+      background:var(--ink); color:#FFFFFF;
+      box-shadow:0 16px 38px rgba(20,34,68,.14);
+    }
+    .zb-tile.is-clinical img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; transition:transform .55s cubic-bezier(.22,1,.36,1); }
+    .zb-tile.is-clinical:hover img { transform:scale(1.06); }
+    .zb-tile.is-clinical::after {
+      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:linear-gradient(180deg, rgba(20,34,68,.28) 0%, rgba(20,34,68,.84) 100%);
+    }
+    .zb-tile.is-clinical > * { position:relative; z-index:2; }
+    .zb-clin-body h3 { font-size:22px; font-weight:800; letter-spacing:-.025em; margin-bottom:6px; }
+    .zb-clin-body p { font-size:13px; line-height:1.55; color:rgba(255,255,255,.86); margin:0; max-width:34ch; }
+
+    .zb-tile.is-vetted {
+      background:linear-gradient(135deg, #FFFFFF 0%, #EEF4FA 100%);
+      border:1px solid rgba(50,78,144,.14);
+      box-shadow:0 14px 36px rgba(20,34,68,.06);
+      color:var(--ink);
+    }
+    .zb-vet-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .zb-vet-top h3 { font-size:clamp(22px, 2.4vw, 28px); font-weight:800; letter-spacing:-.03em; color:var(--ink); }
+    .zb-vet-pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .zb-vet-pill {
+      padding:6px 12px; border-radius:999px;
+      background:#FFFFFF; border:1px solid rgba(50,78,144,.16);
+      font-size:11.5px; font-weight:700; color:var(--navy);
+    }
+    .zb-vet-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+    .zb-vet-mini {
+      padding:14px; border-radius:16px;
+      background:#FFFFFF; border:1px solid rgba(50,78,144,.10);
+    }
+    .zb-vet-mini b { display:block; font-size:20px; font-weight:800; color:var(--navy); line-height:1.1; margin-bottom:3px; }
+    .zb-vet-mini span { font-size:11.5px; color:#64748B; }
+
+    @media (max-width:960px) {
+      .zb-bento-row.r1, .zb-bento-row.r2 { grid-template-columns:1fr; }
+      .zb-tile.is-photo-split { grid-template-columns:1fr; }
+      .zb-vet-grid { grid-template-columns:1fr; }
+    }
 
     /* 3. Dark Split Statistical Band */
     .zb-dark-band { background:#0B1120; color:#FFFFFF; padding:76px clamp(24px,6vw,84px); }
@@ -382,17 +515,92 @@
       <p>Written cleaning scopes, supervisor audits, and police-cleared crews across Adelaide &amp; Regional SA.</p>
     </div>
     <div class="zb-bento">
-      <div class="zb-col">
-        <div class="zb-tile is-stone"><span>Police-Cleared Crews</span><strong>100%</strong></div>
-        <div class="zb-tile is-white"><strong>Commercial</strong><span>Daily after-hours office &amp; strata upkeep.</span></div>
+      <!-- Row 1: Editorial Photo Split + Sculpted Navy Cover Card + Sculpted Lime 24h Card -->
+      <div class="zb-bento-row r1">
+        <div class="zb-tile is-photo-split">
+          <div class="zb-bphoto">
+            <img src="hero-concepts/images/work/adl-work-01.jpg" alt="Commercial office and foyer cleaning in Adelaide" loading="lazy">
+          </div>
+          <div class="zb-binfo">
+            <div class="zb-rings">
+              <div class="zb-ring"><b>100%</b><small>Vetted</small></div>
+              <div class="zb-ring"><b>CBD</b><small>&amp; SA</small></div>
+            </div>
+            <div>
+              <h3>Commercial</h3>
+              <p>Daily after-hours office, foyer, and strata upkeep on a fixed written scope.</p>
+            </div>
+            <div class="zb-bfoot">
+              <span>Request a commercial scope</span>
+              <a class="zb-circ-go" href="quote.html" aria-label="Request commercial scope">→</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="zb-tile is-tab-navy">
+          <div class="zb-tab-head">
+            <span class="zb-tab-pill">Insurance &amp; Compliance</span>
+            <div class="zb-tab-acts">
+              <a class="zb-tab-ico" href="safety.html" aria-label="View safety compliance">↗</a>
+            </div>
+          </div>
+          <div class="zb-tab-mid">
+            <strong>$20M+ Cover</strong>
+            <p>Full public liability, WHS &amp; SWMS documentation delivered before day one.</p>
+          </div>
+          <div class="zb-status-bar">
+            <span style="display:inline-flex;align-items:center;gap:8px;"><span class="zb-status-dot"></span>ISO 9001 · 14001 · 45001</span>
+            <span>Ready</span>
+          </div>
+        </div>
+
+        <div class="zb-tile is-tab-lime">
+          <div class="zb-tab-head">
+            <span class="zb-tab-pill">Fast Turnaround</span>
+            <div class="zb-tab-acts">
+              <a class="zb-tab-ico" href="quote.html" aria-label="Get 24h scope">↗</a>
+            </div>
+          </div>
+          <div class="zb-tab-mid">
+            <strong>24 Hours</strong>
+            <p>Tailored written cleaning scope, checklist, and clear transparent pricing.</p>
+          </div>
+          <div class="zb-status-bar">
+            <span style="display:inline-flex;align-items:center;gap:8px;"><span class="zb-status-dot"></span>Zero Lock-In Contracts</span>
+            <span>Active</span>
+          </div>
+        </div>
       </div>
-      <div class="zb-tile is-dark">
-        <strong>$20M+ Cover</strong>
-        <span>Full public liability, WHS &amp; SWMS documentation delivered before day one.</span>
-      </div>
-      <div class="zb-col">
-        <div class="zb-tile is-white"><strong>Clinical</strong><span>Hospital-grade sanitisation for healthcare suites.</span></div>
-        <div class="zb-tile is-olive"><strong>24 hours</strong><span>Tailored written scope turnaround.</span></div>
+
+      <!-- Row 2: Clinical Full-Bleed Photo Card + Police-Cleared Operations Card -->
+      <div class="zb-bento-row r2">
+        <div class="zb-tile is-clinical">
+          <img src="hero-concepts/images/work/adl-work-11.jpg" alt="Hospital-grade clinical sanitisation" loading="lazy">
+          <div class="zb-tab-head">
+            <span class="zb-tab-pill" style="background:rgba(20,34,68,.62);border:1px solid rgba(255,255,255,.24);color:#FFF;">Clinical Grade</span>
+            <a class="zb-tab-ico" style="background:#FFFFFF;color:var(--ink);" href="quote.html" aria-label="Request clinical scope">↗</a>
+          </div>
+          <div class="zb-clin-body">
+            <h3>Clinical &amp; Healthcare</h3>
+            <p>Hospital-grade disinfection and colour-coded infection control for medical and dental suites.</p>
+          </div>
+        </div>
+
+        <div class="zb-tile is-vetted">
+          <div class="zb-vet-top">
+            <h3>Police-Cleared Adelaide Crews</h3>
+            <div class="zb-vet-pills">
+              <span class="zb-vet-pill">National Police Check</span>
+              <span class="zb-vet-pill">WWCC Cleared</span>
+              <span class="zb-vet-pill">BSCAA Member</span>
+            </div>
+          </div>
+          <div class="zb-vet-grid">
+            <div class="zb-vet-mini"><b>100%</b><span>Police-cleared local staff</span></div>
+            <div class="zb-vet-mini"><b>Audited</b><span>Scheduled supervisor sign-off</span></div>
+            <div class="zb-vet-mini"><b>24/7 SA</b><span>Adelaide &amp; regional support</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

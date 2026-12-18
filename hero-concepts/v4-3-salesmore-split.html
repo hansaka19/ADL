@@ -13,8 +13,6 @@
     html { scroll-behavior:smooth; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:"Poppins",sans-serif; background:#F7F9FC; color:var(--ink); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-    .back-bar { position:fixed; bottom:20px; left:20px; z-index:100; background:var(--cream); color:var(--ink); padding:8px 16px; border-radius:999px; font-size:12px; font-weight:700; text-decoration:none; box-shadow:0 10px 24px rgba(6,12,28,0.35); }
-    .back-bar:hover { background:var(--lime); }
 
     header.top-center { position:fixed; top:18px; left:0; right:0; z-index:60; height:66px; display:flex; justify-content:center; padding:0 clamp(18px,4vw,56px); pointer-events:none; }
     .pill-dock { pointer-events:auto; position:relative; display:flex; align-items:center; justify-content:space-between; gap:clamp(10px,1.5vw,24px); width:min(100%,1280px); height:100%; padding:0 18px; border-radius:22px; background:rgba(251,253,216,.90); border:1px solid rgba(50,78,144,.16); box-shadow:0 12px 36px rgba(20,34,68,.16), inset 0 1px 0 rgba(255,255,255,.96), inset 0 -2px 5px rgba(20,34,68,.10); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
@@ -2091,8 +2089,6 @@
   </style>
 </head>
 <body>
-  <a class="back-bar" href="index.html">← All Concepts</a>
-
   <header class="top-center">
     <nav class="pill-dock" id="v3Dock" aria-label="Primary">
       <a class="pd-logo" href="../index.html"><img src="../adl-logo-transparent.png" alt="ADL"></a>

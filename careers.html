@@ -87,9 +87,14 @@
     .cr-field { display:flex; flex-direction:column; gap:6px; }
     .cr-field.full { grid-column:1 / -1; }
     .cr-field label { font-size:12px; font-weight:600; color:var(--ink); }
-    .cr-field input, .cr-field select, .cr-field textarea { width:100%; padding:10px 14px; border-radius:12px; border:1px solid #D1D5DB; background:#F7F9FC; font-family:inherit; font-size:13px; color:var(--ink); outline:none; }
-    .cr-field input:focus, .cr-field select:focus, .cr-field textarea:focus { border-color:var(--navy); background:#FFFFFF; }
-    .cr-submit { grid-column:1 / -1; height:44px; border:0; border-radius:999px; background:var(--navy); color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; transition:background .2s; }
+    .cr-field input { width:100%; padding:10px 14px; border-radius:12px; border:1px solid #D1D5DB; background:#F7F9FC; font-family:inherit; font-size:13px; color:var(--ink); outline:none; }
+    .cr-field input:focus { border-color:var(--navy); background:#FFFFFF; }
+    .cr-chip-group { display:flex; flex-wrap:wrap; gap:8px; }
+    .cr-chip { position:relative; cursor:pointer; }
+    .cr-chip input { position:absolute; opacity:0; pointer-events:none; }
+    .cr-chip span { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; border:1px solid #D1D5DB; background:#F7F9FC; font-size:12px; font-weight:500; color:var(--ink); transition:all .16s ease; user-select:none; }
+    .cr-chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#FFFFFF; font-weight:600; box-shadow:0 4px 10px rgba(50,78,144,.2); }
+    .cr-submit { grid-column:1 / -1; height:44px; border:0; border-radius:999px; background:var(--navy); color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; transition:background .2s; margin-top:4px; }
     .cr-submit:hover { background:var(--ink); }
     .cr-msg { grid-column:1 / -1; display:none; padding:12px 16px; border-radius:12px; background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; font-size:13px; font-weight:600; }
 
@@ -258,7 +263,7 @@
       </div>
 
       <div class="cr-form-box">
-        <h3>Quick Application</h3>
+        <h3>Quick Application (Tap &amp; Apply)</h3>
         <form class="cr-form" id="careersForm">
           <div class="cr-field">
             <label for="cName">Full Name</label>
@@ -268,35 +273,61 @@
             <label for="cPhone">Phone Number</label>
             <input id="cPhone" type="tel" placeholder="04XX XXX XXX" required>
           </div>
-          <div class="cr-field">
+          <div class="cr-field full">
             <label for="cEmail">Email Address</label>
             <input id="cEmail" type="email" placeholder="you@example.com.au" required>
           </div>
-          <div class="cr-field">
-            <label for="cSuburb">Suburb (Adelaide / SA)</label>
-            <input id="cSuburb" type="text" placeholder="e.g. Norwood" required>
-          </div>
-          <div class="cr-field">
-            <label for="cRole">Preferred Role</label>
-            <select id="cRole">
-              <option>Commercial Office Cleaner</option>
-              <option>Medical &amp; Dental Suite Cleaner</option>
-              <option>Industrial &amp; Floor Scrubber Operator</option>
-              <option>School &amp; Childcare Cleaner</option>
-            </select>
-          </div>
-          <div class="cr-field">
-            <label for="cCheck">Police Clearance / WWCC</label>
-            <select id="cCheck">
-              <option>Have both Police Clearance &amp; WWCC</option>
-              <option>Have Police Clearance only</option>
-              <option>Willing to obtain before starting</option>
-            </select>
-          </div>
+
           <div class="cr-field full">
-            <label for="cNotes">Availability &amp; Experience</label>
-            <textarea id="cNotes" rows="3" placeholder="Tell us your preferred days/hours and any cleaning experience..."></textarea>
+            <label>Preferred Role (Select one)</label>
+            <div class="cr-chip-group">
+              <label class="cr-chip"><input type="radio" name="role" value="Commercial Office" checked><span>Commercial Office</span></label>
+              <label class="cr-chip"><input type="radio" name="role" value="Medical & Dental"><span>Medical &amp; Dental</span></label>
+              <label class="cr-chip"><input type="radio" name="role" value="Industrial & Floors"><span>Industrial &amp; Floors</span></label>
+              <label class="cr-chip"><input type="radio" name="role" value="School & Childcare"><span>School &amp; Childcare</span></label>
+            </div>
           </div>
+
+          <div class="cr-field full">
+            <label>Preferred Adelaide Region</label>
+            <div class="cr-chip-group">
+              <label class="cr-chip"><input type="radio" name="region" value="Adelaide CBD" checked><span>Adelaide CBD</span></label>
+              <label class="cr-chip"><input type="radio" name="region" value="North"><span>Northern Suburbs</span></label>
+              <label class="cr-chip"><input type="radio" name="region" value="South"><span>Southern Suburbs</span></label>
+              <label class="cr-chip"><input type="radio" name="region" value="East/West"><span>East / West</span></label>
+              <label class="cr-chip"><input type="radio" name="region" value="Regional SA"><span>Regional SA</span></label>
+            </div>
+          </div>
+
+          <div class="cr-field full">
+            <label>Shift Availability (Tick all that apply)</label>
+            <div class="cr-chip-group">
+              <label class="cr-chip"><input type="checkbox" name="shift" value="Morning"><span>✓ Morning</span></label>
+              <label class="cr-chip"><input type="checkbox" name="shift" value="Afternoon"><span>✓ Afternoon</span></label>
+              <label class="cr-chip"><input type="checkbox" name="shift" value="Evening" checked><span>✓ Evening / After-Hours</span></label>
+              <label class="cr-chip"><input type="checkbox" name="shift" value="Weekends"><span>✓ Weekends</span></label>
+            </div>
+          </div>
+
+          <div class="cr-field full">
+            <label>Clearances &amp; Essentials (Tick what you have)</label>
+            <div class="cr-chip-group">
+              <label class="cr-chip"><input type="checkbox" name="check" value="Police Clearance" checked><span>✓ Police Clearance</span></label>
+              <label class="cr-chip"><input type="checkbox" name="check" value="WWCC"><span>✓ WWCC (Child Safety)</span></label>
+              <label class="cr-chip"><input type="checkbox" name="check" value="Work Rights" checked><span>✓ AU Work Rights</span></label>
+              <label class="cr-chip"><input type="checkbox" name="check" value="Licence & Car"><span>✓ Licence &amp; Car</span></label>
+            </div>
+          </div>
+
+          <div class="cr-field full">
+            <label>Experience Level</label>
+            <div class="cr-chip-group">
+              <label class="cr-chip"><input type="radio" name="exp" value="1+ Year" checked><span>1+ Year Experience</span></label>
+              <label class="cr-chip"><input type="radio" name="exp" value="3+ Years"><span>3+ Years Experience</span></label>
+              <label class="cr-chip"><input type="radio" name="exp" value="Entry Level"><span>Entry Level (Willing to Train)</span></label>
+            </div>
+          </div>
+
           <button class="cr-submit" type="submit">Submit Application →</button>
           <div class="cr-msg" id="careersMsg">Thank you! Your application has been received. Our Adelaide operations team will contact you within 2 business days.</div>
         </form>

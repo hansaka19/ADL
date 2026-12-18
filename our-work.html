@@ -151,6 +151,7 @@
       flex-direction:column;
       justify-content:space-between;
       padding:24px 28px;
+      cursor:zoom-in;
     }
     .ow-hy-hero-img {
       position:absolute; inset:0;
@@ -164,49 +165,18 @@
       background:
         linear-gradient(180deg, rgba(20,34,68,.46) 0%, rgba(20,34,68,.16) 42%, rgba(20,34,68,.84) 100%);
     }
-    .ow-hy-hero-bar, .ow-hy-hero-foot { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .ow-hy-brand-pill {
-      display:inline-flex; align-items:center; gap:8px;
-      padding:6px 12px; border-radius:999px;
-      background:rgba(20,34,68,.55); border:1px solid rgba(255,255,255,.22);
-      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-      color:#FFFFFF; font-size:11.5px; font-weight:600;
-    }
-    .ow-hy-brand-pill img { width:18px; height:18px; object-fit:contain; background:#FFF; border-radius:50%; padding:2px; }
+    .ow-hy-hero-bar { position:relative; z-index:2; display:flex; align-items:center; justify-content:flex-end; gap:12px; }
     .ow-hy-sector-tag {
       padding:5px 12px; border-radius:999px;
       background:var(--lime); color:var(--ink);
       font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
     }
-    .ow-hy-hero-mid { position:relative; z-index:2; margin:auto 0 18px; }
+    .ow-hy-hero-mid { position:relative; z-index:2; margin-top:auto; }
     .ow-hy-hero-mid h3 {
       font-size:clamp(24px, 3vw, 34px); font-weight:700; color:#FFFFFF;
-      line-height:1.12; letter-spacing:-.025em; margin-bottom:12px; max-width:20ch;
+      line-height:1.12; letter-spacing:-.025em; margin:0; max-width:20ch;
       text-shadow:0 4px 18px rgba(20,34,68,.45);
     }
-    .ow-hy-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
-    .ow-hy-expand-btn {
-      display:inline-flex; align-items:center; gap:8px;
-      height:36px; padding:0 16px; border-radius:999px; border:0;
-      background:#FFFFFF; color:var(--ink);
-      font-family:inherit; font-size:12px; font-weight:700; cursor:pointer;
-      box-shadow:0 8px 20px rgba(20,34,68,.25);
-      transition:transform .2s ease, background .2s ease;
-    }
-    .ow-hy-expand-btn:hover { transform:translateY(-2px); background:var(--cream); }
-    .ow-hy-loc {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:12px; font-weight:500; color:rgba(255,255,255,.88);
-    }
-    .ow-hy-avatars { display:flex; align-items:center; }
-    .ow-hy-av {
-      width:34px; height:34px; border-radius:50%; overflow:hidden; padding:0;
-      border:2px solid #FFFFFF; margin-left:-8px; cursor:pointer;
-      background:var(--ink); transition:transform .2s ease, border-color .2s ease;
-    }
-    .ow-hy-av:first-child { margin-left:0; }
-    .ow-hy-av:hover, .ow-hy-av.is-on { transform:translateY(-3px) scale(1.1); border-color:var(--lime); z-index:3; }
-    .ow-hy-av img { width:100%; height:100%; object-fit:cover; display:block; }
 
     /* Right YDK-Inspired Interactive Sector Sidebar (Strictly ADL Navy/Ink) */
     .ow-hy-side {
@@ -484,19 +454,10 @@
           <div class="ow-hy-hero" id="hyHero">
             <img class="ow-hy-hero-img" id="hyHeroImg" src="hero-concepts/images/work/adl-work-01.jpg" alt="Corporate Foyer &amp; Hard-Floor Care">
             <div class="ow-hy-hero-bar">
-              <span class="ow-hy-brand-pill"><img src="./adl-logo-transparent.png" alt="">ADL Site Showcase</span>
               <span class="ow-hy-sector-tag" id="hyHeroTag">Commercial</span>
             </div>
             <div class="ow-hy-hero-mid">
               <h3 id="hyHeroTitle">Corporate Foyer &amp; Hard-Floor Care</h3>
-              <div class="ow-hy-hero-actions">
-                <button class="ow-hy-expand-btn" type="button" id="hyHeroExpand">Expand Photo ⤢</button>
-                <span class="ow-hy-loc">📍 Adelaide &amp; Regional SA</span>
-              </div>
-            </div>
-            <div class="ow-hy-hero-foot">
-              <div class="ow-hy-avatars" id="hyAvatars" aria-label="Quick site switcher"></div>
-              <span class="ow-hy-loc" id="hyHeroCount">01 / 12</span>
             </div>
           </div>
 
@@ -663,11 +624,10 @@
       var activeQuery = '';
       var heroIdx = 0;
 
+      var heroEl = document.getElementById('hyHero');
       var heroImg = document.getElementById('hyHeroImg');
       var heroTag = document.getElementById('hyHeroTag');
       var heroTitle = document.getElementById('hyHeroTitle');
-      var heroCount = document.getElementById('hyHeroCount');
-      var avatarsWrap = document.getElementById('hyAvatars');
       var gridWrap = document.getElementById('hyGrid');
 
       function setHero(idx){
@@ -678,24 +638,9 @@
         heroImg.style.objectPosition = item.pos;
         heroTag.textContent = item.tag;
         heroTitle.textContent = item.title;
-        heroCount.textContent = (idx < 9 ? '0' : '') + (idx + 1) + ' / ' + ITEMS.length;
-        avatarsWrap.querySelectorAll('.ow-hy-av').forEach(function(a){
-          a.classList.toggle('is-on', Number(a.getAttribute('data-idx')) === idx);
-        });
       }
 
-      [0, 2, 6, 9, 11].forEach(function(idx){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'ow-hy-av' + (idx === 0 ? ' is-on' : '');
-        b.setAttribute('data-idx', idx);
-        b.setAttribute('aria-label', ITEMS[idx].title);
-        b.innerHTML = '<img src="' + ITEMS[idx].src + '" alt="" style="object-position:' + ITEMS[idx].pos + ';">';
-        b.addEventListener('click', function(){ setHero(idx); });
-        avatarsWrap.appendChild(b);
-      });
-
-      document.getElementById('hyHeroExpand').addEventListener('click', function(){ openLb(heroIdx); });
+      if(heroEl) heroEl.addEventListener('click', function(){ openLb(heroIdx); });
 
       function renderGrid(){
         gridWrap.innerHTML = '';

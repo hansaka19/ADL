@@ -257,6 +257,17 @@
       100% { transform:translate(-5px, -7px) scale(1); }
     }
 
+    .cr-acc-down-btn.is-open svg { transform:rotate(180deg); }
+    .cr-acc-all-wrap { display:none; margin-top:26px; padding-top:24px; border-top:1px solid #ECEEF2; animation:crSoftRise .42s cubic-bezier(.16,1,.3,1) both; }
+    .cr-acc-all-wrap.is-open { display:block; }
+    .cr-acc-all-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+    .cr-acc-all-head h3 { font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
+    .cr-acc-all-head span { font-size:12px; font-weight:600; color:#64748B; }
+    .cr-acc-all-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .cr-acc-all-grid .cr-acc-card { min-height:290px; }
+    @media (max-width:960px) { .cr-acc-all-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:640px) { .cr-acc-all-grid { grid-template-columns:1fr; } }
+
     @media (max-width:960px) {
       .cr-fan-stage { grid-template-columns:1fr; gap:18px; max-width:520px; }
       .cr-slot-left, .cr-slot-right { display:none; }
@@ -350,6 +361,17 @@
     .cr-acc-stats-bottom { display:grid; grid-template-columns:1fr 1fr; max-width:520px; margin:16px auto 0; border-top:1px solid #ECEEF2; padding-top:12px; }
     .cr-acc-stats-bottom .cr-acc-stat { padding:14px 16px 6px; }
     .cr-acc-stats-bottom .cr-acc-stat:first-child { border-right:1px solid #ECEEF2; }
+
+    .cr-acc-down-btn.is-open svg { transform:rotate(180deg); }
+    .cr-acc-all-wrap { display:none; margin-top:26px; padding-top:24px; border-top:1px solid #ECEEF2; animation:crSoftRise .42s cubic-bezier(.16,1,.3,1) both; }
+    .cr-acc-all-wrap.is-open { display:block; }
+    .cr-acc-all-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+    .cr-acc-all-head h3 { font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
+    .cr-acc-all-head span { font-size:12px; font-weight:600; color:#64748B; }
+    .cr-acc-all-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .cr-acc-all-grid .cr-acc-card { min-height:290px; }
+    @media (max-width:960px) { .cr-acc-all-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:640px) { .cr-acc-all-grid { grid-template-columns:1fr; } }
 
     @media (max-width:960px) {
       .cr-acc-top { grid-template-columns:1fr; min-height:auto; }
@@ -726,6 +748,99 @@
           </div>
         </div>
       </div>
+
+      <!-- Expandable All Remaining Positions Grid (Revealed on Down-Arrow Click) -->
+      <div class="cr-acc-all-wrap" id="accAllWrap" aria-hidden="true">
+        <div class="cr-acc-all-head">
+          <h3>All Open Positions (03 – 08)</h3>
+          <span>Click any role card to apply in 60 seconds</span>
+        </div>
+        <div class="cr-acc-all-grid">
+          <article class="cr-acc-card theme-blue" data-open-apply data-role="Industrial & Floors" tabindex="0" role="button">
+            <div class="cr-acc-card-top"><span class="cr-acc-badge">Full-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
+            <div class="cr-acc-preview">
+              <div class="cr-acc-prev-row"><span>Location</span><b>Wingfield &amp; North</b></div>
+              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>Day Shifts</b></div>
+              <div class="cr-acc-prev-row"><span>Pay Rate</span><b>Award + Super</b></div>
+            </div>
+            <div class="cr-acc-card-body">
+              <small>03 · WINGFIELD &amp; NORTHERN SUBURBS</small>
+              <h3>Industrial &amp; Floor Scrubber Operator</h3>
+              <p>Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.</p>
+            </div>
+          </article>
+
+          <article class="cr-acc-card theme-teal" data-open-apply data-role="School & Childcare" tabindex="0" role="button">
+            <div class="cr-acc-card-top"><span class="cr-acc-badge">Permanent PT</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
+            <div class="cr-acc-preview">
+              <div class="cr-acc-prev-row"><span>Location</span><b>Greater Adelaide</b></div>
+              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>3:30 PM – 7:30 PM</b></div>
+              <div class="cr-acc-prev-row"><span>Clearance</span><b>WWCC Required</b></div>
+            </div>
+            <div class="cr-acc-card-body">
+              <small>04 · GREATER ADELAIDE</small>
+              <h3>School &amp; Childcare Cleaner</h3>
+              <p>Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).</p>
+            </div>
+          </article>
+
+          <article class="cr-acc-card theme-purple" data-open-apply data-role="Aged Care & NDIS" tabindex="0" role="button">
+            <div class="cr-acc-card-top"><span class="cr-acc-badge">Casual / PT</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
+            <div class="cr-acc-preview">
+              <div class="cr-acc-prev-row"><span>Location</span><b>South &amp; East Suburbs</b></div>
+              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>7:30 AM – 1:30 PM</b></div>
+              <div class="cr-acc-prev-row"><span>Clearance</span><b>NDIS + Police Check</b></div>
+            </div>
+            <div class="cr-acc-card-body">
+              <small>05 · SOUTHERN &amp; EASTERN SUBURBS</small>
+              <h3>Aged Care &amp; NDIS Support Cleaner</h3>
+              <p>Respectful, resident-safe hygiene for aged care facilities and NDIS homes. Requires Police Check &amp; NDIS Worker Screening.</p>
+            </div>
+          </article>
+
+          <article class="cr-acc-card theme-mint" data-open-apply data-role="Retail & Hospitality" tabindex="0" role="button">
+            <div class="cr-acc-card-top"><span class="cr-acc-badge">Part-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
+            <div class="cr-acc-preview">
+              <div class="cr-acc-prev-row"><span>Location</span><b>CBD, Glenelg &amp; Marion</b></div>
+              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>Late Night / Early AM</b></div>
+              <div class="cr-acc-prev-row"><span>Pay Rate</span><b>Award + Penalty</b></div>
+            </div>
+            <div class="cr-acc-card-body">
+              <small>06 · ADELAIDE CBD, GLENELG &amp; MARION</small>
+              <h3>Retail &amp; Hospitality Night Cleaner</h3>
+              <p>High-traffic retail floors, glass frontages, kitchens, and amenities prepared spotless before morning opening.</p>
+            </div>
+          </article>
+
+          <article class="cr-acc-card theme-blue" data-open-apply data-role="Window & Pressure Wash" tabindex="0" role="button">
+            <div class="cr-acc-card-top"><span class="cr-acc-badge">Full-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
+            <div class="cr-acc-preview">
+              <div class="cr-acc-prev-row"><span>Location</span><b>Greater Adelaide &amp; Hills</b></div>
+              <div class="cr-acc-prev-row"><span>Shift Hours</span><b>Day Shifts (Mon–Fri)</b></div>
+              <div class="cr-acc-prev-row"><span>Required</span><b>Licence + White Card</b></div>
+            </div>
+            <div class="cr-acc-card-body">
+              <small>07 · GREATER ADELAIDE &amp; HILLS</small>
+              <h3>Window &amp; Pressure Wash Technician</h3>
+              <p>Pure-water pole window systems, exterior facade washing, carparks, and periodic detail work. Licence &amp; White Card required.</p>
+            </div>
+          </article>
+
+          <article class="cr-acc-card theme-teal" data-open-apply data-role="Site Supervisor" tabindex="0" role="button">
+            <div class="cr-acc-card-top"><span class="cr-acc-badge">Full-Time</span><span class="cr-acc-arrow" aria-hidden="true">↗</span></div>
+            <div class="cr-acc-preview">
+              <div class="cr-acc-prev-row"><span>Location</span><b>Adelaide Metro</b></div>
+              <div class="cr-acc-prev-row"><span>Roster</span><b>Flexible Full-Time</b></div>
+              <div class="cr-acc-prev-row"><span>Vehicle</span><b>Allowance Provided</b></div>
+            </div>
+            <div class="cr-acc-card-body">
+              <small>08 · ADELAIDE METRO</small>
+              <h3>Site Supervisor &amp; Quality Auditor</h3>
+              <p>Lead site crews, run WHS &amp; ISO 9001 quality audits, onboard new cleaners, and coordinate client walk-throughs.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="cr-bottom-grid" id="apply-form">
@@ -1057,56 +1172,24 @@
           openDrawer('');
         });
       });
-      /* Accord-Style Stepped Showcase — Click Down Arrow to Cycle Open Positions */
-      var accPairs = [
-        [
-          { num:'01', role:'Commercial Office', tag:'Part-Time', theme:'theme-purple', loc:'Adelaide CBD & Inner', shift:'5:30 PM – 9:30 PM', pay:'Award + Super', eyebrow:'01 · ADELAIDE CBD & INNER SUBURBS', title:'Commercial Office Cleaner', desc:'Daily upkeep of corporate offices, boardrooms, kitchens, and washrooms. Ideal for detail-oriented cleaners seeking steady evening hours.' },
-          { num:'02', role:'Medical & Dental', tag:'Casual / PT', theme:'theme-mint', loc:'North Adelaide & Norwood', shift:'After-Hours', pay:'Full Clinical Onboarding', eyebrow:'02 · NORTH ADELAIDE & NORWOOD', title:'Medical & Dental Suite Cleaner', desc:'Infection-control cleaning using colour-coded microfibre and hospital-grade disinfectants. Full clinical training provided.' }
-        ],
-        [
-          { num:'03', role:'Industrial & Floors', tag:'Full-Time', theme:'theme-blue', loc:'Wingfield & North', shift:'Day Shifts', pay:'Award + Super', eyebrow:'03 · WINGFIELD & NORTHERN SUBURBS', title:'Industrial & Floor Scrubber Operator', desc:'Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.' },
-          { num:'04', role:'School & Childcare', tag:'Permanent PT', theme:'theme-teal', loc:'Greater Adelaide', shift:'3:30 PM – 7:30 PM', pay:'WWCC Required', eyebrow:'04 · GREATER ADELAIDE', title:'School & Childcare Cleaner', desc:'Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).' }
-        ],
-        [
-          { num:'05', role:'Aged Care & NDIS', tag:'Casual / PT', theme:'theme-purple', loc:'South & East Suburbs', shift:'7:30 AM – 1:30 PM', pay:'NDIS + Police Check', eyebrow:'05 · SOUTHERN & EASTERN SUBURBS', title:'Aged Care & NDIS Support Cleaner', desc:'Respectful, resident-safe hygiene for aged care facilities and NDIS homes. Requires Police Check & NDIS Worker Screening.' },
-          { num:'06', role:'Retail & Hospitality', tag:'Part-Time', theme:'theme-mint', loc:'CBD, Glenelg & Marion', shift:'Late Night / Early AM', pay:'Award + Penalty', eyebrow:'06 · ADELAIDE CBD, GLENELG & MARION', title:'Retail & Hospitality Night Cleaner', desc:'High-traffic retail floors, glass frontages, kitchens, and amenities prepared spotless before morning opening.' }
-        ],
-        [
-          { num:'07', role:'Window & Pressure Wash', tag:'Full-Time', theme:'theme-blue', loc:'Greater Adelaide & Hills', shift:'Day Shifts (Mon–Fri)', pay:'Licence + White Card', eyebrow:'07 · GREATER ADELAIDE & HILLS', title:'Window & Pressure Wash Technician', desc:'Pure-water pole window systems, exterior facade washing, carparks, and periodic detail work. Licence & White Card required.' },
-          { num:'08', role:'Site Supervisor', tag:'Full-Time', theme:'theme-teal', loc:'Adelaide Metro', shift:'Flexible Full-Time', pay:'Vehicle Allowance', eyebrow:'08 · ADELAIDE METRO', title:'Site Supervisor & Quality Auditor', desc:'Lead site crews, run WHS & ISO 9001 quality audits, onboard new cleaners, and coordinate client walk-throughs.' }
-        ]
-      ];
-      var accIdx = 0;
+      /* Accord-Style Stepped Showcase — Click Down Arrow to Reveal All Positions Below */
+      var nextBtn = document.getElementById('accNextBtn');
+      var allWrap = document.getElementById('accAllWrap');
+      var counterEl = document.getElementById('accCounter');
       var cardL = document.getElementById('accCardLeft');
       var cardR = document.getElementById('accCardRight');
-      var nextBtn = document.getElementById('accNextBtn');
-      var counterEl = document.getElementById('accCounter');
 
-      function applyCardData(cardEl, prefix, data){
-        if(!cardEl) return;
-        cardEl.className = 'cr-acc-card ' + data.theme;
-        cardEl.setAttribute('data-role', data.role);
-        cardEl.setAttribute('aria-label', 'Apply for ' + data.title);
-        document.getElementById(prefix + 'Tag').textContent = data.tag;
-        document.getElementById(prefix + 'Loc').textContent = data.loc;
-        document.getElementById(prefix + 'Shift').textContent = data.shift;
-        document.getElementById(prefix + 'Pay').textContent = data.pay;
-        document.getElementById(prefix + 'Eyebrow').textContent = data.eyebrow;
-        document.getElementById(prefix + 'Title').textContent = data.title;
-        document.getElementById(prefix + 'Desc').textContent = data.desc;
-      }
-
-      if(nextBtn && cardL && cardR){
+      if(nextBtn && allWrap){
         nextBtn.addEventListener('click', function(){
-          accIdx = (accIdx + 1) % accPairs.length;
-          cardL.classList.add('is-swapping');
-          cardR.classList.add('is-swapping');
-          setTimeout(function(){
-            var pair = accPairs[accIdx];
-            applyCardData(cardL, 'accLeft', pair[0]);
-            applyCardData(cardR, 'accRight', pair[1]);
-            if(counterEl) counterEl.textContent = 'MORE ROLES · ' + (accIdx * 2 + 1) + '–' + (accIdx * 2 + 2) + ' OF 8';
-          }, 180);
+          var open = allWrap.classList.toggle('is-open');
+          nextBtn.classList.toggle('is-open', open);
+          allWrap.setAttribute('aria-hidden', open ? 'false' : 'true');
+          if(counterEl) counterEl.textContent = open ? 'SHOWING ALL 8 ROLES' : 'MORE ROLES · CLICK ↓';
+          if(open){
+            setTimeout(function(){
+              allWrap.scrollIntoView({ behavior:'smooth', block:'nearest' });
+            }, 60);
+          }
         });
       }
       [cardL, cardR].forEach(function(c){

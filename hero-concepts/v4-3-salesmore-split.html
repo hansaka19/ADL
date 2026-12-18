@@ -1175,10 +1175,10 @@
       .ts-dawn-wrap { padding:32px 20px; }
     }
 
-    /* 4. HOW IT WORKS — 3-Step Wavy Process */
+    /* 4. HOW IT WORKS — Exact Sine-Wave + Floating Hexagon Nodes Process Section (ADL Palette) */
     .av-how-wrap {
       margin-top:76px;
-      padding:clamp(40px, 5vw, 60px) clamp(24px, 4vw, 48px);
+      padding:clamp(44px, 5.5vw, 68px) clamp(20px, 4vw, 48px) clamp(40px, 5vw, 56px);
       border-radius:26px;
       background:#FFFFFF;
       border:1px solid rgba(50, 78, 144, 0.08);
@@ -1188,110 +1188,142 @@
     }
     .av-how-head {
       display:block;
-      margin-bottom:44px;
+      margin-bottom:24px;
     }
     .av-how-head h2 {
-      font-size:clamp(26px, 3vw, 36px);
-      font-weight:700;
-      letter-spacing:-.025em;
+      font-size:clamp(28px, 3.4vw, 42px);
+      font-weight:800;
+      letter-spacing:-.035em;
       color:var(--ink);
-      margin-bottom:10px;
+      line-height:1.08;
+      margin:0;
     }
-    .av-how-head p {
-      font-size:14px;
-      line-height:1.6;
-      color:#4B5563;
-      max-width:48ch;
-      margin:0 auto 22px;
-    }
-    .av-how-cta {
-      display:inline-flex;
-      align-items:center;
-      height:40px;
-      padding:0 22px;
-      border-radius:999px;
-      background:var(--navy);
-      color:#FFFFFF;
-      font-size:12.5px;
-      font-weight:600;
-      text-decoration:none;
-      box-shadow:0 8px 20px rgba(50, 78, 144, 0.22);
-      transition:transform .2s, background .2s;
-    }
-    .av-how-cta:hover { background:var(--ink); transform:translateY(-2px); }
+    .av-how-head h2 .av-dot { color:var(--sky); }
+
     .av-wave-stage {
       position:relative;
-      max-width:1040px;
-      margin:0 auto;
-      padding:20px 0 10px;
+      width:100%;
+      max-width:1060px;
+      height:360px;
+      margin:12px auto 0;
     }
     .av-wave-svg {
       position:absolute;
-      left:0;
-      right:0;
-      top:12px;
+      inset:0;
       width:100%;
-      height:70px;
+      height:100%;
       pointer-events:none;
-      z-index:0;
-    }
-    .av-process-grid {
-      position:relative;
       z-index:1;
-      display:grid;
-      grid-template-columns:repeat(3, minmax(0, 1fr));
-      gap:28px;
-      text-align:left;
-      background:transparent;
-      border:0;
-      box-shadow:none;
-      padding:0;
+      overflow:visible;
     }
-    .av-process-grid::before { display:none; }
-    .av-step-card {
-      position:relative;
-      padding:12px 8px;
+    .av-wave-svg .av-wave-shadow {
+      fill:none;
+      stroke:rgba(20, 34, 68, 0.09);
+      stroke-width:6;
+      stroke-linecap:round;
+      filter:blur(7px);
     }
-    .av-step-card:nth-child(2) { margin-top:28px; }
-    .av-step-bg-num {
+    .av-wave-svg .av-wave-line {
+      fill:none;
+      stroke:url(#adlProcGrad);
+      stroke-width:2.8;
+      stroke-linecap:round;
+      stroke-dasharray:1400;
+      stroke-dashoffset:1400;
+      transition:stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1) .2s;
+    }
+    .av-how-wrap.is-in .av-wave-svg .av-wave-line { stroke-dashoffset:0; }
+
+    /* 3 Floating White Rounded-Hexagon Icon Nodes Sitting Directly on the Curve */
+    .av-hex-node {
       position:absolute;
-      top:-10px;
-      right:16px;
-      font-size:84px;
-      font-weight:800;
-      line-height:1;
-      color:rgba(20, 34, 68, 0.05);
-      pointer-events:none;
-      user-select:none;
-    }
-    .av-step-ico {
-      width:46px;
-      height:46px;
-      border-radius:12px;
-      background:#FFFFFF;
-      border:1px solid #E5E7EB;
-      box-shadow:0 10px 24px rgba(50, 78, 144, 0.12);
-      color:var(--navy);
+      z-index:3;
+      width:66px;
+      height:72px;
+      transform:translate(-50%, -50%);
       display:grid;
       place-items:center;
-      margin-bottom:20px;
+      filter:drop-shadow(0 16px 26px rgba(83, 162, 199, 0.34)) drop-shadow(0 4px 10px rgba(20, 34, 68, 0.08));
+      transition:transform .34s cubic-bezier(.34,1.56,.64,1), filter .3s ease;
     }
-    .av-step-ico svg { width:20px; height:20px; }
-    .av-step-card h3 {
-      font-size:16px;
+    .av-hex-node:hover {
+      transform:translate(-50%, -58%) scale(1.08);
+      filter:drop-shadow(0 20px 32px rgba(50, 78, 144, 0.36));
+    }
+    .av-hex-node .av-hex-bg {
+      position:absolute; inset:0; width:100%; height:100%;
+    }
+    .av-hex-node .av-hex-ico {
+      position:relative; z-index:1;
+      width:24px; height:24px; color:var(--navy);
+    }
+    .av-hex-1 { left:16.5%; top:75.5%; }
+    .av-hex-2 { left:51.5%; top:23.5%; }
+    .av-hex-3 { left:84.5%; top:39.5%; }
+
+    /* 3 Asymmetric Text Blocks with Giant Faded Watermark Numbers */
+    .av-proc-item {
+      position:absolute;
+      z-index:2;
+      width:255px;
+      text-align:left;
+    }
+    .av-proc-num {
+      position:absolute;
+      font-size:92px;
+      font-weight:700;
+      line-height:0.85;
+      color:rgba(20, 34, 68, 0.085);
+      pointer-events:none;
+      user-select:none;
+      z-index:0;
+    }
+    .av-proc-item h3 {
+      position:relative; z-index:1;
+      font-size:17px;
       font-weight:700;
       color:var(--ink);
-      margin-bottom:8px;
+      letter-spacing:-.02em;
+      margin-bottom:7px;
     }
-    .av-step-card p {
-      font-size:13px;
-      line-height:1.6;
-      color:#4B5563;
+    .av-proc-item p {
+      position:relative; z-index:1;
+      font-size:12.5px;
+      line-height:1.58;
+      color:#64748B;
+      margin:0;
     }
-    @media (max-width:860px) {
+    .av-proc-1 { left:4%; top:18%; }
+    .av-proc-1 .av-proc-num { right:26px; top:-32px; }
+    .av-proc-2 { left:36.5%; top:58%; }
+    .av-proc-2 .av-proc-num { right:14px; top:-36px; }
+    .av-proc-3 { left:69.5%; top:58%; }
+    .av-proc-3 .av-proc-num { right:6px; top:-36px; }
+
+    @media (max-width:900px) {
+      .av-wave-stage {
+        height:auto;
+        display:flex;
+        flex-direction:column;
+        gap:24px;
+        margin-top:24px;
+      }
       .av-wave-svg { display:none; }
-      .av-process-grid { grid-template-columns:1fr; }
-      .av-step-card:nth-child(2) { margin-top:0; }
+      .av-hex-node { display:none; }
+      .av-proc-item {
+        position:relative;
+        left:auto; top:auto;
+        width:100%;
+        padding:20px 20px 20px 22px;
+        border-radius:18px;
+        background:#F7F9FC;
+        border:1px solid rgba(50, 78, 144, 0.10);
+      }
+      .av-proc-1 .av-proc-num,
+      .av-proc-2 .av-proc-num,
+      .av-proc-3 .av-proc-num {
+        right:16px; top:10px; font-size:64px;
+      }
     }
 
     /* Closing Conversion Card — Bindplane-inspired Clean White + Subtle Grid */
@@ -1988,7 +2020,7 @@
       will-change:opacity, transform, filter;
     }
     .bp-reveal[data-anim="curtain"] {
-      clip-path:inset(0 0 100% 0);
+      clip-path:inset(0 0 96% 0);
       transform:translateY(32px);
       filter:none;
       transition:opacity .76s cubic-bezier(.16,1,.3,1), clip-path .84s cubic-bezier(.16,1,.3,1), transform .84s cubic-bezier(.16,1,.3,1);
@@ -2740,38 +2772,55 @@
         </div>
       </div>
 
-      <!-- 4. HOW IT WORKS (3-Step Wavy Process) -->
+      <!-- 4. HOW IT WORKS (Exact Sine-Wave + Floating Hexagon Nodes Process Section) -->
       <div class="av-how-wrap bp-reveal" aria-labelledby="howHeading">
         <div class="av-how-head">
-          <h2 id="howHeading">Our simple 3-step process</h2>
-          <p>No complicated process, no surprises. Here is exactly what happens when you request a scope.</p>
-          <a class="av-how-cta" href="../quote.html">Get a 24h Scope</a>
+          <h2 id="howHeading">Our simple process<span class="av-dot">.</span></h2>
         </div>
 
         <div class="av-wave-stage">
-          <svg class="av-wave-svg" viewBox="0 0 1000 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 75 C 190 120, 310 15, 500 35 C 690 55, 780 115, 980 45" stroke="rgba(83,162,199,0.45)" stroke-width="2.5" stroke-linecap="round"/>
+          <svg class="av-wave-svg" viewBox="0 0 1060 360" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="adlProcGrad" x1="0" y1="0" x2="1060" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#324E90"/>
+                <stop offset="50%" stop-color="#53A2C7"/>
+                <stop offset="100%" stop-color="#324E90"/>
+              </linearGradient>
+            </defs>
+            <path class="av-wave-shadow" d="M 30 245 C 125 278, 225 285, 315 262 C 425 234, 465 88, 546 84 C 635 80, 685 215, 765 215 C 835 215, 865 142, 896 142 C 940 142, 975 112, 1028 134" transform="translate(0, 14)"/>
+            <path class="av-wave-line" d="M 30 245 C 125 278, 225 285, 315 262 C 425 234, 465 88, 546 84 C 635 80, 685 215, 765 215 C 835 215, 865 142, 896 142 C 940 142, 975 112, 1028 134"/>
           </svg>
-          <div class="av-process-grid">
-            <article class="av-step-card">
-              <span class="av-step-bg-num" aria-hidden="true">1</span>
-              <span class="av-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h6M9 10h6M9 14h4"/></svg></span>
-              <h3>Set your site rules</h3>
-              <p>Share your facility type, operating hours, and compliance needs in under a minute.</p>
-            </article>
-            <article class="av-step-card">
-              <span class="av-step-bg-num" aria-hidden="true">2</span>
-              <span class="av-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <h3>24h tailored scope</h3>
-              <p>Receive a clear written scope, WHS &amp; SWMS pack, and $20M public liability certificate.</p>
-            </article>
-            <article class="av-step-card">
-              <span class="av-step-bg-num" aria-hidden="true">3</span>
-              <span class="av-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <h3>Police-cleared crew &amp; audits</h3>
-              <p>Uniformed Adelaide cleaners onboarded to your checklist with ongoing supervisor audits.</p>
-            </article>
+
+          <!-- Floating White Rounded-Hexagon Icon Nodes on the Curve -->
+          <div class="av-hex-node av-hex-1" aria-hidden="true">
+            <svg class="av-hex-bg" viewBox="0 0 66 72" fill="none"><path d="M27.5 3.2C30.9 1.2 35.1 1.2 38.5 3.2L58.5 14.7C61.9 16.7 64 20.3 64 24.2V47.3C64 51.2 61.9 54.8 58.5 56.8L38.5 68.3C35.1 70.3 30.9 70.3 27.5 68.3L7.5 56.8C4.1 54.8 2 51.2 2 47.3V24.2C2 20.3 4.1 16.7 7.5 14.7L27.5 3.2Z" fill="#FFFFFF"/></svg>
+            <svg class="av-hex-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v18h2v-7h12l-2.2-4.5L19 5H7V3H5z"/></svg>
           </div>
+          <div class="av-hex-node av-hex-2" aria-hidden="true">
+            <svg class="av-hex-bg" viewBox="0 0 66 72" fill="none"><path d="M27.5 3.2C30.9 1.2 35.1 1.2 38.5 3.2L58.5 14.7C61.9 16.7 64 20.3 64 24.2V47.3C64 51.2 61.9 54.8 58.5 56.8L38.5 68.3C35.1 70.3 30.9 70.3 27.5 68.3L7.5 56.8C4.1 54.8 2 51.2 2 47.3V24.2C2 20.3 4.1 16.7 7.5 14.7L27.5 3.2Z" fill="#FFFFFF"/></svg>
+            <svg class="av-hex-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z"/></svg>
+          </div>
+          <div class="av-hex-node av-hex-3" aria-hidden="true">
+            <svg class="av-hex-bg" viewBox="0 0 66 72" fill="none"><path d="M27.5 3.2C30.9 1.2 35.1 1.2 38.5 3.2L58.5 14.7C61.9 16.7 64 20.3 64 24.2V47.3C64 51.2 61.9 54.8 58.5 56.8L38.5 68.3C35.1 70.3 30.9 70.3 27.5 68.3L7.5 56.8C4.1 54.8 2 51.2 2 47.3V24.2C2 20.3 4.1 16.7 7.5 14.7L27.5 3.2Z" fill="#FFFFFF"/></svg>
+            <svg class="av-hex-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          </div>
+
+          <!-- 3 Asymmetric Step Text Blocks with Giant Faded Watermark Numbers -->
+          <article class="av-proc-item av-proc-1">
+            <span class="av-proc-num" aria-hidden="true">1</span>
+            <h3>Set your site rules</h3>
+            <p>Share your facility type, operating hours, and compliance needs in under a minute.</p>
+          </article>
+          <article class="av-proc-item av-proc-2">
+            <span class="av-proc-num" aria-hidden="true">2</span>
+            <h3>24h tailored scope</h3>
+            <p>Receive a clear written scope, WHS &amp; SWMS pack, and $20M public liability certificate.</p>
+          </article>
+          <article class="av-proc-item av-proc-3">
+            <span class="av-proc-num" aria-hidden="true">3</span>
+            <h3>Police-cleared crew</h3>
+            <p>Uniformed Adelaide cleaners onboarded to your checklist with ongoing supervisor audits.</p>
+          </article>
         </div>
       </div>
 
@@ -3065,7 +3114,7 @@
               io.unobserve(e.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
         els.forEach(function(el){
           el.classList.add('bp-reveal');
           io.observe(el);

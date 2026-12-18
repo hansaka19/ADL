@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" href="./adl-logo-transparent.png">
+  <title>Careers — ADL Facility Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#FBFDD8; --lime:#CFD661; --sky:#53A2C7; --navy:#324E90; --ink:#142244; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Poppins",sans-serif; background:#F7F9FC; color:var(--ink); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+    /* Shared Supaste-style Top Notch Navbar */
+    header.top-center { position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:center; padding:0 24px; pointer-events:none; }
+    header.top-center #v3Dock { pointer-events:auto; position:relative; width:max-content; max-width:calc(100vw - 48px); height:52px; min-height:52px; padding:0 12px; border:1px solid rgba(50,78,144,.12); border-top:0; border-radius:0 0 22px 22px; background:#F7F9FC; color:var(--ink); box-shadow:0 10px 28px rgba(20,34,68,.10); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    header.top-center #v3Dock::before,
+    header.top-center #v3Dock::after { content:""; position:absolute; top:0; width:18px; height:18px; pointer-events:none; }
+    header.top-center #v3Dock::before { left:-18px; background:radial-gradient(circle at 0 100%, transparent 18px, #F7F9FC 18.5px); }
+    header.top-center #v3Dock::after { right:-18px; background:radial-gradient(circle at 100% 100%, transparent 18px, #F7F9FC 18.5px); }
+    .pd-logo { width:30px; height:30px; border-radius:50%; background:#FFF; display:grid; place-items:center; padding:3px; flex:none; }
+    .pd-logo img { width:100%; height:100%; object-fit:contain; }
+    .pd-brand { margin-left:6px; color:var(--ink); font-size:14px; font-weight:600; letter-spacing:-.02em; white-space:nowrap; }
+    .adl-nav-links { display:flex; align-items:center; gap:clamp(4px,.6vw,10px); margin:0 8px 0 12px; }
+    .pd-link { display:inline-flex; align-items:center; height:32px; padding:0 10px; border-radius:999px; color:rgba(20,34,68,.78); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; transition:color .2s, background .2s, box-shadow .2s; }
+    .pd-link:hover, .pd-link:focus-visible { color:var(--ink); background:rgba(207,214,97,.32); box-shadow:inset 0 0 0 1px rgba(50,78,144,.12); }
+    .pd-link.on { color:#fff; background:var(--navy); box-shadow:0 4px 12px rgba(50,78,144,.22); }
+    .pd-cta { display:inline-flex; align-items:center; flex:none; height:34px; margin-left:6px; padding:0 0 0 4px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#fff; text-decoration:none; font-size:11px; font-weight:700; overflow:hidden; box-shadow:0 4px 12px rgba(20,34,68,.18); transition:transform .24s; }
+    .pd-cta:hover { transform:translateY(-2px); }
+    .pd-cta-badge { width:26px; height:26px; border-radius:50%; background:linear-gradient(180deg,#fff 0%,#eef4fa 100%); color:var(--navy); display:grid; place-items:center; flex:none; }
+    .pd-cta-badge svg { width:12px; height:12px; }
+    .pd-cta-text { padding:0 9px 0 8px; white-space:nowrap; }
+    .chev-mini { display:grid; place-items:center; height:100%; width:32px; padding-left:4px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); font-size:12px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); }
+    .pd-menu-toggle { display:none; margin-left:auto; width:36px; height:36px; border:1px solid rgba(50,78,144,.18); border-radius:10px; background:#fff; cursor:pointer; place-content:center; gap:5px; }
+    .pd-menu-toggle span { display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; }
+    @media (max-width:900px) {
+      header.top-center { padding:0 12px; }
+      header.top-center #v3Dock { width:100%; max-width:100%; }
+      header.top-center #v3Dock::before, header.top-center #v3Dock::after { display:none; }
+      .pd-menu-toggle { display:grid; }
+      .adl-nav-links { display:none; }
+      #v3Dock.is-open { height:auto; flex-wrap:wrap; padding:10px 14px 16px; }
+      #v3Dock.is-open .adl-nav-links { display:flex; flex-direction:column; width:100%; margin:10px 0 0; align-items:flex-start; }
+      #v3Dock.is-open .pd-link { width:100%; }
+    }
+
+    /* Careers Page */
+    .cr-wrap { max-width:1200px; margin:0 auto; padding:104px clamp(20px,5vw,48px) 48px; }
+    .cr-hero { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:26px; padding:clamp(28px,4.5vw,48px); box-shadow:0 16px 44px rgba(20,34,68,.06); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:28px; }
+    .cr-pill { display:inline-block; padding:4px 12px; border-radius:999px; border:1px solid #D1D5DB; font-size:11px; font-weight:600; color:var(--ink); margin-bottom:12px; }
+    .cr-hero h1 { font-size:clamp(30px,4vw,46px); font-weight:700; letter-spacing:-.025em; line-height:1.12; color:var(--ink); margin-bottom:12px; max-width:18ch; }
+    .cr-hero p { font-size:14.5px; color:#4B5563; max-width:54ch; line-height:1.65; margin-bottom:20px; }
+    .cr-perks { display:flex; flex-wrap:wrap; gap:8px; }
+    .cr-perk { padding:7px 14px; border-radius:999px; background:#F7F9FC; border:1px solid #E5E7EB; font-size:12px; font-weight:600; color:var(--ink); }
+    .cr-apply-cta { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 24px; border-radius:999px; background:var(--navy); color:#FFFFFF; text-decoration:none; font-size:13px; font-weight:700; transition:transform .2s, background .2s; }
+    .cr-apply-cta:hover { transform:translateY(-2px); background:var(--ink); }
+
+    .cr-sec-head { margin:52px 0 22px; }
+    .cr-sec-head h2 { font-size:clamp(24px,3vw,32px); font-weight:700; color:var(--ink); margin-bottom:6px; }
+    .cr-sec-head p { font-size:14px; color:#4B5563; }
+
+    .cr-why-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .cr-why-card { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:20px; padding:22px; box-shadow:0 8px 24px rgba(20,34,68,.04); }
+    .cr-why-card small { display:block; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin-bottom:8px; }
+    .cr-why-card h3 { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+    .cr-why-card p { font-size:13px; line-height:1.55; color:#4B5563; }
+
+    .cr-roles-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .cr-role { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:22px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; transition:border-color .2s, transform .2s; }
+    .cr-role:hover { border-color:var(--sky); transform:translateY(-3px); }
+    .cr-role-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .cr-role-tag { padding:4px 10px; border-radius:999px; background:#EEF4FA; color:var(--navy); font-size:11px; font-weight:700; white-space:nowrap; }
+    .cr-role h3 { font-size:18px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+    .cr-role-meta { font-size:12px; color:#6B7280; margin-bottom:8px; }
+    .cr-role p { font-size:13.5px; line-height:1.6; color:#4B5563; }
+    .cr-role-btn { align-self:flex-start; font-size:12.5px; font-weight:700; color:var(--navy); text-decoration:none; }
+
+    .cr-bottom-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:24px; margin-top:52px; align-items:start; }
+    .cr-req-box, .cr-form-box { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:24px; padding:28px; box-shadow:0 12px 32px rgba(20,34,68,.05); }
+    .cr-req-box h3, .cr-form-box h3 { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:12px; }
+    .cr-req-list { list-style:none; display:flex; flex-direction:column; gap:12px; font-size:13.5px; color:#4B5563; }
+    .cr-req-list li { display:flex; align-items:flex-start; gap:10px; line-height:1.5; }
+    .cr-req-list li::before { content:"✓"; color:#22C55E; font-weight:800; flex:none; }
+
+    .cr-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .cr-field { display:flex; flex-direction:column; gap:6px; }
+    .cr-field.full { grid-column:1 / -1; }
+    .cr-field label { font-size:12px; font-weight:600; color:var(--ink); }
+    .cr-field input, .cr-field select, .cr-field textarea { width:100%; padding:10px 14px; border-radius:12px; border:1px solid #D1D5DB; background:#F7F9FC; font-family:inherit; font-size:13px; color:var(--ink); outline:none; }
+    .cr-field input:focus, .cr-field select:focus, .cr-field textarea:focus { border-color:var(--navy); background:#FFFFFF; }
+    .cr-submit { grid-column:1 / -1; height:44px; border:0; border-radius:999px; background:var(--navy); color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; transition:background .2s; }
+    .cr-submit:hover { background:var(--ink); }
+    .cr-msg { grid-column:1 / -1; display:none; padding:12px 16px; border-radius:12px; background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; font-size:13px; font-weight:600; }
+
+    @media (max-width:900px) {
+      .cr-why-grid, .cr-roles-grid, .cr-bottom-grid, .cr-form { grid-template-columns:1fr; }
+    }
+
+    /* Shared Light-Mode SaaS Footer */
+    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
+    .av-footer-inner { width:100%; max-width:1200px; margin:0 auto; }
+    .av-footer-grid { display:grid; grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr; gap:32px; padding-bottom:40px; border-bottom:1px solid rgba(50,78,144,.12); }
+    .av-footer-brand strong { display:block; font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+    .av-footer-brand p { font-size:13px; line-height:1.6; color:#4B5563; max-width:30ch; margin-bottom:16px; }
+    .av-footer-badges-col { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+    .av-footer-chip { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:10px; background:#FFFFFF; border:1px solid #E5E7EB; font-size:11.5px; font-weight:600; color:var(--ink); }
+    .av-footer-dot { width:7px; height:7px; border-radius:50%; background:#22C55E; }
+    .av-footer-col h5 { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin-bottom:14px; }
+    .av-footer-col a { display:block; font-size:13px; color:#4B5563; text-decoration:none; padding:4px 0; }
+    .av-footer-col a:hover { color:var(--navy); }
+    .av-footer-form { display:flex; align-items:center; gap:8px; margin-top:8px; }
+    .av-footer-input { flex:1; height:40px; padding:0 14px; border-radius:10px; border:1px solid #D1D5DB; background:#FFFFFF; color:var(--ink); font-family:inherit; font-size:12.5px; outline:none; }
+    .av-footer-submit { width:40px; height:40px; border-radius:10px; border:0; background:var(--navy); color:#FFFFFF; font-size:15px; cursor:pointer; flex:none; }
+    .av-footer-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:20px; font-size:12px; color:#4B5563; }
+    .av-footer-bottom a { color:#4B5563; text-decoration:none; }
+    @media (max-width:900px) { .av-footer-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top-center">
+    <nav class="pill-dock" id="v3Dock" aria-label="Primary">
+      <a class="pd-logo" href="hero-concepts/v4-3-salesmore-split.html"><img src="./adl-logo-transparent.png" alt="ADL"></a>
+      <span class="pd-brand">ADL Facility</span>
+      <button class="pd-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="adl-nav-links">
+        <a class="pd-link" href="hero-concepts/v4-3-salesmore-split.html">Home</a>
+        <a class="pd-link" href="services.html">Services</a>
+        <a class="pd-link" href="industries.html">Industries</a>
+        <a class="pd-link" href="our-work.html">Our Work</a>
+        <a class="pd-link" href="safety.html">Safety</a>
+        <a class="pd-link on" href="careers.html">Careers</a>
+        <a class="pd-link" href="contact.html">Contact</a>
+        <a class="pd-cta" href="quote.html" aria-label="Get a Quote">
+          <span class="pd-cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="pd-cta-text">Get a Quote</span>
+          <span class="chev-mini" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cr-wrap">
+    <section class="cr-hero">
+      <div>
+        <span class="cr-pill">Careers in Adelaide &amp; SA</span>
+        <h1>Join Adelaide’s Most Trusted Cleaning Team.</h1>
+        <p>We hire reliable, detail-focused cleaners and floor-care specialists across Greater Adelaide. Enjoy consistent rosters, Cleaning Services Award pay rates, paid WHS training, and supportive local supervisors.</p>
+        <div class="cr-perks">
+          <span class="cr-perk">Award-Rate Pay + Super</span>
+          <span class="cr-perk">Flexible Evening &amp; Day Shifts</span>
+          <span class="cr-perk">Paid WHS Induction</span>
+          <span class="cr-perk">All Equipment Supplied</span>
+        </div>
+      </div>
+      <a class="cr-apply-cta" href="#apply-form">Apply Now →</a>
+    </section>
+
+    <div class="cr-sec-head">
+      <h2>Why Work With ADL</h2>
+      <p>We look after our crews so they can take pride in every site.</p>
+    </div>
+    <section class="cr-why-grid">
+      <article class="cr-why-card">
+        <small>01 · Pay</small>
+        <h3>Award Rates &amp; Super</h3>
+        <p>On-time fortnightly pay under the Cleaning Services Award with penalty rates and superannuation.</p>
+      </article>
+      <article class="cr-why-card">
+        <small>02 · Rosters</small>
+        <h3>Consistent Local Sites</h3>
+        <p>Work at regular sites near your suburb—no last-minute guesswork or constant site hopping.</p>
+      </article>
+      <article class="cr-why-card">
+        <small>03 · Gear</small>
+        <h3>Full Kit &amp; Uniforms</h3>
+        <p>We supply colour-coded microfibre, TGA-grade chemicals, PPE, and ADL uniforms.</p>
+      </article>
+      <article class="cr-why-card">
+        <small>04 · Support</small>
+        <h3>Local Supervisors</h3>
+        <p>Direct support from Adelaide operations managers who back you up on every shift.</p>
+      </article>
+    </section>
+
+    <div class="cr-sec-head">
+      <h2>Open Positions</h2>
+      <p>Current opportunities across Adelaide CBD, North, South, and Regional SA.</p>
+    </div>
+    <section class="cr-roles-grid">
+      <article class="cr-role">
+        <div>
+          <div class="cr-role-top">
+            <div>
+              <h3>Commercial Office Cleaner</h3>
+              <div class="cr-role-meta">Adelaide CBD &amp; Inner Suburbs · Evening Shifts (5:30 PM – 9:30 PM)</div>
+            </div>
+            <span class="cr-role-tag">Part-Time</span>
+          </div>
+          <p>Daily upkeep of corporate offices, boardrooms, kitchens, and washrooms. Ideal for detail-oriented cleaners seeking steady evening hours.</p>
+        </div>
+        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+      </article>
+
+      <article class="cr-role">
+        <div>
+          <div class="cr-role-top">
+            <div>
+              <h3>Medical &amp; Dental Suite Cleaner</h3>
+              <div class="cr-role-meta">North Adelaide &amp; Norwood · After-Hours</div>
+            </div>
+            <span class="cr-role-tag">Casual / PT</span>
+          </div>
+          <p>Infection-control cleaning using colour-coded microfibre and hospital-grade disinfectants. Full clinical training provided.</p>
+        </div>
+        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+      </article>
+
+      <article class="cr-role">
+        <div>
+          <div class="cr-role-top">
+            <div>
+              <h3>Industrial &amp; Floor Scrubber Operator</h3>
+              <div class="cr-role-meta">Wingfield &amp; Northern Suburbs · Day Shifts</div>
+            </div>
+            <span class="cr-role-tag">Full-Time</span>
+          </div>
+          <p>Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.</p>
+        </div>
+        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+      </article>
+
+      <article class="cr-role">
+        <div>
+          <div class="cr-role-top">
+            <div>
+              <h3>School &amp; Childcare Cleaner</h3>
+              <div class="cr-role-meta">Greater Adelaide · Afternoon Shifts (3:30 PM – 7:30 PM)</div>
+            </div>
+            <span class="cr-role-tag">Permanent PT</span>
+          </div>
+          <p>Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).</p>
+        </div>
+        <a class="cr-role-btn" href="#apply-form">Apply for this role →</a>
+      </article>
+    </section>
+
+    <section class="cr-bottom-grid" id="apply-form">
+      <div class="cr-req-box">
+        <h3>What You Need to Apply</h3>
+        <ul class="cr-req-list">
+          <li>Current National Police Clearance (or willing to obtain)</li>
+          <li>Australian working rights (Citizen, PR, or valid visa)</li>
+          <li>Working With Children Check (WWCC) for school &amp; childcare roles</li>
+          <li>Reliable transport and driver’s licence (preferred)</li>
+          <li>Commitment to WHS, punctuality, and pride in your work</li>
+        </ul>
+      </div>
+
+      <div class="cr-form-box">
+        <h3>Quick Application</h3>
+        <form class="cr-form" id="careersForm">
+          <div class="cr-field">
+            <label for="cName">Full Name</label>
+            <input id="cName" type="text" placeholder="e.g. Sarah Jenkins" required>
+          </div>
+          <div class="cr-field">
+            <label for="cPhone">Phone Number</label>
+            <input id="cPhone" type="tel" placeholder="04XX XXX XXX" required>
+          </div>
+          <div class="cr-field">
+            <label for="cEmail">Email Address</label>
+            <input id="cEmail" type="email" placeholder="you@example.com.au" required>
+          </div>
+          <div class="cr-field">
+            <label for="cSuburb">Suburb (Adelaide / SA)</label>
+            <input id="cSuburb" type="text" placeholder="e.g. Norwood" required>
+          </div>
+          <div class="cr-field">
+            <label for="cRole">Preferred Role</label>
+            <select id="cRole">
+              <option>Commercial Office Cleaner</option>
+              <option>Medical &amp; Dental Suite Cleaner</option>
+              <option>Industrial &amp; Floor Scrubber Operator</option>
+              <option>School &amp; Childcare Cleaner</option>
+            </select>
+          </div>
+          <div class="cr-field">
+            <label for="cCheck">Police Clearance / WWCC</label>
+            <select id="cCheck">
+              <option>Have both Police Clearance &amp; WWCC</option>
+              <option>Have Police Clearance only</option>
+              <option>Willing to obtain before starting</option>
+            </select>
+          </div>
+          <div class="cr-field full">
+            <label for="cNotes">Availability &amp; Experience</label>
+            <textarea id="cNotes" rows="3" placeholder="Tell us your preferred days/hours and any cleaning experience..."></textarea>
+          </div>
+          <button class="cr-submit" type="submit">Submit Application →</button>
+          <div class="cr-msg" id="careersMsg">Thank you! Your application has been received. Our Adelaide operations team will contact you within 2 business days.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="av-footer">
+    <div class="av-footer-inner">
+      <div class="av-footer-grid">
+        <div class="av-footer-brand">
+          <strong>ADL Facility Services</strong>
+          <p>Commercial, medical, and industrial cleaning across Adelaide &amp; Regional South Australia.</p>
+          <div class="av-footer-badges-col">
+            <span class="av-footer-chip">★ 100% Police-Cleared Crews</span>
+            <span class="av-footer-chip"><span class="av-footer-dot"></span> 24h Scope Turnaround Active</span>
+          </div>
+        </div>
+        <div class="av-footer-col">
+          <h5>Services</h5>
+          <a href="services.html">Infection Control</a>
+          <a href="services.html">Commercial Office</a>
+          <a href="services.html">Periodic Services</a>
+          <a href="services.html">Industrial &amp; Handover</a>
+        </div>
+        <div class="av-footer-col">
+          <h5>Company</h5>
+          <a href="industries.html">Industries</a>
+          <a href="our-work.html">Our Work</a>
+          <a href="safety.html">Safety &amp; WHS</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="av-footer-col">
+          <h5>Request a 24h Scope</h5>
+          <p style="font-size:12.5px;color:#4B5563;line-height:1.5;margin-bottom:10px;">Enter your email and we will send a tailored site scope.</p>
+          <form class="av-footer-form" action="quote.html" method="get">
+            <input class="av-footer-input" type="email" placeholder="you@company.com.au" aria-label="Email address">
+            <button class="av-footer-submit" type="submit" aria-label="Request scope">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="av-footer-bottom" style="padding-bottom:24px;border-bottom:1px solid rgba(50,78,144,0.10);">
+        <span>© 2026 ADL Facility Services. All rights reserved.</span>
+        <div style="display:flex;gap:18px;">
+          <a href="contact.html">Terms &amp; Scope</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 12px;">
+        <span class="av-footer-chip">ISO 9001 Quality</span>
+        <span class="av-footer-chip">WHS &amp; SWMS Certified</span>
+        <span class="av-footer-chip">$20M Public Liability</span>
+        <span class="av-footer-chip">100% Police-Cleared</span>
+        <span class="av-footer-chip">SA Owned &amp; Operated</span>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:clamp(54px,11vw,144px);font-weight:800;letter-spacing:-.04em;line-height:0.86;color:rgba(20,34,68,0.06);user-select:none;margin-top:12px;" aria-hidden="true">adl facility</div>
+  </footer>
+
+  <script>
+    (function(){
+      var dock = document.getElementById('v3Dock');
+      var btn = dock && dock.querySelector('.pd-menu-toggle');
+      if(btn) btn.addEventListener('click', function(){
+        var open = dock.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open);
+      });
+      var form = document.getElementById('careersForm');
+      var msg = document.getElementById('careersMsg');
+      if(form && msg) form.addEventListener('submit', function(e){
+        e.preventDefault();
+        msg.style.display = 'block';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

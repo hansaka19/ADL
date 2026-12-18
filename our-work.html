@@ -121,110 +121,115 @@
     .ow-gal-grid {
       display:grid;
       grid-template-columns:repeat(3, minmax(0, 1fr));
-      gap:20px;
+      gap:22px;
     }
     .ow-gal-card {
       position:relative;
-      background:#FFFFFF;
-      border:1px solid #E5E7EB;
-      border-radius:22px;
-      padding:8px;
-      box-shadow:0 10px 28px rgba(20,34,68,.05);
+      border-radius:28px;
+      overflow:hidden;
+      background:#0F172A;
+      border:0;
+      padding:0;
+      min-height:420px;
+      box-shadow:0 20px 44px rgba(15,23,42,.14), 0 4px 12px rgba(15,23,42,.08);
       cursor:pointer;
       text-align:left;
       font-family:inherit;
       display:flex;
       flex-direction:column;
+      justify-content:flex-end;
       width:100%;
       opacity:0;
       transform:translateY(18px) scale(.985);
-      transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, border-color .28s ease;
+      transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
     }
     .ow-gal-card.is-vis {
       opacity:1;
       transform:translateY(0) scale(1);
     }
     .ow-gal-card.is-hidden { display:none; }
-    .ow-gal-card.is-featured { grid-column:span 2; }
     .ow-gal-card:hover {
-      transform:translateY(-5px);
-      border-color:rgba(83,162,199,.55);
-      box-shadow:0 20px 44px rgba(20,34,68,.11);
+      transform:translateY(-6px);
+      box-shadow:0 28px 58px rgba(15,23,42,.22), 0 8px 18px rgba(15,23,42,.10);
     }
     .ow-gal-media {
-      position:relative;
-      border-radius:16px;
+      position:absolute;
+      inset:0;
+      z-index:0;
       overflow:hidden;
-      background:#EEF4FA;
-      aspect-ratio:4 / 3;
-      width:100%;
     }
-    .ow-gal-card.is-featured .ow-gal-media { aspect-ratio:16 / 9; }
     .ow-gal-media img {
       width:100%; height:100%; object-fit:cover; display:block;
-      transition:transform .55s cubic-bezier(.22,1,.36,1);
+      transition:transform .6s cubic-bezier(.22,1,.36,1);
     }
     .ow-gal-card:hover .ow-gal-media img { transform:scale(1.06); }
-    .ow-gal-media::after {
-      content:""; position:absolute; inset:0;
-      background:linear-gradient(120deg, transparent 36%, rgba(255,255,255,.26) 50%, transparent 64%);
-      transform:translateX(-110%);
-      transition:transform .65s cubic-bezier(.22,1,.36,1);
+    /* Smooth frosted blur + dark atmospheric gradient melt on bottom half */
+    .ow-gal-card::before {
+      content:"";
+      position:absolute; left:0; right:0; bottom:0; height:64%; z-index:1;
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.65) 36%, #000 62%);
+      mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.65) 36%, #000 62%);
       pointer-events:none;
     }
-    .ow-gal-card:hover .ow-gal-media::after { transform:translateX(110%); }
-    .ow-gal-zoom {
-      position:absolute; top:12px; right:12px; z-index:2;
-      width:34px; height:34px; border-radius:50%;
-      background:rgba(255,255,255,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-      color:var(--ink); font-size:14px; font-weight:700;
-      display:grid; place-items:center;
-      box-shadow:0 6px 16px rgba(20,34,68,.16);
-      opacity:0; transform:scale(.86);
-      transition:opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1), background .18s, color .18s;
+    .ow-gal-card::after {
+      content:"";
+      position:absolute; inset:0; z-index:2;
+      background:linear-gradient(180deg, rgba(15,23,42,0) 32%, rgba(16,26,46,.70) 58%, rgba(12,20,36,.95) 100%);
+      pointer-events:none;
     }
-    .ow-gal-card:hover .ow-gal-zoom { opacity:1; transform:scale(1); }
     .ow-gal-info {
-      padding:13px 10px 8px;
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-    }
-    .ow-gal-meta { min-width:0; }
-    .ow-gal-tag {
-      display:inline-block;
-      padding:3px 9px; border-radius:999px;
-      background:#EEF4FA; color:var(--navy);
-      font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
-      margin-bottom:5px;
+      position:relative; z-index:3;
+      padding:22px 20px 20px;
+      display:flex; flex-direction:column; gap:10px;
+      width:100%;
     }
     .ow-gal-info strong {
-      display:block; font-size:14px; font-weight:700; color:var(--ink); line-height:1.28;
+      display:block; font-size:19px; font-weight:700; color:#FFFFFF;
+      line-height:1.2; letter-spacing:-.02em;
     }
     .ow-gal-info small {
-      display:block; font-size:11.5px; color:#64748B; margin-top:2px;
+      display:block; font-size:12px; line-height:1.5; color:rgba(255,255,255,.78);
     }
-    .ow-gal-arrow {
-      width:32px; height:32px; border-radius:50%; flex:none;
-      background:#F7F9FC; border:1px solid #E5E7EB; color:var(--navy);
-      display:grid; place-items:center; font-size:14px; font-weight:700;
-      transition:background .2s, color .2s, border-color .2s, transform .2s;
+    .ow-gal-pills {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;
     }
-    .ow-gal-card:hover .ow-gal-arrow {
-      background:var(--navy); border-color:var(--navy); color:#FFFFFF;
-      transform:translate(2px, -2px);
+    .ow-gal-pill {
+      display:inline-flex; align-items:center; gap:5px;
+      padding:5px 11px; border-radius:999px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      color:rgba(255,255,255,.94);
+      font-size:11px; font-weight:600;
+    }
+    .ow-gal-cta {
+      margin-top:4px;
+      width:100%; height:42px;
+      border-radius:999px;
+      background:#FFFFFF;
+      color:#111827;
+      font-size:13px; font-weight:700;
+      display:grid; place-items:center;
+      box-shadow:0 6px 18px rgba(0,0,0,.18);
+      transition:transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .ow-gal-card:hover .ow-gal-cta {
+      background:var(--cream);
+      color:var(--ink);
+      transform:translateY(-1px);
     }
 
-    @media (max-width:900px) {
+    @media (max-width:960px) {
       .ow-gal-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
-      .ow-gal-card.is-featured { grid-column:span 1; }
-      .ow-gal-card.is-featured .ow-gal-media { aspect-ratio:4 / 3; }
+      .ow-gal-card { min-height:390px; }
     }
-    @media (max-width:560px) {
-      .ow-gal-grid { grid-template-columns:1fr; gap:14px; }
-      .ow-gal-zoom { opacity:1; transform:scale(1); }
+    @media (max-width:600px) {
+      .ow-gal-grid { grid-template-columns:1fr; gap:16px; }
+      .ow-gal-card { min-height:390px; }
     }
     @media (prefers-reduced-motion:reduce) {
       .ow-gal-card { opacity:1; transform:none; transition:none; }
-      .ow-gal-media::after { display:none; }
     }
 
     .ow-lb { position:fixed; inset:0; z-index:120; background:rgba(14,26,56,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:20px; }
@@ -336,53 +341,113 @@
       </div>
 
       <div class="ow-gal-grid" id="owGalGrid">
-        <button class="ow-gal-card is-featured" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-01.jpg" data-tag="Commercial" data-title="Corporate Foyer &amp; Hard-Floor Care">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-01.jpg" alt="ADL crew mopping modern Adelaide commercial foyer" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Corporate Foyer &amp; Hard-Floor Care</strong><small>Adelaide CBD · After-Hours Crew</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+        <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-01.jpg" data-tag="Commercial" data-title="Corporate Foyer &amp; Hard-Floor Care">
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-01.jpg" alt="ADL crew mopping modern Adelaide commercial foyer" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Corporate Foyer Care</strong>
+            <small>After-hours hard-floor mopping and detailing for high-traffic Adelaide CBD foyers.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Commercial</span><span class="ow-gal-pill">Adelaide CBD</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-02.jpg" data-tag="Commercial" data-title="Adelaide CBD Lobby Vacuuming">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-02.jpg" alt="ADL cleaner vacuuming commercial lobby lounge" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Adelaide CBD Lobby Vacuuming</strong><small>Commercial Reception</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-02.jpg" alt="ADL cleaner vacuuming commercial lobby lounge" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>CBD Lobby Vacuuming</strong>
+            <small>Quiet HEPA commercial vacuuming and lounge upkeep for modern corporate receptions.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Commercial</span><span class="ow-gal-pill">Daily Scope</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-03.jpg" data-tag="Commercial" data-title="Executive Boardroom Presentation">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-03.jpg" alt="Spotless executive boardroom and glass partition" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Executive Boardroom Presentation</strong><small>Glass &amp; Desk Detailing</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-03.jpg" alt="Spotless executive boardroom and glass partition" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Executive Boardrooms</strong>
+            <small>Streak-free glass partitions, meeting tables, and presentation-ready corporate suites.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Commercial</span><span class="ow-gal-pill">Glass &amp; Desks</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-04.jpg" data-tag="Commercial" data-title="Modern Office Lounge &amp; Reception">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-04.jpg" alt="Clean corporate office lounge and reception area" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Modern Office Lounge &amp; Reception</strong><small>Daily Corporate Care</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-04.jpg" alt="Clean corporate office lounge and reception area" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Office Lounge &amp; Reception</strong>
+            <small>Consistent evening care keeping client lounges, carpets, and seating spotless.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Commercial</span><span class="ow-gal-pill">Supervisor Audited</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-05.jpg" data-tag="Commercial" data-title="Breakout &amp; Dining Area Upkeep">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-05.jpg" alt="ADL crew cleaning commercial breakout and dining zone" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Breakout &amp; Dining Area Upkeep</strong><small>High-Traffic Kitchens</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-05.jpg" alt="ADL crew cleaning commercial breakout and dining zone" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Breakout &amp; Dining Zones</strong>
+            <small>Sanitised staff kitchens, café tables, and gleaming floors ready for morning rush.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Commercial</span><span class="ow-gal-pill">Kitchens &amp; Floors</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-06.jpg" data-tag="Commercial" data-title="Backpack Vacuuming — Glass Suites">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-06.jpg" alt="ADL technician backpack vacuuming office corridor" loading="lazy" style="object-position:center 20%;"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Commercial</span><strong>Backpack Vacuuming — Glass Suites</strong><small>HEPA Commercial Gear</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-06.jpg" alt="ADL technician backpack vacuuming office corridor" loading="lazy" style="object-position:center 20%;"></span>
+          <span class="ow-gal-info">
+            <strong>Glass Suite Corridors</strong>
+            <small>Uniformed police-cleared crews operating HEPA backpack vacuums across office floors.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Commercial</span><span class="ow-gal-pill">HEPA Gear</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="education" data-src="hero-concepts/images/work/adl-work-07.jpg" data-tag="Education" data-title="Early Learning Timber Floor Polish">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-07.jpg" alt="Freshly cleaned gleaming early learning centre floor" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Education</span><strong>Early Learning Timber Floor Polish</strong><small>Child-Safe Sanitisation</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-07.jpg" alt="Freshly cleaned gleaming early learning centre floor" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Early Learning Floors</strong>
+            <small>Child-safe, residue-free timber floor cleaning and sanitisation for Adelaide centres.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Education</span><span class="ow-gal-pill">WWCC Cleared</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="education" data-src="hero-concepts/images/work/adl-work-08.jpg" data-tag="Education" data-title="Classroom Hygiene &amp; Presentation">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-08.jpg" alt="Spotless early learning classroom ready for morning" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Education</span><strong>Classroom Hygiene &amp; Presentation</strong><small>WWCC Cleared Crews</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-08.jpg" alt="Spotless early learning classroom ready for morning" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Classroom Hygiene</strong>
+            <small>Spotless play areas, learning tables, and SDS-documented daily hygiene routines.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Education</span><span class="ow-gal-pill">SDS Compliant</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="education" data-src="hero-concepts/images/work/adl-work-09.jpg" data-tag="Education" data-title="Childcare Washroom Sanitisation">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-09.jpg" alt="Sparkling sanitised early learning washroom cubicles" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Education</span><strong>Childcare Washroom Sanitisation</strong><small>Colour-Coded Microfibre</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-09.jpg" alt="Sparkling sanitised early learning washroom cubicles" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Childcare Washrooms</strong>
+            <small>Colour-coded microfibre disinfection keeping tiled washrooms hygienic and odour-free.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Education</span><span class="ow-gal-pill">Colour-Coded</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="floor-care" data-src="hero-concepts/images/work/adl-work-10.jpg" data-tag="Floor Care" data-title="Hospitality Timber Floor Care">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-10.jpg" alt="Clean hospitality cafe timber flooring and dining area" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Floor Care</span><strong>Hospitality Timber Floor Care</strong><small>Venue &amp; Café Finishes</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-10.jpg" alt="Clean hospitality cafe timber flooring and dining area" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Hospitality Timber Care</strong>
+            <small>Periodic deep-cleaning and natural finish care for Adelaide cafés and dining venues.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Floor Care</span><span class="ow-gal-pill">Periodic Scope</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-11.jpg" data-tag="Sanitisation" data-title="High-Touch Point Disinfection">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-11.jpg" alt="Gloved ADL cleaner disinfecting high-touch switches" loading="lazy"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Sanitisation</span><strong>High-Touch Point Disinfection</strong><small>Hospital-Grade Routine</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-11.jpg" alt="Gloved ADL cleaner disinfecting high-touch switches" loading="lazy"></span>
+          <span class="ow-gal-info">
+            <strong>Touchpoint Disinfection</strong>
+            <small>Hospital-grade sanitisation of switches, handles, and shared fixtures with PPE.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Sanitisation</span><span class="ow-gal-pill">Hospital-Grade</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
         <button class="ow-gal-card" type="button" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-12.jpg" data-tag="Sanitisation" data-title="Full-PPE Electrostatic Fogging">
-          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-12.jpg" alt="PPE-suited ADL technician performing electrostatic disinfection" loading="lazy" style="object-position:center 22%;"><span class="ow-gal-zoom" aria-hidden="true">⤢</span></span>
-          <span class="ow-gal-info"><span class="ow-gal-meta"><span class="ow-gal-tag">Sanitisation</span><strong>Full-PPE Electrostatic Fogging</strong><small>Deep Bio-Sanitisation</small></span><span class="ow-gal-arrow" aria-hidden="true">↗</span></span>
+          <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-12.jpg" alt="PPE-suited ADL technician performing electrostatic disinfection" loading="lazy" style="object-position:center 22%;"></span>
+          <span class="ow-gal-info">
+            <strong>Electrostatic Fogging</strong>
+            <small>Full-PPE rapid bio-sanitisation coverage for stairwells, clinics, and outbreak response.</small>
+            <span class="ow-gal-pills"><span class="ow-gal-pill">★ Sanitisation</span><span class="ow-gal-pill">Full PPE</span></span>
+            <span class="ow-gal-cta">View Photo</span>
+          </span>
         </button>
       </div>
     </section>

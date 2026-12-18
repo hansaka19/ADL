@@ -165,18 +165,18 @@
       position:absolute; top:0; right:16px; z-index:3;
       padding:6px 13px 7px;
       border-radius:0 0 10px 10px;
-      background:var(--accent, #29A8DF);
-      color:#FFFFFF;
+      background:var(--badge-bg, var(--sky));
+      color:var(--badge-fg, #FFFFFF);
       font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
-      box-shadow:0 6px 14px rgba(0,0,0,.22);
+      box-shadow:0 6px 14px rgba(20,34,68,.24);
     }
-    /* Bottom rounded split-gradient info panel */
+    /* Bottom rounded split-gradient info panel (strictly ADL Navy/Sky/Ink/Lime palette) */
     .ow-gal-panel {
       position:relative; z-index:2;
       margin-top:-18px;
       border-radius:20px 20px 0 0;
       padding:18px 16px 16px;
-      background:linear-gradient(108deg, var(--accent, #29A8DF) 0%, var(--accent-mid, #1F5B9E) 44%, #101A32 82%);
+      background:linear-gradient(108deg, var(--accent, var(--sky)) 0%, var(--accent-mid, var(--navy)) 46%, var(--ink) 86%);
       color:#FFFFFF;
       display:flex;
       flex-direction:column;
@@ -203,14 +203,14 @@
       margin-bottom:9px;
     }
     .ow-gal-stars {
-      font-size:12px; letter-spacing:2px; color:#FACC15; line-height:1;
+      font-size:12px; letter-spacing:2px; color:var(--lime); line-height:1;
     }
     .ow-gal-right {
       display:flex; flex-direction:column; gap:7px;
     }
     .ow-gal-spec b {
       display:block; font-size:9.5px; font-weight:800; text-transform:uppercase;
-      letter-spacing:.06em; color:var(--accent-soft, #BAE6FD); line-height:1.2;
+      letter-spacing:.06em; color:var(--cream); line-height:1.2;
     }
     .ow-gal-spec span {
       display:block; font-size:10.5px; line-height:1.3; color:rgba(255,255,255,.84);
@@ -351,7 +351,7 @@
       </div>
 
       <div class="ow-gal-grid" id="owGalGrid">
-        <button class="ow-gal-card" type="button" style="--accent:#29A8DF;--accent-mid:#1D5A9A;--accent-soft:#BAE6FD;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-01.jpg" data-tag="Commercial" data-title="Corporate Foyer &amp; Hard-Floor Care">
+        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#324E90;--badge-bg:#53A2C7;--badge-fg:#FFFFFF;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-01.jpg" data-tag="Commercial" data-title="Corporate Foyer &amp; Hard-Floor Care">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-01.jpg" alt="ADL crew mopping modern Adelaide commercial foyer" loading="lazy"><span class="ow-gal-badge">Commercial</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -362,7 +362,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#324E90;--accent-mid:#243A73;--accent-soft:#C7D2FE;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-02.jpg" data-tag="Commercial" data-title="Adelaide CBD Lobby Vacuuming">
+        <button class="ow-gal-card" type="button" style="--accent:#324E90;--accent-mid:#22386B;--badge-bg:#324E90;--badge-fg:#FFFFFF;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-02.jpg" data-tag="Commercial" data-title="Adelaide CBD Lobby Vacuuming">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-02.jpg" alt="ADL cleaner vacuuming commercial lobby lounge" loading="lazy"><span class="ow-gal-badge">Commercial</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -373,7 +373,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#25668A;--accent-soft:#CFFAFE;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-03.jpg" data-tag="Commercial" data-title="Executive Boardroom Presentation">
+        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#324E90;--badge-bg:#53A2C7;--badge-fg:#FFFFFF;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-03.jpg" data-tag="Commercial" data-title="Executive Boardroom Presentation">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-03.jpg" alt="Spotless executive boardroom and glass partition" loading="lazy"><span class="ow-gal-badge">Commercial</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -384,7 +384,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#29A8DF;--accent-mid:#1D5A9A;--accent-soft:#BAE6FD;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-04.jpg" data-tag="Commercial" data-title="Modern Office Lounge &amp; Reception">
+        <button class="ow-gal-card" type="button" style="--accent:#324E90;--accent-mid:#22386B;--badge-bg:#324E90;--badge-fg:#FFFFFF;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-04.jpg" data-tag="Commercial" data-title="Modern Office Lounge &amp; Reception">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-04.jpg" alt="Clean corporate office lounge and reception area" loading="lazy"><span class="ow-gal-badge">Commercial</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -395,7 +395,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#324E90;--accent-mid:#243A73;--accent-soft:#C7D2FE;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-05.jpg" data-tag="Commercial" data-title="Breakout &amp; Dining Area Upkeep">
+        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#324E90;--badge-bg:#53A2C7;--badge-fg:#FFFFFF;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-05.jpg" data-tag="Commercial" data-title="Breakout &amp; Dining Area Upkeep">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-05.jpg" alt="ADL crew cleaning commercial breakout and dining zone" loading="lazy"><span class="ow-gal-badge">Commercial</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -406,7 +406,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#25668A;--accent-soft:#CFFAFE;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-06.jpg" data-tag="Commercial" data-title="Backpack Vacuuming — Glass Suites">
+        <button class="ow-gal-card" type="button" style="--accent:#324E90;--accent-mid:#22386B;--badge-bg:#324E90;--badge-fg:#FFFFFF;" data-cat="commercial" data-src="hero-concepts/images/work/adl-work-06.jpg" data-tag="Commercial" data-title="Backpack Vacuuming — Glass Suites">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-06.jpg" alt="ADL technician backpack vacuuming office corridor" loading="lazy" style="object-position:center 20%;"><span class="ow-gal-badge">Commercial</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -417,7 +417,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#16A34A;--accent-mid:#156A3B;--accent-soft:#BBF7D0;" data-cat="education" data-src="hero-concepts/images/work/adl-work-07.jpg" data-tag="Education" data-title="Early Learning Timber Floor Polish">
+        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#324E90;--badge-bg:#CFD661;--badge-fg:#142244;" data-cat="education" data-src="hero-concepts/images/work/adl-work-07.jpg" data-tag="Education" data-title="Early Learning Timber Floor Polish">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-07.jpg" alt="Freshly cleaned gleaming early learning centre floor" loading="lazy"><span class="ow-gal-badge">Education</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -428,7 +428,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#16A34A;--accent-mid:#156A3B;--accent-soft:#BBF7D0;" data-cat="education" data-src="hero-concepts/images/work/adl-work-08.jpg" data-tag="Education" data-title="Classroom Hygiene &amp; Presentation">
+        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#324E90;--badge-bg:#CFD661;--badge-fg:#142244;" data-cat="education" data-src="hero-concepts/images/work/adl-work-08.jpg" data-tag="Education" data-title="Classroom Hygiene &amp; Presentation">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-08.jpg" alt="Spotless early learning classroom ready for morning" loading="lazy"><span class="ow-gal-badge">Education</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -439,7 +439,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#16A34A;--accent-mid:#156A3B;--accent-soft:#BBF7D0;" data-cat="education" data-src="hero-concepts/images/work/adl-work-09.jpg" data-tag="Education" data-title="Childcare Washroom Sanitisation">
+        <button class="ow-gal-card" type="button" style="--accent:#53A2C7;--accent-mid:#324E90;--badge-bg:#CFD661;--badge-fg:#142244;" data-cat="education" data-src="hero-concepts/images/work/adl-work-09.jpg" data-tag="Education" data-title="Childcare Washroom Sanitisation">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-09.jpg" alt="Sparkling sanitised early learning washroom cubicles" loading="lazy"><span class="ow-gal-badge">Education</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -450,7 +450,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#EA580C;--accent-mid:#9A3412;--accent-soft:#FED7AA;" data-cat="floor-care" data-src="hero-concepts/images/work/adl-work-10.jpg" data-tag="Floor Care" data-title="Hospitality Timber Floor Care">
+        <button class="ow-gal-card" type="button" style="--accent:#324E90;--accent-mid:#22386B;--badge-bg:#FBFDD8;--badge-fg:#142244;" data-cat="floor-care" data-src="hero-concepts/images/work/adl-work-10.jpg" data-tag="Floor Care" data-title="Hospitality Timber Floor Care">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-10.jpg" alt="Clean hospitality cafe timber flooring and dining area" loading="lazy"><span class="ow-gal-badge">Floor Care</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -461,7 +461,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#7C3AED;--accent-mid:#4C1D95;--accent-soft:#DDD6FE;" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-11.jpg" data-tag="Sanitisation" data-title="High-Touch Point Disinfection">
+        <button class="ow-gal-card" type="button" style="--accent:#243A73;--accent-mid:#1B2E5E;--badge-bg:#142244;--badge-fg:#CFD661;" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-11.jpg" data-tag="Sanitisation" data-title="High-Touch Point Disinfection">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-11.jpg" alt="Gloved ADL cleaner disinfecting high-touch switches" loading="lazy"><span class="ow-gal-badge">Sanitisation</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">
@@ -472,7 +472,7 @@
             <span class="ow-gal-cta">View Photo</span>
           </span>
         </button>
-        <button class="ow-gal-card" type="button" style="--accent:#7C3AED;--accent-mid:#4C1D95;--accent-soft:#DDD6FE;" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-12.jpg" data-tag="Sanitisation" data-title="Full-PPE Electrostatic Fogging">
+        <button class="ow-gal-card" type="button" style="--accent:#243A73;--accent-mid:#1B2E5E;--badge-bg:#142244;--badge-fg:#CFD661;" data-cat="sanitisation" data-src="hero-concepts/images/work/adl-work-12.jpg" data-tag="Sanitisation" data-title="Full-PPE Electrostatic Fogging">
           <span class="ow-gal-media"><img src="hero-concepts/images/work/adl-work-12.jpg" alt="PPE-suited ADL technician performing electrostatic disinfection" loading="lazy" style="object-position:center 22%;"><span class="ow-gal-badge">Sanitisation</span></span>
           <span class="ow-gal-panel">
             <span class="ow-gal-cols">

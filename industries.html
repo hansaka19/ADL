@@ -69,63 +69,29 @@
       from { opacity:0; transform:translateY(24px) scale(.97); }
       to   { opacity:1; transform:none; }
     }
-    /* From Uiverse.io by MikeAndrewDesigner - https://uiverse.io/MikeAndrewDesigner/fast-octopus-78
-       MIT License, Copyright (c) MikeAndrewDesigner (Mike Andrew)
-       Adapted to ADL Facility Services brand palette & Industries cards */
-    .ind-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 290px)); justify-content:center; gap:28px; }
-    .ind-card {
-      position:relative; min-height:330px; border-radius:18px;
-      background:#142244;
-      box-shadow:0px 12px 32px -8px rgba(20,34,68,0.42);
-      overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center;
-      text-decoration:none; color:#FFFFFF;
-      opacity:0; animation:indCardIn .55s cubic-bezier(.22,1,.36,1) forwards;
-      transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease;
-    }
+    .ind-grid { display:grid; grid-template-columns:repeat(3,270px); justify-content:center; gap:28px; }
+    .ind-card { position:relative; min-height:320px; border-radius:20px; background:#FFFFFF; border:1px solid #E5E7EB; box-shadow:0 12px 30px rgba(20,34,68,.06); overflow:hidden; display:flex; flex-direction:column; text-decoration:none; opacity:0; animation:indCardIn .55s cubic-bezier(.22,1,.36,1) forwards; transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease; }
     .ind-card:nth-child(1) { animation-delay:.05s; }
     .ind-card:nth-child(2) { animation-delay:.12s; }
     .ind-card:nth-child(3) { animation-delay:.19s; }
     .ind-card:nth-child(4) { animation-delay:.26s; }
     .ind-card:nth-child(5) { animation-delay:.33s; }
     .ind-card:nth-child(6) { animation-delay:.40s; }
-    .ind-card:hover { transform:translateY(-8px) scale(1.02); box-shadow:0 24px 48px rgba(20,34,68,.32); }
-    .ind-uwave {
-      position:absolute; width:540px; height:700px; opacity:0.6;
-      left:0; top:0; margin-left:-50%; margin-top:-70%;
-      border-radius:40%; pointer-events:none;
-      background:var(--wave-grad, linear-gradient(744deg, #142244, #324E90 58%, #53A2C7));
-      animation:indUWave 55s infinite linear;
-    }
-    .ind-uwave:nth-child(2), .ind-uwave:nth-child(3) { top:210px; }
-    .ind-card.playing .ind-uwave { animation:indUWave 3000ms infinite linear; }
-    .ind-card.playing .ind-uwave:nth-child(2) { animation-duration:4000ms; }
-    .ind-card.playing .ind-uwave:nth-child(3) { animation-duration:5000ms; }
-    @keyframes indUWave {
-      0% { transform:rotate(0deg); }
-      100% { transform:rotate(360deg); }
-    }
-    .ind-wtop {
-      position:relative; z-index:2;
-      padding:28px 22px 24px; text-align:center;
-      display:flex; flex-direction:column; align-items:center; justify-content:space-between;
-      gap:12px; height:100%; width:100%;
-    }
-    .bp-chip {
-      width:48px; height:48px; border-radius:14px;
-      background:rgba(255,255,255,.16); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-      border:1px solid rgba(255,255,255,.28); color:#FFFFFF;
-      display:grid; place-items:center; flex:none;
-      transition:transform .28s cubic-bezier(.22,1,.36,1), background .25s ease;
-    }
-    .ind-card:hover .bp-chip { transform:scale(1.1); background:var(--lime); color:var(--ink); border-color:var(--lime); }
+    .ind-card:hover { transform:translateY(-8px) scale(1.02); box-shadow:0 24px 48px rgba(20,34,68,.14); }
+    .ind-card-top { padding:28px 22px 14px; text-align:center; background:#FFFFFF; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .bp-chip { width:44px; height:44px; border-radius:12px; background:#EEF4FA; color:var(--navy); display:grid; place-items:center; flex:none; transition:transform .28s cubic-bezier(.22,1,.36,1), background .25s ease; }
+    .ind-card:hover .bp-chip { transform:scale(1.1); background:#E0ECFA; }
     .bp-chip svg { width:22px; height:22px; }
-    .ind-wtop h2 { font-size:18px; font-weight:700; color:#FFFFFF; letter-spacing:-.015em; line-height:1.2; }
-    .ind-wtop p { font-size:12.5px; line-height:1.55; color:rgba(255,255,255,.88); }
-    .ind-card-tags { display:flex; justify-content:center; gap:14px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cream); }
-    .ind-link { display:inline-block; font-size:15px; font-weight:800; color:var(--lime); text-decoration:none; transition:transform .24s ease; }
+    .ind-card-top h2 { font-size:16.5px; font-weight:700; color:var(--ink); }
+    .ind-wave { display:block; width:100%; height:28px; margin-bottom:-1px; transform-origin:bottom; transition:transform .32s cubic-bezier(.22,1,.36,1); }
+    .ind-card:hover .ind-wave { transform:scaleY(1.22); }
+    .ind-card-bot { flex:1; padding:16px 22px 24px; background:var(--card-grad, linear-gradient(135deg,#324E90 0%,#53A2C7 100%)); background-size:160% 160%; background-position:0% 0%; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; gap:12px; text-align:center; transition:background-position .45s ease; }
+    .ind-card:hover .ind-card-bot { background-position:100% 100%; }
+    .ind-card-bot p { font-size:12.5px; line-height:1.55; color:rgba(255,255,255,.92); }
+    .ind-card-tags { display:flex; justify-content:center; gap:18px; font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+    .ind-link { display:inline-block; font-size:14px; font-weight:800; color:#FFFFFF; text-decoration:none; transition:transform .24s ease; }
     .ind-card:hover .ind-link { transform:translateX(5px); }
     @media (max-width:900px) { .ind-grid { grid-template-columns:1fr; } }
-    @media (prefers-reduced-motion:reduce) { .ind-uwave { animation:none !important; } }
 
     /* Sector Detail Prototype Modal — Minimalist 2-Column Split */
     .sec-modal-bg { position:fixed; inset:0; z-index:90; background:rgba(14,26,56,.46); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:none; place-items:center; padding:20px; }
@@ -200,78 +166,78 @@
 
   <section class="sec">
     <div class="ind-grid">
-      <a class="ind-card playing" href="quote.html" style="--wave-grad:linear-gradient(744deg,#142244,#324E90 58%,#53A2C7);">
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-wtop">
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#7C5CE6 0%,#C084FC 100%);">
+        <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h6M9 10h6M9 14h6"/></svg></span>
           <h2>Commercial Offices</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#7C5CE6"/></svg>
+        <div class="ind-card-bot">
           <p>Daily after-hours upkeep, workstations, kitchens, and washrooms on a fixed written scope.</p>
           <div class="ind-card-tags"><span>Daily</span><span>WHS Ready</span></div>
           <span class="ind-link">→</span>
         </div>
       </a>
 
-      <a class="ind-card playing" href="quote.html" style="--wave-grad:linear-gradient(744deg,#1D3568,#324E90 52%,#6BC0E0);">
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-wtop">
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#E14D43 0%,#F59E0B 100%);">
+        <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
           <h2>Healthcare &amp; Clinics</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#E14D43"/></svg>
+        <div class="ind-card-bot">
           <p>Hospital-grade sanitisation and colour-coded infection control for medical and dental suites.</p>
           <div class="ind-card-tags"><span>Clinical</span><span>Audited</span></div>
           <span class="ind-link">→</span>
         </div>
       </a>
 
-      <a class="ind-card playing" href="quote.html" style="--wave-grad:linear-gradient(744deg,#142244,#2A5E8A 56%,#53A2C7);">
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-wtop">
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#0EA5E9 0%,#14B8A6 100%);">
+        <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
           <h2>Education &amp; Childcare</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#0EA5E9"/></svg>
+        <div class="ind-card-bot">
           <p>Child-safe, police-cleared crews using SDS-documented agents for schools and early learning.</p>
           <div class="ind-card-tags"><span>Child-Safe</span><span>Cleared</span></div>
           <span class="ind-link">→</span>
         </div>
       </a>
 
-      <a class="ind-card playing" href="quote.html" style="--wave-grad:linear-gradient(744deg,#0F1C3A,#324E90 60%,#53A2C7);">
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-wtop">
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#324E90 0%,#53A2C7 100%);">
+        <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg></span>
           <h2>Industrial &amp; Construction</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#324E90"/></svg>
+        <div class="ind-card-bot">
           <p>Warehouse floors, loading bays, and builders’ handover cleans backed by full SWMS.</p>
           <div class="ind-card-tags"><span>SWMS</span><span>24/7</span></div>
           <span class="ind-link">→</span>
         </div>
       </a>
 
-      <a class="ind-card playing" href="quote.html" style="--wave-grad:linear-gradient(744deg,#142244,#324E90 54%,#6BC0E0);">
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-wtop">
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#6366F1 0%,#38BDF8 100%);">
+        <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           <h2>Retail &amp; Major Venues</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#6366F1"/></svg>
+        <div class="ind-card-bot">
           <p>High-traffic presentation and overnight floor care before and after peak trading hours.</p>
           <div class="ind-card-tags"><span>Overnight</span><span>Floors</span></div>
           <span class="ind-link">→</span>
         </div>
       </a>
 
-      <a class="ind-card playing" href="quote.html" style="--wave-grad:linear-gradient(744deg,#142244,#284E82 56%,#53A2C7);">
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-uwave" aria-hidden="true"></div>
-        <div class="ind-wtop">
+      <a class="ind-card" href="quote.html" style="--card-grad:linear-gradient(135deg,#10B981 0%,#3B82F6 100%);">
+        <div class="ind-card-top">
           <span class="bp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
           <h2>Community &amp; Council</h2>
+        </div>
+        <svg class="ind-wave" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 75 0, 150 14 T 300 14 L 300 28 L 0 28 Z" fill="#10B981"/></svg>
+        <div class="ind-card-bot">
           <p>Public facilities, halls, and civic spaces maintained to strict WHS standards.</p>
           <div class="ind-card-tags"><span>Civic</span><span>$20M Cover</span></div>
           <span class="ind-link">→</span>

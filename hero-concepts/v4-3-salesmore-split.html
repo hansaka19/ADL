@@ -1658,7 +1658,7 @@
     }
     .exp-plan-top {
       position:relative;
-      padding:16px 14px 28px;
+      padding:16px 14px 18px;
       min-height:142px;
       display:flex;
       flex-direction:column;
@@ -1667,7 +1667,18 @@
       text-align:center;
       color:#FFFFFF;
       overflow:hidden;
+      background:#142244;
     }
+    .exp-plan-img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:0;
+      transition:transform .5s cubic-bezier(.22,1,.36,1);
+    }
+    .exp-plan-card:hover .exp-plan-img { transform:scale(1.08); }
+    .exp-plan-top::after {
+      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:linear-gradient(180deg, rgba(16,27,54,.14) 0%, rgba(16,27,54,.78) 100%);
+    }
+    .exp-plan-arc { display:none; }
     .exp-plan-pill {
       position:absolute;
       top:12px;
@@ -2351,9 +2362,9 @@
       </div>
 
       <div class="exp-fan">
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-12;--accent:#F5A64B;">
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-12;--accent:#324E90;">
           <div class="exp-plan-top">
-            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <img class="exp-plan-img" src="images/work/adl-work-01.jpg" alt="Shopping Centres commercial floor care" loading="lazy">
             <h3>Shopping Centres</h3>
           </div>
           <div class="exp-plan-body">
@@ -2362,9 +2373,9 @@
             <span class="exp-plan-btn">Explore</span>
           </div>
         </a>
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-6;--accent:#F46D6B;">
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-6;--accent:#53A2C7;">
           <div class="exp-plan-top">
-            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <img class="exp-plan-img" src="images/work/adl-work-05.jpg" alt="Major Venues concourse and dining upkeep" loading="lazy">
             <h3>Major Venues</h3>
           </div>
           <div class="exp-plan-body">
@@ -2373,9 +2384,9 @@
             <span class="exp-plan-btn">Explore</span>
           </div>
         </a>
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-1;--accent:#4EB8BF;">
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:-1;--accent:#142244;">
           <div class="exp-plan-top">
-            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <img class="exp-plan-img" src="images/work/adl-work-03.jpg" alt="Corporate Offices boardroom presentation" loading="lazy">
             <h3>Corporate Offices</h3>
           </div>
           <div class="exp-plan-body">
@@ -2384,9 +2395,9 @@
             <span class="exp-plan-btn">Explore</span>
           </div>
         </a>
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:4;--accent:#9B96E5;">
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:4;--accent:#324E90;">
           <div class="exp-plan-top">
-            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <img class="exp-plan-img" src="images/work/adl-work-10.jpg" alt="Community halls and timber floor care" loading="lazy">
             <h3>Community</h3>
           </div>
           <div class="exp-plan-body">
@@ -2397,7 +2408,7 @@
         </a>
         <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:9;--accent:#53A2C7;">
           <div class="exp-plan-top">
-            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <img class="exp-plan-img" src="images/work/adl-work-02.jpg" alt="Council and civic facility lobby care" loading="lazy">
             <h3>Council</h3>
           </div>
           <div class="exp-plan-body">
@@ -2406,9 +2417,9 @@
             <span class="exp-plan-btn">Explore</span>
           </div>
         </a>
-        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:14;--accent:#324E90;">
+        <a href="../industries.html" class="exp-glass exp-plan-card" style="--r:14;--accent:#142244;">
           <div class="exp-plan-top">
-            <span class="exp-plan-arc" aria-hidden="true"></span>
+            <img class="exp-plan-img" src="images/work/adl-work-07.jpg" alt="Education and early learning floor polish" loading="lazy">
             <h3>Education</h3>
           </div>
           <div class="exp-plan-body">

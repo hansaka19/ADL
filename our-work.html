@@ -395,11 +395,17 @@
     .ow-lb-box img { max-width:100%; max-height:calc(100vh - 130px); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.45); object-fit:contain; background:#0F172A; }
     .ow-lb-meta { color:#FFFFFF; text-align:center; font-size:14px; font-weight:600; }
     .ow-lb-meta small { display:block; font-size:11px; color:var(--lime); text-transform:uppercase; letter-spacing:.08em; margin-bottom:2px; }
-    .ow-lb-close { position:fixed; top:18px; right:18px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.24); background:rgba(20,34,68,.78); color:#FFFFFF; font-size:22px; cursor:pointer; display:grid; place-items:center; transition:background .18s; }
-    .ow-lb-nav { position:fixed; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.24); background:rgba(20,34,68,.78); color:#FFFFFF; font-size:18px; cursor:pointer; display:grid; place-items:center; transition:background .18s; }
-    .ow-lb-prev { left:14px; }
-    .ow-lb-next { right:14px; }
+    .ow-lb-close { position:fixed; top:18px; right:18px; z-index:10; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.28); background:rgba(20,34,68,.84); color:#FFFFFF; font-size:22px; cursor:pointer; display:grid; place-items:center; transition:background .18s; }
+    .ow-lb-nav { position:fixed; top:50%; transform:translateY(-50%); z-index:10; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.28); background:rgba(20,34,68,.84); color:#FFFFFF; font-size:20px; cursor:pointer; display:grid; place-items:center; transition:background .18s, transform .18s; }
+    .ow-lb-prev { left:16px; }
+    .ow-lb-next { right:16px; }
     .ow-lb-close:hover, .ow-lb-nav:hover { background:var(--navy); }
+    @media (max-width:640px) {
+      .ow-lb { padding:16px 16px 84px; }
+      .ow-lb-nav { top:auto; bottom:24px; transform:none; width:48px; height:48px; }
+      .ow-lb-prev { left:calc(50% - 58px); }
+      .ow-lb-next { right:calc(50% - 58px); }
+    }
 
     /* Shared Light-Mode SaaS Footer */
     .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }

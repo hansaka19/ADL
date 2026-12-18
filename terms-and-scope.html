@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" href="./adl-logo-transparent.png">
+  <title>Terms &amp; Scope — ADL Facility Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#FBFDD8; --lime:#CFD661; --sky:#53A2C7; --navy:#324E90; --ink:#142244; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Poppins",sans-serif; background:#F7F9FC; color:var(--ink); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+    header.top-center { position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:center; padding:0 24px; pointer-events:none; }
+    header.top-center #v3Dock { pointer-events:auto; position:relative; width:max-content; max-width:calc(100vw - 48px); height:52px; min-height:52px; padding:0 12px; border:1px solid rgba(50,78,144,.12); border-top:0; border-radius:0 0 22px 22px; background:#F7F9FC; color:var(--ink); box-shadow:0 10px 28px rgba(20,34,68,.10); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    header.top-center #v3Dock::before, header.top-center #v3Dock::after { content:""; position:absolute; top:0; width:18px; height:18px; pointer-events:none; }
+    header.top-center #v3Dock::before { left:-18px; background:radial-gradient(circle at 0 100%, transparent 18px, #F7F9FC 18.5px); }
+    header.top-center #v3Dock::after { right:-18px; background:radial-gradient(circle at 100% 100%, transparent 18px, #F7F9FC 18.5px); }
+    .pd-logo { width:30px; height:30px; border-radius:50%; background:#FFF; display:grid; place-items:center; padding:3px; flex:none; }
+    .pd-logo img { width:100%; height:100%; object-fit:contain; }
+    .pd-brand { margin-left:6px; color:var(--ink); font-size:14px; font-weight:600; letter-spacing:-.02em; white-space:nowrap; }
+    .adl-nav-links { display:flex; align-items:center; gap:clamp(4px,.6vw,10px); margin:0 8px 0 12px; }
+    .pd-link { display:inline-flex; align-items:center; height:32px; padding:0 10px; border-radius:999px; color:rgba(20,34,68,.78); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; transition:color .2s, background .2s, box-shadow .2s; }
+    .pd-link:hover, .pd-link:focus-visible { color:var(--ink); background:rgba(207,214,97,.32); box-shadow:inset 0 0 0 1px rgba(50,78,144,.12); }
+    .pd-cta { display:inline-flex; align-items:center; flex:none; height:34px; margin-left:6px; padding:0 0 0 4px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#fff; text-decoration:none; font-size:11px; font-weight:700; overflow:hidden; box-shadow:0 4px 12px rgba(20,34,68,.18); transition:transform .24s; }
+    .pd-cta:hover { transform:translateY(-2px); }
+    .pd-cta-badge { width:26px; height:26px; border-radius:50%; background:linear-gradient(180deg,#fff 0%,#eef4fa 100%); color:var(--navy); display:grid; place-items:center; flex:none; }
+    .pd-cta-badge svg { width:12px; height:12px; }
+    .pd-cta-text { padding:0 9px 0 8px; white-space:nowrap; }
+    .chev-mini { display:grid; place-items:center; height:100%; width:32px; padding-left:4px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); font-size:12px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); }
+    .pd-menu-toggle { display:none; margin-left:auto; width:36px; height:36px; border:1px solid rgba(50,78,144,.18); border-radius:10px; background:#fff; cursor:pointer; place-content:center; gap:5px; }
+    .pd-menu-toggle span { display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; }
+    @media (max-width:900px) {
+      header.top-center { padding:0 12px; }
+      header.top-center #v3Dock { width:100%; max-width:100%; }
+      header.top-center #v3Dock::before, header.top-center #v3Dock::after { display:none; }
+      .pd-menu-toggle { display:grid; }
+      .adl-nav-links { display:none; }
+      header.top-center #v3Dock.is-open { height:auto; flex-wrap:wrap; align-items:center; padding:10px 14px 16px; box-shadow:0 18px 40px rgba(20,34,68,.18); }
+      header.top-center #v3Dock.is-open .adl-nav-links { display:flex; flex-direction:column; flex:0 0 100%; width:100%; margin:12px 0 0; gap:4px; align-items:stretch; }
+      header.top-center #v3Dock.is-open .pd-link { width:100%; height:40px; padding:0 12px; }
+      header.top-center #v3Dock.is-open .pd-cta { margin:8px 0 0; align-self:flex-start; }
+    }
+
+    .lg-wrap { max-width:960px; margin:0 auto; padding:104px clamp(18px,4vw,36px) 48px; }
+    .lg-hero {
+      background:linear-gradient(145deg, var(--ink) 0%, var(--navy) 62%, var(--sky) 100%);
+      color:#FFFFFF;
+      border-radius:26px;
+      padding:clamp(28px,4vw,46px);
+      margin-bottom:28px;
+      box-shadow:0 20px 50px rgba(20,34,68,.16);
+    }
+    .lg-hero h1 { font-size:clamp(30px,4vw,44px); font-weight:800; letter-spacing:-.03em; line-height:1.08; margin-bottom:10px; }
+    .lg-hero p { font-size:14px; line-height:1.65; color:rgba(255,255,255,.86); max-width:62ch; }
+    .lg-meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .lg-chip { padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); font-size:11.5px; font-weight:600; color:#FFFFFF; }
+
+    .lg-card { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:22px; padding:clamp(24px,4vw,40px); box-shadow:0 12px 32px rgba(20,34,68,.05); display:flex; flex-direction:column; gap:26px; }
+    .lg-sec h2 { font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+    .lg-sec h2::before { content:""; width:4px; height:18px; border-radius:99px; background:linear-gradient(180deg, var(--navy), var(--sky)); flex:none; }
+    .lg-sec p, .lg-sec li { font-size:13.5px; line-height:1.7; color:#475569; }
+    .lg-sec ul { padding-left:20px; margin-top:6px; display:flex; flex-direction:column; gap:6px; }
+    .lg-sec a { color:var(--navy); font-weight:600; text-decoration:none; }
+    .lg-sec a:hover { text-decoration:underline; }
+
+    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:64px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
+    .av-footer-inner { width:100%; max-width:1200px; margin:0 auto; }
+    .av-footer-grid { display:grid; grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr; gap:32px; padding-bottom:40px; border-bottom:1px solid rgba(50,78,144,.12); }
+    .av-footer-brand strong { display:block; font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+    .av-footer-brand p { font-size:13px; line-height:1.6; color:#4B5563; max-width:30ch; margin-bottom:16px; }
+    .av-footer-badges-col { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+    .av-footer-chip { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:10px; background:#FFFFFF; border:1px solid #E5E7EB; font-size:11.5px; font-weight:600; color:var(--ink); }
+    .av-footer-dot { width:7px; height:7px; border-radius:50%; background:#22C55E; }
+    .av-footer-col h5 { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--navy); margin-bottom:14px; }
+    .av-footer-col a { display:block; font-size:13px; color:#4B5563; text-decoration:none; padding:4px 0; }
+    .av-footer-col a:hover { color:var(--navy); }
+    .av-footer-form { display:flex; align-items:center; gap:8px; margin-top:8px; }
+    .av-footer-input { flex:1; height:40px; padding:0 14px; border-radius:10px; border:1px solid #D1D5DB; background:#FFFFFF; color:var(--ink); font-family:inherit; font-size:12.5px; outline:none; }
+    .av-footer-submit { width:40px; height:40px; border-radius:10px; border:0; background:var(--navy); color:#FFFFFF; font-size:15px; cursor:pointer; flex:none; }
+    .av-footer-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:20px; font-size:12px; color:#4B5563; }
+    .av-footer-bottom a { color:#4B5563; text-decoration:none; }
+    .av-footer-bottom a:hover { color:var(--navy); }
+    @media (max-width:900px) { .av-footer-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top-center">
+    <nav class="pill-dock" id="v3Dock" aria-label="Primary">
+      <a class="pd-logo" href="hero-concepts/v4-3-salesmore-split.html"><img src="./adl-logo-transparent.png" alt="ADL"></a>
+      <span class="pd-brand">ADL Facility</span>
+      <button class="pd-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="adl-nav-links">
+        <a class="pd-link" href="hero-concepts/v4-3-salesmore-split.html">Home</a>
+        <a class="pd-link" href="services.html">Services</a>
+        <a class="pd-link" href="industries.html">Industries</a>
+        <a class="pd-link" href="our-work.html">Our Work</a>
+        <a class="pd-link" href="safety.html">Safety</a>
+        <a class="pd-link" href="careers.html">Careers</a>
+        <a class="pd-link" href="contact.html">Contact</a>
+        <a class="pd-cta" href="quote.html" aria-label="Get a Quote">
+          <span class="pd-cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="pd-cta-text">Get a Quote</span>
+          <span class="chev-mini" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="lg-wrap">
+    <section class="lg-hero">
+      <h1>Terms &amp; Service Scope</h1>
+      <p>Clear, transparent service terms for all commercial, medical, education, and industrial facility cleaning engagements delivered by ADL Facility Services Pty Ltd (ABN 94 694 260 994).</p>
+      <div class="lg-meta">
+        <span class="lg-chip">Zero Lock-In Contracts</span>
+        <span class="lg-chip">24h Written Scope</span>
+        <span class="lg-chip">$20M Public Liability</span>
+      </div>
+    </section>
+
+    <article class="lg-card">
+      <section class="lg-sec">
+        <h2>1. Written Site Scopes &amp; Quotes</h2>
+        <p>Every engagement begins with a tailored written cleaning scope issued within 24 hours of your enquiry or site walk-through. Quotes outline exact areas covered, shift frequency, periodic floor or glass tasks, and transparent pricing with no hidden fees.</p>
+      </section>
+
+      <section class="lg-sec">
+        <h2>2. Zero Lock-In Policy</h2>
+        <p>We earn your business through consistent shift quality rather than rigid multi-year lock-ins. Ongoing commercial cleaning schedules may be adjusted or concluded with standard written notice as agreed in your site schedule.</p>
+      </section>
+
+      <section class="lg-sec">
+        <h2>3. WHS, SWMS &amp; Insurance Compliance</h2>
+        <ul>
+          <li><strong>Insurance:</strong> ADL Facility Services maintains current $20M Public Liability cover and South Australian ReturnToWorkSA coverage.</li>
+          <li><strong>Vetted Crews:</strong> 100% of site cleaners hold current National Police Clearances, plus WWCC clearances for education and childcare sites.</li>
+          <li><strong>Documentation:</strong> Site-specific SWMS, SDS chemical packs, and colour-coded hygiene protocols are supplied before day one.</li>
+        </ul>
+      </section>
+
+      <section class="lg-sec">
+        <h2>4. Site Access, Auditing &amp; Support</h2>
+        <p>Clients provide safe site access, alarm codes/keys where applicable, and water/power utilities required for equipment operation. Our Adelaide supervisors conduct scheduled condition audits and remain available for 24/7 operational support on <a href="tel:0452342956">0452 342 956</a> or <a href="mailto:adlfacilityservices@gmail.com">adlfacilityservices@gmail.com</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="av-footer">
+    <div class="av-footer-inner">
+      <div class="av-footer-grid">
+        <div class="av-footer-brand">
+          <strong>ADL Facility Services</strong>
+          <p>Commercial, medical, and industrial cleaning across Adelaide &amp; Regional South Australia.</p>
+          <div class="av-footer-badges-col">
+            <span class="av-footer-chip">★ 100% Police-Cleared Crews</span>
+            <span class="av-footer-chip"><span class="av-footer-dot"></span> 24h Scope Turnaround Active</span>
+          </div>
+        </div>
+        <div class="av-footer-col">
+          <h5>Services</h5>
+          <a href="services.html">Infection Control</a>
+          <a href="services.html">Commercial Office</a>
+          <a href="services.html">Periodic Services</a>
+          <a href="services.html">Industrial &amp; Handover</a>
+        </div>
+        <div class="av-footer-col">
+          <h5>Company</h5>
+          <a href="industries.html">Industries</a>
+          <a href="our-work.html">Our Work</a>
+          <a href="safety.html">Safety &amp; WHS</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="av-footer-col">
+          <h5>Request a 24h Scope</h5>
+          <p style="font-size:12.5px;color:#4B5563;line-height:1.5;margin-bottom:10px;">Enter your email and we will send a tailored site scope.</p>
+          <form class="av-footer-form" action="quote.html" method="get">
+            <input class="av-footer-input" type="email" placeholder="you@company.com.au" aria-label="Email address">
+            <button class="av-footer-submit" type="submit" aria-label="Request scope">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="av-footer-bottom" style="padding-bottom:24px;border-bottom:1px solid rgba(50,78,144,0.10);">
+        <span>© 2026 ADL Facility Services. All rights reserved.</span>
+        <div style="display:flex;gap:18px;">
+          <a href="terms-and-scope.html">Terms &amp; Scope</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 0 12px;">
+        <span class="av-footer-chip">ISO 9001 Quality</span>
+        <span class="av-footer-chip">WHS &amp; SWMS Certified</span>
+        <span class="av-footer-chip">$20M Public Liability</span>
+        <span class="av-footer-chip">100% Police-Cleared</span>
+        <span class="av-footer-chip">SA Owned &amp; Operated</span>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:clamp(54px,11vw,144px);font-weight:800;letter-spacing:-.04em;line-height:0.86;color:rgba(20,34,68,0.06);user-select:none;margin-top:12px;" aria-hidden="true">adl facility</div>
+  </footer>
+
+  <script>
+    (function(){
+      var dock = document.getElementById('v3Dock');
+      var btn = dock && dock.querySelector('.pd-menu-toggle');
+      if(btn) btn.addEventListener('click', function(){
+        var open = dock.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open);
+      });
+    })();
+  </script>
+  <script src="./adl-quote-drawer.js"></script>
+</body>
+</html>

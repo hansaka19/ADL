@@ -180,13 +180,11 @@
       box-shadow:0 18px 40px rgba(20,34,68,.10);
     }
     .zb-tab-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .zb-tab-pill {
-      display:inline-flex; align-items:center; gap:7px;
-      padding:6px 12px; border-radius:999px;
-      font-size:11px; font-weight:700; letter-spacing:.03em;
+    .zb-tab-kicker {
+      font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
     }
-    .is-tab-navy .zb-tab-pill { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); color:var(--cream); }
-    .is-tab-lime .zb-tab-pill { background:rgba(20,34,68,.09); border:1px solid rgba(20,34,68,.12); color:var(--ink); }
+    .is-tab-navy .zb-tab-kicker { color:rgba(255,255,255,.72); }
+    .is-tab-lime .zb-tab-kicker { color:rgba(20,34,68,.68); }
     .zb-tab-acts { display:flex; align-items:center; gap:7px; }
     .zb-tab-ico {
       width:34px; height:34px; border-radius:50%;
@@ -198,19 +196,17 @@
     .is-tab-lime .zb-tab-ico { background:var(--ink); color:#FFFFFF; }
     .zb-tab-mid strong { display:block; font-size:clamp(30px, 3vw, 38px); font-weight:800; letter-spacing:-.035em; line-height:1.05; margin-bottom:8px; }
     .zb-tab-mid p { font-size:13px; line-height:1.55; margin:0; opacity:.86; }
-    .zb-status-bar {
+    .zb-status-line {
       display:flex; align-items:center; justify-content:space-between; gap:8px;
-      padding:10px 14px; border-radius:14px;
+      padding-top:12px;
+      border-top:1px solid rgba(255,255,255,.16);
       font-size:11.5px; font-weight:600;
     }
-    .is-tab-navy .zb-status-bar { background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); color:#FFFFFF; }
-    .is-tab-lime .zb-status-bar { background:rgba(255,255,255,.68); border:1px solid rgba(20,34,68,.10); color:var(--ink); }
-    .zb-status-dot { width:7px; height:7px; border-radius:50%; background:var(--lime); flex:none; }
-    .is-tab-lime .zb-status-dot { background:var(--navy); }
+    .is-tab-lime .zb-status-line { border-top-color:rgba(20,34,68,.14); }
 
     /* Row 2 Cards: Clinical Photo Card + Police-Cleared Checklist Card */
     .zb-tile.is-clinical {
-      position:relative; overflow:hidden; min-height:240px; padding:22px;
+      position:relative; overflow:hidden; min-height:240px; padding:24px;
       background:var(--ink); color:#FFFFFF;
       box-shadow:0 16px 38px rgba(20,34,68,.14);
     }
@@ -218,7 +214,7 @@
     .zb-tile.is-clinical:hover img { transform:scale(1.06); }
     .zb-tile.is-clinical::after {
       content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-      background:linear-gradient(180deg, rgba(20,34,68,.28) 0%, rgba(20,34,68,.84) 100%);
+      background:linear-gradient(180deg, rgba(20,34,68,.22) 0%, rgba(20,34,68,.84) 100%);
     }
     .zb-tile.is-clinical > * { position:relative; z-index:2; }
     .zb-clin-body h3 { font-size:22px; font-weight:800; letter-spacing:-.025em; margin-bottom:6px; }
@@ -230,14 +226,9 @@
       box-shadow:0 14px 36px rgba(20,34,68,.06);
       color:var(--ink);
     }
-    .zb-vet-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .zb-vet-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:10px; }
     .zb-vet-top h3 { font-size:clamp(22px, 2.4vw, 28px); font-weight:800; letter-spacing:-.03em; color:var(--ink); }
-    .zb-vet-pills { display:flex; flex-wrap:wrap; gap:8px; }
-    .zb-vet-pill {
-      padding:6px 12px; border-radius:999px;
-      background:#FFFFFF; border:1px solid rgba(50,78,144,.16);
-      font-size:11.5px; font-weight:700; color:var(--navy);
-    }
+    .zb-vet-sub { font-size:12px; font-weight:600; color:var(--navy); }
     .zb-vet-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
     .zb-vet-mini {
       padding:14px; border-radius:16px;
@@ -539,7 +530,7 @@
 
         <div class="zb-tile is-tab-navy">
           <div class="zb-tab-head">
-            <span class="zb-tab-pill">Insurance &amp; Compliance</span>
+            <span class="zb-tab-kicker">Insurance &amp; Compliance</span>
             <div class="zb-tab-acts">
               <a class="zb-tab-ico" href="safety.html" aria-label="View safety compliance">↗</a>
             </div>
@@ -548,15 +539,15 @@
             <strong>$20M+ Cover</strong>
             <p>Full public liability, WHS &amp; SWMS documentation delivered before day one.</p>
           </div>
-          <div class="zb-status-bar">
-            <span style="display:inline-flex;align-items:center;gap:8px;"><span class="zb-status-dot"></span>ISO 9001 · 14001 · 45001</span>
+          <div class="zb-status-line">
+            <span>ISO 9001 · 14001 · 45001</span>
             <span>Ready</span>
           </div>
         </div>
 
         <div class="zb-tile is-tab-lime">
           <div class="zb-tab-head">
-            <span class="zb-tab-pill">Fast Turnaround</span>
+            <span class="zb-tab-kicker">Fast Turnaround</span>
             <div class="zb-tab-acts">
               <a class="zb-tab-ico" href="quote.html" aria-label="Get 24h scope">↗</a>
             </div>
@@ -565,8 +556,8 @@
             <strong>24 Hours</strong>
             <p>Tailored written cleaning scope, checklist, and clear transparent pricing.</p>
           </div>
-          <div class="zb-status-bar">
-            <span style="display:inline-flex;align-items:center;gap:8px;"><span class="zb-status-dot"></span>Zero Lock-In Contracts</span>
+          <div class="zb-status-line">
+            <span>Zero Lock-In Contracts</span>
             <span>Active</span>
           </div>
         </div>
@@ -576,8 +567,7 @@
       <div class="zb-bento-row r2">
         <div class="zb-tile is-clinical">
           <img src="hero-concepts/images/work/adl-work-11.jpg" alt="Hospital-grade clinical sanitisation" loading="lazy">
-          <div class="zb-tab-head">
-            <span class="zb-tab-pill" style="background:rgba(20,34,68,.62);border:1px solid rgba(255,255,255,.24);color:#FFF;">Clinical Grade</span>
+          <div class="zb-tab-head" style="justify-content:flex-end;">
             <a class="zb-tab-ico" style="background:#FFFFFF;color:var(--ink);" href="quote.html" aria-label="Request clinical scope">↗</a>
           </div>
           <div class="zb-clin-body">
@@ -589,11 +579,7 @@
         <div class="zb-tile is-vetted">
           <div class="zb-vet-top">
             <h3>Police-Cleared Adelaide Crews</h3>
-            <div class="zb-vet-pills">
-              <span class="zb-vet-pill">National Police Check</span>
-              <span class="zb-vet-pill">WWCC Cleared</span>
-              <span class="zb-vet-pill">BSCAA Member</span>
-            </div>
+            <span class="zb-vet-sub">National Police Check · WWCC · BSCAA Member</span>
           </div>
           <div class="zb-vet-grid">
             <div class="zb-vet-mini"><b>100%</b><span>Police-cleared local staff</span></div>

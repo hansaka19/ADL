@@ -1642,10 +1642,16 @@
     @media (min-width:901px) { header.top-center { top:0 !important; } }
     @media (max-width:900px) { header.top-center { top:14px; padding:0 14px; } .pill-dock { border-radius:999px; } }
     /* Areas of Expertise — Full-Bleed Photo + Frosted ADL Color Melt Cards inside .exp-fan */
+    @media (min-width:961px) {
+      .exp-fan { flex-wrap:nowrap; }
+      .exp-fan:hover .exp-glass.exp-plan-card { margin:0 7px; transform:rotate(0deg); }
+      .exp-fan .exp-glass.exp-plan-card:hover { transform:translateY(-8px) rotate(0deg); z-index:4; }
+    }
     .exp-fan .exp-glass.exp-plan-card {
       position:relative;
-      width:206px;
-      height:316px;
+      width:184px;
+      height:296px;
+      flex:none;
       padding:0;
       border-radius:22px;
       display:flex;
@@ -1679,7 +1685,7 @@
     }
     .exp-bleed-content h3 {
       margin:0;
-      font-size:20px; font-weight:700; line-height:1.08; letter-spacing:-.025em;
+      font-size:18px; font-weight:700; line-height:1.1; letter-spacing:-.025em;
       color:#FFFFFF;
       text-shadow:0 2px 12px rgba(20,34,68,.35);
     }

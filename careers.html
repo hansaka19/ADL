@@ -282,89 +282,82 @@
     .cr-why-card h3 { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px; }
     .cr-why-card p { font-size:13px; line-height:1.55; color:#4B5563; }
 
-    /* CollectUI-Style Hanging Cards — Open Positions (ADL Branded + High Readability) */
-    .cr-hang-stage { position:relative; margin:52px 0 12px; background:#FFFFFF; border:1px solid rgba(50,78,144,.11); border-radius:28px; padding:clamp(26px,3.8vw,44px) clamp(18px,3vw,36px) 26px; box-shadow:0 20px 52px rgba(20,34,68,.06); overflow:hidden; }
-    .cr-hang-header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:28px; }
-    .cr-hang-eyebrow { display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#64748B; margin-bottom:8px; }
-    .cr-hang-eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--sky); }
-    .cr-hang-header h2 { font-size:clamp(28px,3.6vw,40px); font-weight:700; line-height:1.08; letter-spacing:-.03em; color:var(--ink); }
-    .cr-hang-header h2 span { display:block; color:var(--sky); }
-    .cr-hang-head-right { max-width:340px; text-align:right; }
-    .cr-hang-head-right p { font-size:13.5px; line-height:1.55; color:#4B5563; margin-bottom:8px; }
-    .cr-hang-live { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); }
-    .cr-hang-live::before { content:""; width:7px; height:7px; border-radius:50%; background:#22C55E; }
+    .cr-role-tag { padding:4px 10px; border-radius:999px; background:#EEF4FA; color:var(--navy); font-size:11px; font-weight:700; white-space:nowrap; }
 
-    .cr-hang-rail { position:relative; padding-top:46px; }
-    .cr-hang-wire-svg { position:absolute; top:0; left:-2%; width:104%; height:56px; pointer-events:none; z-index:1; }
-    .cr-roles-grid { position:relative; z-index:2; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:start; }
+    /* Accord-Style Stepped Dark Showcase — Open Positions */
+    .cr-acc-frame { margin:52px 0 8px; background:#FFFFFF; border:1px solid rgba(20,34,68,.08); border-radius:28px; padding:clamp(16px,2.6vw,28px) clamp(16px,2.6vw,28px) clamp(26px,3.2vw,38px); box-shadow:0 22px 56px rgba(20,34,68,.07); }
+    .cr-acc-top { position:relative; background:#111214; border-radius:26px; padding:18px; display:grid; grid-template-columns:1fr 0.96fr 1fr; gap:18px; align-items:stretch; min-height:408px; z-index:2; }
 
-    .cr-hang-item { position:relative; transform-origin:top center; transition:transform .5s cubic-bezier(.22,1.25,.36,1); }
-    .cr-hang-item:nth-child(1) { --rest-rot:-1.8deg; margin-top:0px; transform:rotate(var(--rest-rot)); }
-    .cr-hang-item:nth-child(2) { --rest-rot:1.6deg; margin-top:14px; transform:rotate(var(--rest-rot)); }
-    .cr-hang-item:nth-child(3) { --rest-rot:-1.4deg; margin-top:10px; transform:rotate(var(--rest-rot)); }
-    .cr-hang-item:nth-child(4) { --rest-rot:1.9deg; margin-top:2px; transform:rotate(var(--rest-rot)); }
-    .cr-hang-item:hover { transform:rotate(0deg) translateY(-6px); z-index:5; }
+    .cr-acc-card { position:relative; border-radius:20px; padding:22px 22px 20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; color:#FFFFFF; text-decoration:none; overflow:hidden; cursor:pointer; transition:transform .32s cubic-bezier(.22,1.15,.36,1), box-shadow .32s ease, opacity .24s ease; }
+    .cr-acc-card:hover { transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,.35); }
+    .cr-acc-card.is-swapping { opacity:0; transform:translateY(14px) scale(.98); }
+    .cr-acc-card.theme-purple { background:linear-gradient(155deg,#C084FC 0%,#9353D3 52%,#6B3FA0 100%); }
+    .cr-acc-card.theme-mint { background:linear-gradient(155deg,#6EE7B7 0%,#34C792 52%,#16946B 100%); }
+    .cr-acc-card.theme-blue { background:linear-gradient(155deg,#60A5FA 0%,#3B73C7 52%,#22407A 100%); }
+    .cr-acc-card.theme-teal { background:linear-gradient(155deg,#5EEAD4 0%,#22A6B3 52%,#156D7A 100%); }
 
-    .cr-hang-cord { position:absolute; top:-42px; left:50%; transform:translateX(-50%); width:2px; height:44px; background:linear-gradient(180deg, rgba(148,163,184,.55) 0%, rgba(100,116,139,.85) 100%); pointer-events:none; }
-    .cr-hang-cord::before { content:""; position:absolute; top:-4px; left:50%; transform:translateX(-50%); width:7px; height:7px; border-radius:50%; background:#94A3B8; border:1.5px solid #FFFFFF; box-shadow:0 1px 3px rgba(20,34,68,.2); }
-    .cr-hang-clip { position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:28px; height:14px; border-radius:999px; background:linear-gradient(180deg,#E2E8F0 0%,#CBD5E1 100%); border:1px solid #94A3B8; box-shadow:0 3px 6px rgba(20,34,68,.12); z-index:4; pointer-events:none; }
-    .cr-hang-clip::after { content:""; position:absolute; inset:3px 7px; border-radius:999px; background:#F8FAFC; }
+    .cr-acc-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .cr-acc-badge { display:inline-flex; align-items:center; padding:5px 11px; border-radius:999px; background:rgba(17,18,20,.26); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.24); font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#FFFFFF; }
+    .cr-acc-arrow { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); display:grid; place-items:center; font-size:16px; font-weight:600; color:#FFFFFF; transition:transform .24s ease, background .24s ease; flex:none; }
+    .cr-acc-card:hover .cr-acc-arrow { transform:translate(2px,-2px); background:rgba(255,255,255,.28); }
 
-    .cr-role { position:relative; perspective:1200px; min-height:460px; cursor:pointer; }
-    .cr-role-inner { position:relative; width:100%; height:100%; min-height:460px; transform-style:preserve-3d; transition:transform .72s cubic-bezier(.22,1.12,.36,1); }
-    .cr-role.is-flipped .cr-role-inner { transform:rotateY(180deg); }
+    .cr-acc-preview { background:rgba(17,18,20,.30); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.20); border-radius:16px; padding:14px 16px; display:grid; gap:7px; }
+    .cr-acc-prev-row { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:rgba(255,255,255,.86); }
+    .cr-acc-prev-row b { color:#FFFFFF; font-weight:700; text-align:right; }
 
-    .cr-role-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:22px; padding:20px 18px 18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
-    .cr-role-front { background:#FFFFFF; border:1px solid rgba(50,78,144,.13); box-shadow:0 14px 34px rgba(20,34,68,.08), inset 0 1px 0 rgba(255,255,255,.9); }
-    .cr-hang-item:hover .cr-role-front { border-color:rgba(83,162,199,.5); box-shadow:0 24px 48px rgba(20,34,68,.13); }
+    .cr-acc-card-body small { display:block; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.84); margin-bottom:5px; }
+    .cr-acc-card-body h3 { font-size:21px; font-weight:700; line-height:1.2; color:#FFFFFF; letter-spacing:-.02em; margin-bottom:7px; }
+    .cr-acc-card-body p { font-size:13px; line-height:1.52; color:rgba(255,255,255,.92); }
 
-    .cr-role-back { transform:rotateY(180deg); background:linear-gradient(138deg,#EEF6FF 0%,#DCF2FE 34%,#FBFDD8 74%,#E8F7EE 100%); border:1px solid rgba(83,162,199,.38); box-shadow:0 22px 46px rgba(20,34,68,.14), inset 0 1px 2px rgba(255,255,255,.85); }
+    /* Center Dark Column */
+    .cr-acc-center { display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; padding:20px 10px 6px; color:#FFFFFF; }
+    .cr-acc-ring-wrap { position:relative; width:104px; height:104px; display:grid; place-items:center; margin-bottom:10px; }
+    .cr-acc-ring-svg { position:absolute; inset:0; width:100%; height:100%; animation:crSpinSlow 18s linear infinite; }
+    .cr-acc-avatar { width:58px; height:58px; border-radius:50%; background:#FFFFFF; padding:7px; display:grid; place-items:center; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+    .cr-acc-avatar img { width:100%; height:100%; object-fit:contain; }
+    @keyframes crSpinSlow { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
 
-    .cr-role-top { display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:4px; }
-    .cr-role-code { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#64748B; }
-    .cr-role-tag { padding:4px 10px; border-radius:999px; background:#EEF4FA; color:var(--navy); font-size:11px; font-weight:700; white-space:nowrap; border:1px solid rgba(50,78,144,.12); }
+    .cr-acc-sub { font-size:11.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.62); margin-bottom:8px; }
+    .cr-acc-title { font-size:clamp(26px,3vw,36px); font-weight:700; line-height:1.1; letter-spacing:-.03em; color:#FFFFFF; margin-bottom:14px; }
+    .cr-acc-scroll-lbl { font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.68); margin-top:auto; }
 
-    .cr-role-visual { position:relative; border-radius:15px; padding:14px; display:flex; align-items:center; gap:12px; border:1px solid rgba(50,78,144,.08); }
-    .cr-rv-1 { background:linear-gradient(135deg,#EEF5FF 0%,#DCEEFF 100%); }
-    .cr-rv-2 { background:linear-gradient(135deg,#ECFEFF 0%,#DCF4FA 100%); }
-    .cr-rv-3 { background:linear-gradient(135deg,#FBFDD8 0%,#EEF5C6 100%); }
-    .cr-rv-4 { background:linear-gradient(135deg,#F0FDF4 0%,#DCFCE7 100%); }
-    .cr-rv-icon { width:44px; height:44px; border-radius:13px; background:#FFFFFF; color:var(--navy); display:grid; place-items:center; flex:none; box-shadow:0 6px 14px rgba(20,34,68,.09); }
-    .cr-rv-icon svg { width:22px; height:22px; }
-    .cr-rv-info strong { display:block; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.3; }
-    .cr-rv-info span { display:block; font-size:11.5px; font-weight:500; color:#475569; margin-top:2px; }
+    /* Stepped Black Neck + U-Pill Tongue (Exact Silhouette) */
+    .cr-acc-lower { position:relative; }
+    .cr-acc-neck { position:relative; width:34%; min-width:250px; height:64px; margin:0 auto; background:#111214; border-radius:0 0 28px 28px; z-index:3; }
+    .cr-acc-neck::before, .cr-acc-neck::after { content:""; position:absolute; top:0; width:24px; height:24px; pointer-events:none; }
+    .cr-acc-neck::before { left:-24px; background:radial-gradient(circle at 0 100%, transparent 24px, #111214 24.5px); }
+    .cr-acc-neck::after { right:-24px; background:radial-gradient(circle at 100% 100%, transparent 24px, #111214 24.5px); }
 
-    .cr-role h3 { font-size:16.5px; font-weight:700; line-height:1.28; color:var(--ink); margin-bottom:6px; letter-spacing:-.01em; }
-    .cr-role-meta { font-size:12.5px; font-weight:500; line-height:1.45; color:var(--navy); margin-bottom:8px; }
-    .cr-role p { font-size:12.5px; line-height:1.58; color:#4B5563; }
+    .cr-acc-tongue { position:relative; width:116px; height:84px; margin:-24px auto 0; background:#111214; border-radius:0 0 58px 58px; z-index:4; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; }
+    .cr-acc-tongue::before, .cr-acc-tongue::after { content:""; position:absolute; top:24px; width:20px; height:20px; pointer-events:none; }
+    .cr-acc-tongue::before { left:-20px; background:radial-gradient(circle at 0 100%, transparent 20px, #111214 20.5px); }
+    .cr-acc-tongue::after { right:-20px; background:radial-gradient(circle at 100% 100%, transparent 20px, #111214 20.5px); }
 
-    .cr-role-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px solid rgba(50,78,144,.09); margin-top:auto; }
-    .cr-role-btn { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:700; color:var(--navy); text-decoration:none; }
-    .cr-role-btn:hover { color:var(--ink); text-decoration:underline; }
-    .cr-hang-circle { width:32px; height:32px; border-radius:50%; border:0; background:var(--ink); color:#FFFFFF; display:grid; place-items:center; font-size:13px; cursor:pointer; flex:none; transition:transform .24s ease, background .24s ease; }
-    .cr-hang-circle:hover { background:var(--navy); transform:scale(1.08); }
+    .cr-acc-down-btn { width:44px; height:86px; margin-top:-26px; border-radius:999px; border:0; background:#CFD2D8; color:#111214; cursor:pointer; display:grid; place-items:center; box-shadow:0 6px 16px rgba(0,0,0,.28); transition:transform .24s cubic-bezier(.22,1.25,.36,1), background .24s ease; }
+    .cr-acc-down-btn:hover { background:#FFFFFF; transform:translateY(4px); }
+    .cr-acc-down-btn:active { transform:translateY(7px) scale(.96); }
+    .cr-acc-down-btn svg { width:18px; height:18px; transition:transform .24s ease; }
+    .cr-acc-down-btn:hover svg { transform:translateY(2px); }
 
-    .cr-back-specs { display:grid; gap:7px; background:rgba(255,255,255,.68); border:1px solid rgba(50,78,144,.10); border-radius:14px; padding:12px; font-size:12px; color:var(--ink); }
-    .cr-back-row { display:flex; justify-content:space-between; gap:8px; }
-    .cr-back-row span { color:#475569; }
-    .cr-back-row b { font-weight:700; color:var(--ink); text-align:right; }
-    .cr-back-apply { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; height:40px; border-radius:999px; background:var(--navy); color:#FFFFFF; text-decoration:none; font-size:12.5px; font-weight:700; box-shadow:0 8px 18px rgba(50,78,144,.22); transition:background .2s, transform .2s; }
-    .cr-back-apply:hover { background:var(--ink); transform:translateY(-1px); }
+    /* Bottom 4-Stat Curvy Grid Wrapping the Stepped Tongue */
+    .cr-acc-stats-top { display:grid; grid-template-columns:1fr 34% 1fr; align-items:center; margin-top:-96px; position:relative; z-index:1; }
+    .cr-acc-stat { text-align:center; padding:26px 16px 22px; }
+    .cr-acc-stat.is-left { border:1px solid #ECEEF2; border-right:0; border-radius:0 24px 24px 24px; margin-right:16px; }
+    .cr-acc-stat.is-right { border:1px solid #ECEEF2; border-left:0; border-radius:24px 0 24px 24px; margin-left:16px; }
+    .cr-acc-stat strong { display:block; font-size:clamp(26px,3.2vw,36px); font-weight:800; color:#111214; letter-spacing:-.03em; line-height:1.1; }
+    .cr-acc-stat span { display:block; font-size:10.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#9CA3AF; margin-top:4px; }
 
-    .cr-hang-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:16px; border-top:1px solid rgba(50,78,144,.08); font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#64748B; }
+    .cr-acc-stats-bottom { display:grid; grid-template-columns:1fr 1fr; max-width:520px; margin:16px auto 0; border-top:1px solid #ECEEF2; padding-top:12px; }
+    .cr-acc-stats-bottom .cr-acc-stat { padding:14px 16px 6px; }
+    .cr-acc-stats-bottom .cr-acc-stat:first-child { border-right:1px solid #ECEEF2; }
 
-    @media (max-width:1120px) {
-      .cr-roles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
-      .cr-hang-wire-svg { display:none; }
-      .cr-hang-rail { padding-top:12px; }
-      .cr-hang-cord { display:none; }
-      .cr-hang-item:nth-child(n) { margin-top:0; transform:none; }
-      .cr-hang-item:hover { transform:translateY(-5px); }
-      .cr-hang-head-right { text-align:left; }
-    }
-    @media (max-width:680px) {
-      .cr-roles-grid { grid-template-columns:1fr; }
-      .cr-role, .cr-role-inner { min-height:415px; }
+    @media (max-width:960px) {
+      .cr-acc-top { grid-template-columns:1fr; min-height:auto; }
+      .cr-acc-center { order:-1; padding:12px 6px 16px; }
+      .cr-acc-neck { width:62%; min-width:200px; height:48px; }
+      .cr-acc-stats-top { grid-template-columns:1fr 1fr; margin-top:18px; gap:12px; }
+      .cr-acc-stats-spacer { display:none; }
+      .cr-acc-stat.is-left, .cr-acc-stat.is-right { border:1px solid #ECEEF2; border-radius:18px; margin:0; }
     }
 
     .cr-bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:52px; align-items:stretch; }
@@ -459,7 +452,7 @@
     }
 
     @media (max-width:900px) {
-      .cr-why-grid, .cr-bottom-grid, .cr-form { grid-template-columns:1fr; }
+      .cr-why-grid, .cr-roles-grid, .cr-bottom-grid, .cr-form { grid-template-columns:1fr; }
     }
 
     /* Shared Light-Mode SaaS Footer */
@@ -640,225 +633,98 @@
       </article>
     </section>
 
-    <section class="cr-hang-stage" aria-label="Open Positions">
-      <div class="cr-hang-header">
-        <div>
-          <div class="cr-hang-eyebrow">ADL Careers · Adelaide SA</div>
-          <h2>Open positions<span>across Adelaide.</span></h2>
+    <section class="cr-acc-frame" aria-label="Open Positions">
+      <div class="cr-acc-top">
+        <!-- Left Vibrant Position Card -->
+        <article class="cr-acc-card theme-purple" id="accCardLeft" data-role="Commercial Office" tabindex="0" role="button" aria-label="Apply for Commercial Office Cleaner">
+          <div class="cr-acc-card-top">
+            <span class="cr-acc-badge" id="accLeftTag">Part-Time</span>
+            <span class="cr-acc-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="cr-acc-preview">
+            <div class="cr-acc-prev-row"><span>Location</span><b id="accLeftLoc">Adelaide CBD &amp; Inner</b></div>
+            <div class="cr-acc-prev-row"><span>Shift Hours</span><b id="accLeftShift">5:30 PM – 9:30 PM</b></div>
+            <div class="cr-acc-prev-row"><span>Pay Rate</span><b id="accLeftPay">Award + Super</b></div>
+          </div>
+          <div class="cr-acc-card-body">
+            <small id="accLeftEyebrow">01 · ADELAIDE CBD &amp; INNER SUBURBS</small>
+            <h3 id="accLeftTitle">Commercial Office Cleaner</h3>
+            <p id="accLeftDesc">Daily upkeep of corporate offices, boardrooms, kitchens, and washrooms. Ideal for detail-oriented cleaners seeking steady evening hours.</p>
+          </div>
+        </article>
+
+        <!-- Center Dark Column -->
+        <div class="cr-acc-center">
+          <div class="cr-acc-ring-wrap">
+            <svg class="cr-acc-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="accCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="rgba(255,255,255,0.62)" font-size="8.2" font-weight="600" letter-spacing="2.3">
+                <textPath href="#accCirclePath">ADL FACILITY · OPEN POSITIONS · </textPath>
+              </text>
+            </svg>
+            <div class="cr-acc-avatar">
+              <img src="./adl-logo-transparent.png" alt="ADL Facility Services">
+            </div>
+          </div>
+          <div>
+            <div class="cr-acc-sub">ADELAIDE &amp; REGIONAL SA</div>
+            <h2 class="cr-acc-title">Open Positions<br>Join Our Crew</h2>
+          </div>
+          <div class="cr-acc-scroll-lbl" id="accCounter">MORE ROLES · 1–2 OF 8</div>
         </div>
-        <div class="cr-hang-head-right">
-          <p>Current opportunities across Adelaide CBD, North, South, and Regional SA.</p>
-          <span class="cr-hang-live">4 Positions Open · Click Card to Flip</span>
-        </div>
+
+        <!-- Right Vibrant Position Card -->
+        <article class="cr-acc-card theme-mint" id="accCardRight" data-role="Medical & Dental" tabindex="0" role="button" aria-label="Apply for Medical & Dental Suite Cleaner">
+          <div class="cr-acc-card-top">
+            <span class="cr-acc-badge" id="accRightTag">Casual / PT</span>
+            <span class="cr-acc-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="cr-acc-preview">
+            <div class="cr-acc-prev-row"><span>Location</span><b id="accRightLoc">North Adelaide &amp; Norwood</b></div>
+            <div class="cr-acc-prev-row"><span>Shift Hours</span><b id="accRightShift">After-Hours</b></div>
+            <div class="cr-acc-prev-row"><span>Training</span><b id="accRightPay">Full Clinical Onboarding</b></div>
+          </div>
+          <div class="cr-acc-card-body">
+            <small id="accRightEyebrow">02 · NORTH ADELAIDE &amp; NORWOOD</small>
+            <h3 id="accRightTitle">Medical &amp; Dental Suite Cleaner</h3>
+            <p id="accRightDesc">Infection-control cleaning using colour-coded microfibre and hospital-grade disinfectants. Full clinical training provided.</p>
+          </div>
+        </article>
       </div>
 
-      <div class="cr-hang-rail">
-        <svg class="cr-hang-wire-svg" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,10 Q300,32 600,26 T1200,10" fill="none" stroke="#CBD5E1" stroke-width="2" />
-        </svg>
+      <!-- Stepped Black Neck + Downward Arrow Pill Button -->
+      <div class="cr-acc-lower">
+        <div class="cr-acc-neck"></div>
+        <div class="cr-acc-tongue">
+          <button class="cr-acc-down-btn" type="button" id="accNextBtn" aria-label="Show next open positions" title="Click to view more positions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </button>
+        </div>
 
-        <div class="cr-roles-grid">
-          <!-- Role 01 -->
-          <div class="cr-hang-item">
-            <span class="cr-hang-cord" aria-hidden="true"></span>
-            <span class="cr-hang-clip" aria-hidden="true"></span>
-            <article class="cr-role" data-flip-card>
-              <div class="cr-role-inner">
-                <div class="cr-role-face cr-role-front">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 01</span>
-                      <span class="cr-role-tag">Part-Time</span>
-                    </div>
-                    <div class="cr-role-visual cr-rv-1" style="margin:12px 0 14px;">
-                      <div class="cr-rv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
-                      <div class="cr-rv-info"><strong>Evening Shifts</strong><span>5:30 PM – 9:30 PM</span></div>
-                    </div>
-                    <h3>Commercial Office Cleaner</h3>
-                    <div class="cr-role-meta">Adelaide CBD &amp; Inner Suburbs · Evening Shifts (5:30 PM – 9:30 PM)</div>
-                    <p>Daily upkeep of corporate offices, boardrooms, kitchens, and washrooms. Ideal for detail-oriented cleaners seeking steady evening hours.</p>
-                  </div>
-                  <div class="cr-role-foot">
-                    <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="Commercial Office">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip Commercial Office Cleaner card">↺</button>
-                  </div>
-                </div>
-                <div class="cr-role-face cr-role-back">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 01 · ROLE BRIEF</span>
-                      <span class="cr-role-tag">Part-Time</span>
-                    </div>
-                    <h3 style="margin-top:12px;">Commercial Office Cleaner</h3>
-                    <p style="margin-bottom:12px;">Daily upkeep of corporate offices, boardrooms, kitchens, and washrooms. Ideal for detail-oriented cleaners seeking steady evening hours.</p>
-                    <div class="cr-back-specs">
-                      <div class="cr-back-row"><span>Location</span><b>Adelaide CBD &amp; Inner</b></div>
-                      <div class="cr-back-row"><span>Shifts</span><b>5:30 PM – 9:30 PM</b></div>
-                      <div class="cr-back-row"><span>Pay Rate</span><b>Award + Super</b></div>
-                      <div class="cr-back-row"><span>Onboarding</span><b>Paid WHS &amp; Gear</b></div>
-                    </div>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <a class="cr-back-apply" href="#apply-form" data-open-apply data-role="Commercial Office">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip back">↺</button>
-                  </div>
-                </div>
-              </div>
-            </article>
+        <!-- 4-Stat Curvy Grid Wrapping the Stepped Tongue -->
+        <div class="cr-acc-stats-top">
+          <div class="cr-acc-stat is-left">
+            <strong>8+</strong>
+            <span>Open SA Roles</span>
           </div>
-
-          <!-- Role 02 -->
-          <div class="cr-hang-item">
-            <span class="cr-hang-cord" aria-hidden="true"></span>
-            <span class="cr-hang-clip" aria-hidden="true"></span>
-            <article class="cr-role" data-flip-card>
-              <div class="cr-role-inner">
-                <div class="cr-role-face cr-role-front">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 02</span>
-                      <span class="cr-role-tag">Casual / PT</span>
-                    </div>
-                    <div class="cr-role-visual cr-rv-2" style="margin:12px 0 14px;">
-                      <div class="cr-rv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg></div>
-                      <div class="cr-rv-info"><strong>After-Hours Clinical</strong><span>Full Training Provided</span></div>
-                    </div>
-                    <h3>Medical &amp; Dental Suite Cleaner</h3>
-                    <div class="cr-role-meta">North Adelaide &amp; Norwood · After-Hours</div>
-                    <p>Infection-control cleaning using colour-coded microfibre and hospital-grade disinfectants. Full clinical training provided.</p>
-                  </div>
-                  <div class="cr-role-foot">
-                    <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="Medical & Dental">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip Medical & Dental Suite Cleaner card">↺</button>
-                  </div>
-                </div>
-                <div class="cr-role-face cr-role-back">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 02 · ROLE BRIEF</span>
-                      <span class="cr-role-tag">Casual / PT</span>
-                    </div>
-                    <h3 style="margin-top:12px;">Medical &amp; Dental Suite Cleaner</h3>
-                    <p style="margin-bottom:12px;">Infection-control cleaning using colour-coded microfibre and hospital-grade disinfectants. Full clinical training provided.</p>
-                    <div class="cr-back-specs">
-                      <div class="cr-back-row"><span>Location</span><b>North Adelaide &amp; Norwood</b></div>
-                      <div class="cr-back-row"><span>Shifts</span><b>After-Hours</b></div>
-                      <div class="cr-back-row"><span>Protocol</span><b>Colour-Coded Clinical</b></div>
-                      <div class="cr-back-row"><span>Pay Rate</span><b>Award + Super</b></div>
-                    </div>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <a class="cr-back-apply" href="#apply-form" data-open-apply data-role="Medical & Dental">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip back">↺</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Role 03 -->
-          <div class="cr-hang-item">
-            <span class="cr-hang-cord" aria-hidden="true"></span>
-            <span class="cr-hang-clip" aria-hidden="true"></span>
-            <article class="cr-role" data-flip-card>
-              <div class="cr-role-inner">
-                <div class="cr-role-face cr-role-front">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 03</span>
-                      <span class="cr-role-tag">Full-Time</span>
-                    </div>
-                    <div class="cr-role-visual cr-rv-3" style="margin:12px 0 14px;">
-                      <div class="cr-rv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-                      <div class="cr-rv-info"><strong>Day Shifts</strong><span>Machinery &amp; Handovers</span></div>
-                    </div>
-                    <h3>Industrial &amp; Floor Scrubber Operator</h3>
-                    <div class="cr-role-meta">Wingfield &amp; Northern Suburbs · Day Shifts</div>
-                    <p>Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.</p>
-                  </div>
-                  <div class="cr-role-foot">
-                    <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="Industrial & Floors">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip Industrial & Floor Scrubber Operator card">↺</button>
-                  </div>
-                </div>
-                <div class="cr-role-face cr-role-back">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 03 · ROLE BRIEF</span>
-                      <span class="cr-role-tag">Full-Time</span>
-                    </div>
-                    <h3 style="margin-top:12px;">Industrial &amp; Floor Scrubber Operator</h3>
-                    <p style="margin-bottom:12px;">Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.</p>
-                    <div class="cr-back-specs">
-                      <div class="cr-back-row"><span>Location</span><b>Wingfield &amp; North</b></div>
-                      <div class="cr-back-row"><span>Shifts</span><b>Day Shifts</b></div>
-                      <div class="cr-back-row"><span>Equipment</span><b>Scrubbers &amp; Washers</b></div>
-                      <div class="cr-back-row"><span>Pay Rate</span><b>Award + Super</b></div>
-                    </div>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <a class="cr-back-apply" href="#apply-form" data-open-apply data-role="Industrial & Floors">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip back">↺</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Role 04 -->
-          <div class="cr-hang-item">
-            <span class="cr-hang-cord" aria-hidden="true"></span>
-            <span class="cr-hang-clip" aria-hidden="true"></span>
-            <article class="cr-role" data-flip-card>
-              <div class="cr-role-inner">
-                <div class="cr-role-face cr-role-front">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 04</span>
-                      <span class="cr-role-tag">Permanent PT</span>
-                    </div>
-                    <div class="cr-role-visual cr-rv-4" style="margin:12px 0 14px;">
-                      <div class="cr-rv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg></div>
-                      <div class="cr-rv-info"><strong>Afternoon Shifts</strong><span>3:30 PM – 7:30 PM</span></div>
-                    </div>
-                    <h3>School &amp; Childcare Cleaner</h3>
-                    <div class="cr-role-meta">Greater Adelaide · Afternoon Shifts (3:30 PM – 7:30 PM)</div>
-                    <p>Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).</p>
-                  </div>
-                  <div class="cr-role-foot">
-                    <a class="cr-role-btn" href="#apply-form" data-open-apply data-role="School & Childcare">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip School & Childcare Cleaner card">↺</button>
-                  </div>
-                </div>
-                <div class="cr-role-face cr-role-back">
-                  <div>
-                    <div class="cr-role-top">
-                      <span class="cr-role-code">ADL · 04 · ROLE BRIEF</span>
-                      <span class="cr-role-tag">Permanent PT</span>
-                    </div>
-                    <h3 style="margin-top:12px;">School &amp; Childcare Cleaner</h3>
-                    <p style="margin-bottom:12px;">Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).</p>
-                    <div class="cr-back-specs">
-                      <div class="cr-back-row"><span>Location</span><b>Greater Adelaide</b></div>
-                      <div class="cr-back-row"><span>Shifts</span><b>3:30 PM – 7:30 PM</b></div>
-                      <div class="cr-back-row"><span>Clearance</span><b>WWCC Required</b></div>
-                      <div class="cr-back-row"><span>Pay Rate</span><b>Award + Super</b></div>
-                    </div>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <a class="cr-back-apply" href="#apply-form" data-open-apply data-role="School & Childcare">Apply for this role →</a>
-                    <button class="cr-hang-circle" type="button" data-flip-btn aria-label="Flip back">↺</button>
-                  </div>
-                </div>
-              </div>
-            </article>
+          <div class="cr-acc-stats-spacer" aria-hidden="true"></div>
+          <div class="cr-acc-stat is-right">
+            <strong>100%</strong>
+            <span>Police-Cleared Crews</span>
           </div>
         </div>
-      </div>
-
-      <div class="cr-hang-footer">
-        <span>ADL Facility · Open Positions</span>
-        <span>Hover to sway · Click card to flip</span>
+        <div class="cr-acc-stats-bottom">
+          <div class="cr-acc-stat">
+            <strong>48h</strong>
+            <span>Callback Turnaround</span>
+          </div>
+          <div class="cr-acc-stat">
+            <strong>$20M</strong>
+            <span>Insured &amp; WHS Safe</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -967,6 +833,10 @@
                     <label class="cr-chip"><input type="radio" name="role" value="Medical & Dental"><span>Medical &amp; Dental</span></label>
                     <label class="cr-chip"><input type="radio" name="role" value="Industrial & Floors"><span>Industrial &amp; Floors</span></label>
                     <label class="cr-chip"><input type="radio" name="role" value="School & Childcare"><span>School &amp; Childcare</span></label>
+                    <label class="cr-chip"><input type="radio" name="role" value="Aged Care & NDIS"><span>Aged Care &amp; NDIS</span></label>
+                    <label class="cr-chip"><input type="radio" name="role" value="Retail & Hospitality"><span>Retail &amp; Hospitality</span></label>
+                    <label class="cr-chip"><input type="radio" name="role" value="Window & Pressure Wash"><span>Window &amp; Pressure Wash</span></label>
+                    <label class="cr-chip"><input type="radio" name="role" value="Site Supervisor"><span>Site Supervisor</span></label>
                   </div>
                 </div>
                 <div class="cr-field full">
@@ -1187,11 +1057,63 @@
           openDrawer('');
         });
       });
-      /* Hanging Open Positions — Click to Flip Card */
-      document.querySelectorAll('[data-flip-card]').forEach(function(card){
-        card.addEventListener('click', function(e){
-          if(e.target.closest('[data-open-apply]')) return;
-          card.classList.toggle('is-flipped');
+      /* Accord-Style Stepped Showcase — Click Down Arrow to Cycle Open Positions */
+      var accPairs = [
+        [
+          { num:'01', role:'Commercial Office', tag:'Part-Time', theme:'theme-purple', loc:'Adelaide CBD & Inner', shift:'5:30 PM – 9:30 PM', pay:'Award + Super', eyebrow:'01 · ADELAIDE CBD & INNER SUBURBS', title:'Commercial Office Cleaner', desc:'Daily upkeep of corporate offices, boardrooms, kitchens, and washrooms. Ideal for detail-oriented cleaners seeking steady evening hours.' },
+          { num:'02', role:'Medical & Dental', tag:'Casual / PT', theme:'theme-mint', loc:'North Adelaide & Norwood', shift:'After-Hours', pay:'Full Clinical Onboarding', eyebrow:'02 · NORTH ADELAIDE & NORWOOD', title:'Medical & Dental Suite Cleaner', desc:'Infection-control cleaning using colour-coded microfibre and hospital-grade disinfectants. Full clinical training provided.' }
+        ],
+        [
+          { num:'03', role:'Industrial & Floors', tag:'Full-Time', theme:'theme-blue', loc:'Wingfield & North', shift:'Day Shifts', pay:'Award + Super', eyebrow:'03 · WINGFIELD & NORTHERN SUBURBS', title:'Industrial & Floor Scrubber Operator', desc:'Operate ride-on and walk-behind floor scrubbers, high-pressure washers, and builders’ handover detail cleans.' },
+          { num:'04', role:'School & Childcare', tag:'Permanent PT', theme:'theme-teal', loc:'Greater Adelaide', shift:'3:30 PM – 7:30 PM', pay:'WWCC Required', eyebrow:'04 · GREATER ADELAIDE', title:'School & Childcare Cleaner', desc:'Child-safe classroom, playroom, and amenities cleaning. Requires current Working With Children Check (WWCC).' }
+        ],
+        [
+          { num:'05', role:'Aged Care & NDIS', tag:'Casual / PT', theme:'theme-purple', loc:'South & East Suburbs', shift:'7:30 AM – 1:30 PM', pay:'NDIS + Police Check', eyebrow:'05 · SOUTHERN & EASTERN SUBURBS', title:'Aged Care & NDIS Support Cleaner', desc:'Respectful, resident-safe hygiene for aged care facilities and NDIS homes. Requires Police Check & NDIS Worker Screening.' },
+          { num:'06', role:'Retail & Hospitality', tag:'Part-Time', theme:'theme-mint', loc:'CBD, Glenelg & Marion', shift:'Late Night / Early AM', pay:'Award + Penalty', eyebrow:'06 · ADELAIDE CBD, GLENELG & MARION', title:'Retail & Hospitality Night Cleaner', desc:'High-traffic retail floors, glass frontages, kitchens, and amenities prepared spotless before morning opening.' }
+        ],
+        [
+          { num:'07', role:'Window & Pressure Wash', tag:'Full-Time', theme:'theme-blue', loc:'Greater Adelaide & Hills', shift:'Day Shifts (Mon–Fri)', pay:'Licence + White Card', eyebrow:'07 · GREATER ADELAIDE & HILLS', title:'Window & Pressure Wash Technician', desc:'Pure-water pole window systems, exterior facade washing, carparks, and periodic detail work. Licence & White Card required.' },
+          { num:'08', role:'Site Supervisor', tag:'Full-Time', theme:'theme-teal', loc:'Adelaide Metro', shift:'Flexible Full-Time', pay:'Vehicle Allowance', eyebrow:'08 · ADELAIDE METRO', title:'Site Supervisor & Quality Auditor', desc:'Lead site crews, run WHS & ISO 9001 quality audits, onboard new cleaners, and coordinate client walk-throughs.' }
+        ]
+      ];
+      var accIdx = 0;
+      var cardL = document.getElementById('accCardLeft');
+      var cardR = document.getElementById('accCardRight');
+      var nextBtn = document.getElementById('accNextBtn');
+      var counterEl = document.getElementById('accCounter');
+
+      function applyCardData(cardEl, prefix, data){
+        if(!cardEl) return;
+        cardEl.className = 'cr-acc-card ' + data.theme;
+        cardEl.setAttribute('data-role', data.role);
+        cardEl.setAttribute('aria-label', 'Apply for ' + data.title);
+        document.getElementById(prefix + 'Tag').textContent = data.tag;
+        document.getElementById(prefix + 'Loc').textContent = data.loc;
+        document.getElementById(prefix + 'Shift').textContent = data.shift;
+        document.getElementById(prefix + 'Pay').textContent = data.pay;
+        document.getElementById(prefix + 'Eyebrow').textContent = data.eyebrow;
+        document.getElementById(prefix + 'Title').textContent = data.title;
+        document.getElementById(prefix + 'Desc').textContent = data.desc;
+      }
+
+      if(nextBtn && cardL && cardR){
+        nextBtn.addEventListener('click', function(){
+          accIdx = (accIdx + 1) % accPairs.length;
+          cardL.classList.add('is-swapping');
+          cardR.classList.add('is-swapping');
+          setTimeout(function(){
+            var pair = accPairs[accIdx];
+            applyCardData(cardL, 'accLeft', pair[0]);
+            applyCardData(cardR, 'accRight', pair[1]);
+            if(counterEl) counterEl.textContent = 'MORE ROLES · ' + (accIdx * 2 + 1) + '–' + (accIdx * 2 + 2) + ' OF 8';
+          }, 180);
+        });
+      }
+      [cardL, cardR].forEach(function(c){
+        if(!c) return;
+        c.addEventListener('click', function(){ openDrawer(c.getAttribute('data-role') || ''); });
+        c.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDrawer(c.getAttribute('data-role') || ''); }
         });
       });
 

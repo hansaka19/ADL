@@ -96,7 +96,7 @@
       position:relative;
       border-radius:28px;
       overflow:hidden;
-      padding:30px 32px 0;
+      padding:30px 32px 24px;
       background:
         radial-gradient(ellipse 80% 70% at 80% 10%, rgba(83,162,199,.45) 0%, transparent 62%),
         radial-gradient(ellipse 60% 60% at 12% 85%, rgba(50,78,144,.42) 0%, transparent 60%),
@@ -218,31 +218,32 @@
     }
     .ow-tv-ctrl-btn.is-primary:hover { background:var(--cream); border-color:var(--cream); }
 
-    /* Bottom peeking thumbnail strip (signature Smart-TV second row) */
+    /* Bottom clean full-frame thumbnail strip */
     .ow-tv-peek-row {
-      display:flex; gap:14px;
+      display:flex; gap:12px;
       overflow-x:auto;
-      padding:4px 0 0;
+      padding:6px 4px 2px;
       margin-top:4px;
       scrollbar-width:none;
     }
     .ow-tv-peek-row::-webkit-scrollbar { display:none; }
     .ow-tv-peek-thumb {
-      flex:0 0 132px; height:74px;
-      border-radius:10px 10px 0 0;
-      overflow:hidden; border:0; padding:0;
+      flex:0 0 126px; height:86px;
+      border-radius:10px;
+      overflow:hidden; border:2px solid transparent; padding:0;
       background:#0F172A; cursor:pointer;
-      opacity:.65; transform:translateY(6px);
-      transition:opacity .22s ease, transform .22s ease;
+      opacity:.72;
+      transition:opacity .22s ease, transform .22s ease, border-color .22s ease, box-shadow .22s ease;
     }
     .ow-tv-peek-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
     .ow-tv-peek-thumb:hover, .ow-tv-peek-thumb.is-active {
-      opacity:1; transform:translateY(0);
-      box-shadow:0 -4px 16px rgba(207,214,97,.32);
+      opacity:1; transform:translateY(-2px);
+      border-color:var(--lime);
+      box-shadow:0 8px 18px rgba(8,14,32,.38);
     }
 
     @media (max-width:860px) {
-      .ow-tv-stage { padding:22px 18px 0; border-radius:22px; }
+      .ow-tv-stage { padding:22px 18px 18px; border-radius:22px; }
       .ow-tv-body { grid-template-columns:1fr; gap:14px; }
       .ow-tv-nav {
         flex-direction:row; flex-wrap:wrap; gap:6px;
@@ -251,7 +252,7 @@
       .ow-tv-nav-btn { text-align:center; font-size:12.5px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.07); }
       .ow-tv-nav-btn.is-active { background:var(--lime); color:var(--ink); }
       .ow-tv-poster { flex:0 0 154px; height:208px; }
-      .ow-tv-peek-thumb { flex:0 0 104px; height:60px; }
+      .ow-tv-peek-thumb { flex:0 0 104px; height:74px; }
     }
     @media (prefers-reduced-motion:reduce) {
       .ow-tv-poster, .ow-tv-peek-thumb { transition:none; }

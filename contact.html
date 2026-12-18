@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" type="image/png" href="./adl-logo-transparent.png">
-  <title>Contact Us — ADL Facility Services</title>
+  <title>Contacts — ADL Facility Services</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --cream:#FBFDD8; --lime:#CFD661; --sky:#53A2C7; --navy:#324E90; --ink:#142244; }
@@ -45,81 +45,128 @@
       #v3Dock.is-open .pd-link { width:100%; }
     }
 
-    /* Liquid Glass & Chrome Rim CTA (ADL Palette + Magnetic Refraction Hover) */
-    .cr-apply-cta { --bx:50%; --by:50%; --tx:0px; --ty:0px; position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 26px 0 8px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-family:inherit; font-size:14px; font-weight:600; letter-spacing:-.01em; cursor:pointer; background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); background-size:210% 210%; border:1.5px solid rgba(255,255,255,.6); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,34,68,.46), inset 0 0 14px rgba(124,197,223,.32), 0 12px 26px -4px rgba(50,78,144,.38), 0 8px 22px -2px rgba(83,162,199,.40); overflow:visible; transform:translate3d(var(--tx), var(--ty), 0); transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease, border-color .28s ease; animation:crLiquidFlow 7s ease-in-out infinite alternate; }
-    .cr-apply-cta::before { content:""; position:absolute; left:8%; right:8%; bottom:-11px; height:24px; border-radius:999px; background:linear-gradient(90deg, rgba(50,78,144,.52) 0%, rgba(83,162,199,.72) 52%, rgba(207,214,97,.78) 100%); filter:blur(15px); z-index:-1; opacity:.82; transition:opacity .32s ease, transform .32s ease, filter .32s ease; pointer-events:none; }
-    .cr-apply-cta::after { content:""; position:absolute; inset:-4px; border-radius:9999px; border:1.5px solid rgba(83,162,199,.0); background:linear-gradient(120deg, rgba(83,162,199,.22), rgba(207,214,97,.22)); opacity:0; transform:scale(.94); z-index:-2; filter:blur(2px); transition:opacity .35s ease, transform .42s cubic-bezier(.22,1.2,.36,1), border-color .35s ease; pointer-events:none; }
+    /* Architectural Light-Mode Contact Stage (Inspired by Darnit2 Editorial Layout) */
+    .ct-shell { max-width:1320px; margin:0 auto; padding:88px clamp(16px,3.2vw,40px) 16px; }
+    .ct-stage { position:relative; min-height:min(760px, calc(100vh - 116px)); background:linear-gradient(135deg,#FFFFFF 0%,#F8FAFD 58%,#EEF4FA 100%); border:1px solid rgba(50,78,144,.11); border-radius:28px; box-shadow:0 28px 72px rgba(20,34,68,.09); padding:clamp(28px,4vw,52px) clamp(24px,4.5vw,64px) clamp(26px,3.2vw,40px); display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; isolation:isolate; }
+
+    /* Subtle Geometric Facets + Animated Adelaide Street-Map Backdrop */
+    .ct-map-layer { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; transition:transform .45s cubic-bezier(.16,1,.3,1); }
+    .ct-map-svg { position:absolute; right:-4%; top:-6%; width:min(760px, 68%); height:112%; opacity:.95; }
+    .ct-map-fade { position:absolute; inset:0; background:linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,.94) 44%, rgba(248,250,253,.45) 72%, rgba(238,244,250,.15) 100%); pointer-events:none; }
+    .ct-map-road { stroke:rgba(20,34,68,.075); stroke-width:1.4; fill:none; stroke-dasharray:420; stroke-dashoffset:420; animation:ctDrawLine 2.2s cubic-bezier(.22,1,.36,1) .15s forwards; }
+    .ct-map-arterial { stroke:rgba(50,78,144,.14); stroke-width:9; stroke-linecap:round; stroke-linejoin:round; fill:none; stroke-dasharray:900; stroke-dashoffset:900; animation:ctDrawLine 2.4s cubic-bezier(.22,1,.36,1) .25s forwards; }
+    .ct-map-river { stroke:rgba(83,162,199,.22); stroke-width:14; stroke-linecap:round; fill:none; stroke-dasharray:700; stroke-dashoffset:700; animation:ctDrawLine 2.6s cubic-bezier(.22,1,.36,1) .35s forwards; }
+    .ct-map-label { font-family:"Poppins",sans-serif; font-size:9px; font-weight:600; letter-spacing:.14em; fill:rgba(20,34,68,.24); text-transform:uppercase; }
+
+    /* Animated Adelaide Location Pin */
+    .ct-pin-wrap { position:absolute; right:26%; top:47%; z-index:1; pointer-events:none; display:flex; align-items:center; gap:10px; animation:ctPinDrop .85s cubic-bezier(.22,1.3,.36,1) .55s both; }
+    .ct-pin-dot { position:relative; width:16px; height:16px; border-radius:50%; background:var(--navy); border:3px solid #FFFFFF; box-shadow:0 6px 18px rgba(50,78,144,.42); }
+    .ct-pin-dot::before, .ct-pin-dot::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:1.5px solid var(--sky); opacity:0; animation:ctRipple 2.8s cubic-bezier(.16,1,.3,1) infinite; }
+    .ct-pin-dot::after { animation-delay:1.4s; }
+    .ct-pin-tag { padding:5px 12px; border-radius:999px; background:rgba(255,255,255,.88); backdrop-filter:blur(8px); border:1px solid rgba(50,78,144,.14); font-size:11px; font-weight:600; color:var(--ink); box-shadow:0 8px 20px rgba(20,34,68,.08); white-space:nowrap; }
+
+    /* Top Stage Header Row */
+    .ct-top-row { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:16px; animation:ctFadeUp .7s cubic-bezier(.16,1,.3,1) .05s both; }
+    .ct-wordmark { font-size:15px; font-weight:700; letter-spacing:-.02em; color:var(--ink); display:inline-flex; align-items:center; gap:4px; }
+    .ct-wordmark span { color:var(--sky); }
+    .ct-top-phone { font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; letter-spacing:.02em; transition:color .2s; }
+    .ct-top-phone em { font-style:normal; color:#94A3B8; font-weight:500; margin-right:3px; }
+    .ct-top-phone:hover { color:var(--navy); }
+
+    /* Main Content Column */
+    .ct-main-col { position:relative; z-index:2; max-width:660px; padding:clamp(24px,4vh,44px) 0; }
+    .ct-heading-wrap { display:flex; align-items:stretch; gap:18px; margin-bottom:clamp(28px,4vh,42px); animation:ctFadeUp .75s cubic-bezier(.16,1,.3,1) .14s both; }
+    .ct-accent-bar { width:4px; border-radius:99px; background:linear-gradient(180deg, var(--navy) 0%, var(--sky) 100%); transform-origin:top; animation:ctBarGrow .75s cubic-bezier(.22,1,.36,1) .1s both; }
+    .ct-eyebrow { font-size:13px; font-weight:500; color:#64748B; margin-bottom:4px; }
+    .ct-heading-wrap h1 { font-size:clamp(40px,5.4vw,62px); font-weight:700; line-height:1.02; letter-spacing:-.035em; color:var(--ink); }
+
+    /* 3-Column Editorial Contact Metadata */
+    .ct-meta-grid { display:grid; grid-template-columns:1.2fr 0.9fr 1.15fr; gap:24px; margin-bottom:clamp(40px,6vh,68px); animation:ctFadeUp .8s cubic-bezier(.16,1,.3,1) .24s both; }
+    .ct-meta-item h2 { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+    .ct-meta-item h2 svg { width:14px; height:14px; color:var(--navy); flex:none; }
+    .ct-meta-item p, .ct-meta-item a { display:block; font-size:12.5px; line-height:1.6; color:#64748B; text-decoration:none; transition:color .2s; }
+    .ct-meta-item a:hover { color:var(--navy); }
+
+    /* Conversational Step-by-Step "Get in touch" Form (Exact Reference Interaction) */
+    .ct-touch-block { animation:ctFadeUp .85s cubic-bezier(.16,1,.3,1) .34s both; }
+    .ct-touch-label { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; color:var(--ink); margin-bottom:18px; }
+    .ct-touch-label::before { content:""; width:3px; height:14px; border-radius:99px; background:var(--sky); }
+
+    .ct-step-row { display:flex; align-items:center; gap:24px; max-width:560px; }
+    .ct-input-box { flex:1; position:relative; }
+    .ct-step-input { width:100%; border:0; border-bottom:1.5px solid #CBD5E1; background:transparent; padding:10px 0 14px; font-family:inherit; font-size:clamp(20px,2.6vw,28px); font-weight:500; color:var(--ink); outline:none; transition:border-color .25s ease, opacity .22s ease, transform .22s ease; }
+    .ct-step-input::placeholder { color:#94A3B8; font-weight:400; }
+    .ct-step-input:focus { border-bottom-color:var(--navy); }
+    .ct-step-input.is-switching { opacity:0; transform:translateY(8px); }
+
+    .ct-step-bar { position:absolute; left:0; bottom:0; height:2px; background:linear-gradient(90deg,var(--navy),var(--sky)); width:25%; transition:width .4s cubic-bezier(.22,1,.36,1); pointer-events:none; }
+    .ct-step-hints { display:flex; align-items:center; gap:16px; margin-top:10px; flex-wrap:wrap; }
+    .ct-step-hint { font-size:11px; font-weight:600; color:#94A3B8; background:none; border:0; padding:0; font-family:inherit; cursor:pointer; transition:color .2s; }
+    .ct-step-hint.is-active { color:var(--navy); }
+    .ct-step-hint.is-done { color:#16A34A; }
+
+    /* Signature Circular Next Button (Next • →) */
+    .ct-next-btn { display:inline-flex; align-items:center; gap:10px; background:none; border:0; font-family:inherit; font-size:12.5px; font-weight:600; color:var(--ink); cursor:pointer; flex:none; padding:4px 0; transition:color .2s; }
+    .ct-next-dot { width:5px; height:5px; border-radius:50%; background:var(--sky); transition:transform .25s ease, background .25s ease; }
+    .ct-next-circle { width:48px; height:48px; border-radius:50%; border:1.5px solid rgba(20,34,68,.22); background:#FFFFFF; color:var(--ink); display:grid; place-items:center; font-size:16px; box-shadow:0 8px 20px rgba(20,34,68,.07); transition:transform .28s cubic-bezier(.22,1.25,.36,1), border-color .22s, background .22s, color .22s, box-shadow .22s; }
+    .ct-next-btn:hover .ct-next-circle { border-color:var(--navy); background:var(--navy); color:#FFFFFF; transform:scale(1.06) translateX(3px); box-shadow:0 12px 26px rgba(50,78,144,.25); }
+    .ct-next-btn:hover .ct-next-dot { transform:scale(1.5); background:var(--lime); }
+
+    .ct-done-box { display:none; padding:18px 20px; border-radius:16px; background:rgba(207,214,97,.20); border:1px solid var(--lime); max-width:540px; animation:ctFadeUp .45s cubic-bezier(.16,1,.3,1) both; }
+    .ct-done-box.show { display:block; }
+    .ct-done-box strong { display:block; font-size:15px; color:var(--ink); margin-bottom:4px; }
+    .ct-done-box p { font-size:13px; line-height:1.55; color:#475569; margin-bottom:14px; }
+
+    /* Right-Edge Vertical Navigation Rail (Exact Reference Detail) */
+    .ct-side-rail { position:absolute; right:clamp(18px,2.6vw,38px); top:50%; transform:translateY(-50%); z-index:3; display:flex; flex-direction:column; align-items:flex-end; gap:14px; padding-right:16px; border-right:1px solid rgba(20,34,68,.09); }
+    .ct-rail-link { position:relative; font-size:11.5px; font-weight:500; color:#94A3B8; text-decoration:none; padding:2px 0; transition:color .2s; }
+    .ct-rail-link::after { content:""; position:absolute; right:-19px; top:50%; transform:translateY(-50%); width:5px; height:5px; border-radius:50%; background:#CBD5E1; transition:all .24s ease; }
+    .ct-rail-link:hover { color:var(--ink); }
+    .ct-rail-link:hover::after { background:var(--sky); transform:translateY(-50%) scale(1.3); }
+    .ct-rail-link.is-active { color:var(--ink); font-weight:700; }
+    .ct-rail-link.is-active::after { right:-21px; width:9px; height:9px; background:var(--navy); box-shadow:0 0 0 4px rgba(83,162,199,.22); }
+
+    /* Bottom Corner Editorial Strip */
+    .ct-bottom-row { position:relative; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:16px; animation:ctFadeUp .9s cubic-bezier(.16,1,.3,1) .42s both; }
+    .ct-page-num { display:inline-flex; align-items:baseline; gap:6px; font-size:24px; font-weight:600; color:var(--ink); letter-spacing:-.03em; }
+    .ct-page-num small { font-size:11.5px; font-weight:500; color:#94A3B8; }
+    .ct-bottom-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; font-size:12px; font-weight:500; color:#64748B; }
+    .ct-bottom-links a { color:var(--navy); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+    .ct-bottom-links a:hover { text-decoration:underline; }
+
+    /* Liquid Glass & Chrome Rim CTA */
+    .cr-apply-cta { --bx:50%; --by:50%; --tx:0px; --ty:0px; position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:12px; height:48px; padding:0 22px 0 7px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.01em; cursor:pointer; background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); background-size:210% 210%; border:1.5px solid rgba(255,255,255,.6); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,34,68,.46), 0 10px 24px -4px rgba(50,78,144,.36); overflow:visible; transform:translate3d(var(--tx), var(--ty), 0); transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease; }
     .cr-apply-glass { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
     .cr-apply-glass::before { content:""; position:absolute; left:10px; right:10px; top:2px; height:44%; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.08) 70%, transparent 100%); }
     .cr-apply-glass::after { content:""; position:absolute; inset:0; background:radial-gradient(130px circle at var(--bx) var(--by), rgba(255,255,255,.58), rgba(207,214,97,.26) 42%, transparent 72%); opacity:0; transition:opacity .28s ease; }
-    .cr-apply-badge { position:relative; z-index:1; width:36px; height:36px; border-radius:50%; background:#FFFFFF; display:grid; place-items:center; flex:none; box-shadow:0 3px 10px rgba(20,34,68,.22), inset 0 -1px 2px rgba(50,78,144,.14); transition:transform .36s cubic-bezier(.22,1.35,.36,1), box-shadow .3s ease; }
-    .cr-apply-badge svg { width:17px; height:17px; color:var(--navy); transition:transform .32s ease; }
-    .cr-apply-dot { position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; box-shadow:0 0 6px rgba(207,214,97,.95); }
-    .cr-apply-label { position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; text-shadow:0 1px 2px rgba(20,34,68,.28); }
-    .cr-apply-arrow { display:inline-block; transition:transform .32s cubic-bezier(.22,1.3,.36,1); }
-    .cr-apply-cta:hover { transform:translate3d(var(--tx), calc(var(--ty) - 4px), 0) scale(1.03); border-color:rgba(255,255,255,.92); box-shadow:inset 0 2px 4px rgba(255,255,255,.92), inset 0 -3px 8px rgba(20,34,68,.38), inset 0 0 20px rgba(207,214,97,.36), 0 18px 38px -4px rgba(50,78,144,.46), 0 12px 30px -2px rgba(83,162,199,.56); }
-    .cr-apply-cta:hover::before { opacity:1; transform:scaleX(1.1) translateY(3px); filter:blur(18px); }
-    .cr-apply-cta:hover::after { opacity:1; transform:scale(1.04); border-color:rgba(207,214,97,.65); }
+    .cr-apply-badge { position:relative; z-index:1; width:34px; height:34px; border-radius:50%; background:#FFFFFF; display:grid; place-items:center; flex:none; box-shadow:0 3px 10px rgba(20,34,68,.22); }
+    .cr-apply-badge svg { width:16px; height:16px; color:var(--navy); }
+    .cr-apply-dot { position:absolute; top:4px; right:4px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; }
+    .cr-apply-label { position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; }
+    .cr-apply-cta:hover { transform:translate3d(var(--tx), calc(var(--ty) - 3px), 0) scale(1.02); }
     .cr-apply-cta:hover .cr-apply-glass::after { opacity:1; }
-    .cr-apply-cta:hover .cr-apply-badge { transform:scale(1.1) rotate(-8deg); box-shadow:0 6px 14px rgba(20,34,68,.28); }
-    .cr-apply-cta:hover .cr-apply-arrow { transform:translateX(5px); }
-    .cr-apply-cta:active { transform:translate3d(var(--tx), -1px, 0) scale(.985); }
-    @keyframes crLiquidFlow {
-      0% { background-position:0% 50%; }
-      50% { background-position:100% 50%; }
-      100% { background-position:20% 50%; }
+
+    @keyframes ctFadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes ctBarGrow { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+    @keyframes ctDrawLine { to { stroke-dashoffset:0; } }
+    @keyframes ctPinDrop { from { opacity:0; transform:translateY(-20px) scale(.7); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes ctRipple { 0% { opacity:.75; transform:scale(.7); } 100% { opacity:0; transform:scale(2.8); } }
+
+    @media (max-width:1020px) {
+      .ct-side-rail, .ct-pin-wrap { display:none; }
+      .ct-meta-grid { grid-template-columns:1fr; gap:18px; }
     }
-
-    /* Contact Page Layout */
-    .ct-wrap { max-width:1200px; margin:0 auto; padding:104px clamp(20px,4vw,48px) 48px; }
-    .ct-hero { text-align:center; max-width:760px; margin:0 auto 44px; }
-    .ct-pill { display:inline-flex; align-items:center; gap:8px; padding:7px 18px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(50,78,144,.14); color:var(--navy); font-size:12px; font-weight:600; box-shadow:0 6px 16px rgba(20,34,68,.06); margin-bottom:18px; }
-    .ct-pill-dot { width:7px; height:7px; border-radius:50%; background:#16A34A; box-shadow:0 0 0 4px rgba(22,163,74,.14); }
-    .ct-hero h1 { font-size:clamp(34px,5vw,56px); font-weight:700; line-height:1.08; letter-spacing:-.03em; color:var(--ink); margin-bottom:14px; }
-    .ct-hero h1 span { color:var(--navy); }
-    .ct-hero p { font-size:15.5px; line-height:1.65; color:#4B5563; max-width:56ch; margin:0 auto; }
-
-    .ct-grid { display:grid; grid-template-columns:0.95fr 1.15fr; gap:26px; align-items:start; }
-    .ct-info { display:grid; gap:14px; }
-    .ct-card { background:#FFFFFF; border:1px solid rgba(50,78,144,.12); border-radius:20px; padding:22px 24px; box-shadow:0 12px 30px rgba(20,34,68,.05); transition:transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
-    .ct-card:hover { transform:translateY(-3px); border-color:rgba(83,162,199,.38); box-shadow:0 18px 36px rgba(20,34,68,.08); }
-    .ct-card small { display:block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--sky); margin-bottom:6px; }
-    .ct-card h2, .ct-card a.ct-link { font-size:19px; font-weight:700; color:var(--ink); text-decoration:none; letter-spacing:-.01em; display:inline-block; }
-    .ct-card a.ct-link:hover { color:var(--navy); text-decoration:underline; }
-    .ct-card p { font-size:13px; line-height:1.6; color:#4B5563; margin-top:6px; }
-
-    .ct-scope-card { background:linear-gradient(145deg,#142244 0%,#284688 65%,#324E90 100%); color:#FFFFFF; border-radius:22px; padding:26px 24px; box-shadow:0 18px 40px rgba(20,34,68,.18); }
-    .ct-scope-card small { display:block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); margin-bottom:6px; }
-    .ct-scope-card h2 { font-size:20px; font-weight:700; color:#FFFFFF; margin-bottom:8px; }
-    .ct-scope-card p { font-size:13px; line-height:1.55; color:rgba(255,255,255,.82); margin-bottom:18px; }
-
-    .ct-form-card { background:#FFFFFF; border:1px solid rgba(50,78,144,.12); border-radius:24px; padding:30px; box-shadow:0 18px 44px rgba(20,34,68,.07); }
-    .ct-form-card h2 { font-size:22px; font-weight:700; color:var(--ink); margin-bottom:4px; }
-    .ct-form-sub { font-size:13px; color:#4B5563; margin-bottom:20px; }
-    .ct-topics-label { display:block; font-size:12px; font-weight:600; color:var(--ink); margin-bottom:8px; }
-    .ct-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
-    .ct-chip { position:relative; cursor:pointer; }
-    .ct-chip input { position:absolute; opacity:0; pointer-events:none; }
-    .ct-chip span { display:inline-flex; align-items:center; padding:7px 14px; border-radius:999px; border:1px solid #D1D5DB; background:#F8FAFC; font-size:12px; font-weight:500; color:var(--ink); transition:all .2s ease; }
-    .ct-chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#FFFFFF; box-shadow:0 4px 12px rgba(50,78,144,.22); }
-
-    .ct-frow { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .ct-field { display:grid; gap:6px; margin-bottom:14px; }
-    .ct-field label { font-size:12px; font-weight:600; color:var(--ink); }
-    .ct-field input, .ct-field textarea { width:100%; padding:11px 14px; border:1.5px solid #D1D5DB; border-radius:12px; font-family:inherit; font-size:13.5px; color:var(--ink); background:#FFFFFF; outline:none; transition:border-color .2s, box-shadow .2s; }
-    .ct-field input:focus, .ct-field textarea:focus { border-color:var(--sky); box-shadow:0 0 0 3px rgba(83,162,199,.15); }
-    .ct-field textarea { min-height:110px; resize:vertical; }
-
-    .ct-done { display:none; margin-top:16px; padding:16px 18px; border-radius:14px; background:rgba(207,214,97,.22); border:1px solid var(--lime); font-size:13.5px; line-height:1.6; color:var(--ink); }
-    .ct-done.show { display:block; }
-
-    @media (max-width:900px) {
-      .ct-grid, .ct-frow { grid-template-columns:1fr; }
-      .ct-form-card { padding:22px 18px; }
+    @media (max-width:640px) {
+      .ct-step-row { flex-direction:column; align-items:flex-start; gap:16px; }
+      .ct-input-box { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .ct-map-road, .ct-map-arterial, .ct-map-river, .ct-pin-wrap, .ct-pin-dot::before, .ct-pin-dot::after,
+      .ct-top-row, .ct-heading-wrap, .ct-accent-bar, .ct-meta-grid, .ct-touch-block, .ct-bottom-row { animation:none !important; stroke-dashoffset:0 !important; }
     }
 
     /* Shared Light-Mode SaaS Footer */
-    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
+    .av-footer { width:100vw; margin-left:calc(50% - 50vw); margin-top:64px; padding:80px clamp(24px,5vw,72px) 24px; background:#EEF4FA; border-top:1px solid #E5E7EB; color:var(--ink); overflow:hidden; }
     .av-footer-inner { width:100%; max-width:1200px; margin:0 auto; }
     .av-footer-grid { display:grid; grid-template-columns:1.35fr 0.85fr 0.85fr 1.15fr; gap:32px; padding-bottom:40px; border-bottom:1px solid rgba(50,78,144,.12); }
     .av-footer-brand strong { display:block; font-size:18px; font-weight:700; color:var(--ink); margin-bottom:8px; }
@@ -161,80 +208,135 @@
     </nav>
   </header>
 
-  <main class="ct-wrap">
-    <section class="ct-hero">
-      <span class="ct-pill"><span class="ct-pill-dot"></span> Adelaide &amp; Regional South Australia</span>
-      <h1>Let’s talk about <span>your site.</span></h1>
-      <p>Reach our Adelaide operations team directly by phone or email, or send a quick message below and we will respond within one business day.</p>
-    </section>
+  <main class="ct-shell">
+    <section class="ct-stage" id="contactStage" aria-label="ADL Facility Services Contacts">
+      <!-- Architectural Light-Mode Animated Adelaide Street-Map Backdrop -->
+      <div class="ct-map-layer" id="ctMapLayer" aria-hidden="true">
+        <svg class="ct-map-svg" viewBox="0 0 760 760" fill="none">
+          <!-- Subtle diagonal architectural light facet -->
+          <polygon points="180,0 760,0 760,760 440,760" fill="rgba(50,78,144,0.025)" />
+          <polygon points="340,0 760,260 560,760 220,420" fill="rgba(83,162,199,0.03)" />
+          <!-- River Torrens soft curve -->
+          <path class="ct-map-river" d="M 60,240 C 180,220 270,285 380,250 C 490,215 600,175 740,210" />
+          <!-- Adelaide CBD arterial road -->
+          <path class="ct-map-arterial" d="M 260,10 L 385,220 L 420,410 L 620,740" />
+          <!-- Fine architectural grid lines -->
+          <path class="ct-map-road" d="M 140,120 L 720,120 M 160,310 L 730,310 M 200,450 L 720,450 M 260,590 L 710,590" />
+          <path class="ct-map-road" d="M 260,80 L 260,680 M 440,60 L 440,700 M 590,90 L 590,710" />
+          <path class="ct-map-road" d="M 420,410 L 560,340 L 680,420" />
+          <text class="ct-map-label" x="395" y="298">NORTH TERRACE</text>
+          <text class="ct-map-label" x="458" y="472" transform="rotate(52 458 472)">KING WILLIAM ST</text>
+          <text class="ct-map-label" x="210" y="218">RIVER TORRENS</text>
+        </svg>
+        <div class="ct-map-fade"></div>
+      </div>
 
-    <section class="ct-grid" aria-label="Contact details and enquiry form">
-      <div class="ct-info">
-        <div class="ct-card">
-          <small>01 · Direct Phone</small>
-          <a class="ct-link" href="tel:0452342956">0452 342 956</a>
-          <p>Mon–Fri 8:30am–5:30pm · After-hours &amp; weekend site support.</p>
+      <!-- Pulsing Adelaide Pin -->
+      <div class="ct-pin-wrap" aria-hidden="true">
+        <span class="ct-pin-dot"></span>
+        <span class="ct-pin-tag">Adelaide &amp; Regional SA</span>
+      </div>
+
+      <!-- Top Bar Inside Stage -->
+      <div class="ct-top-row">
+        <div class="ct-wordmark">ADL<span>Facility</span></div>
+        <a class="ct-top-phone" href="tel:0452342956"><em>0452</em> 342 956</a>
+      </div>
+
+      <!-- Left Editorial Column -->
+      <div class="ct-main-col">
+        <div class="ct-heading-wrap">
+          <span class="ct-accent-bar" aria-hidden="true"></span>
+          <div>
+            <div class="ct-eyebrow">How to contact us</div>
+            <h1>Contacts</h1>
+          </div>
         </div>
-        <div class="ct-card">
-          <small>02 · Email</small>
-          <a class="ct-link" href="mailto:adlfacilityservices@gmail.com">adlfacilityservices@gmail.com</a>
-          <p>For quotes, capability statements, and site walk-throughs.</p>
+
+        <div class="ct-meta-grid">
+          <div class="ct-meta-item">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Service Area
+            </h2>
+            <p>Adelaide &amp; Regional SA<br>ADL Facility Services Pty Ltd<br>ABN 94 694 260 994</p>
+          </div>
+          <div class="ct-meta-item">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Phone
+            </h2>
+            <a href="tel:0452342956">0452 342 956</a>
+            <p>Mon–Fri 8:30am–5:30pm<br>24/7 Site Support</p>
+          </div>
+          <div class="ct-meta-item">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              E-mail
+            </h2>
+            <a href="mailto:adlfacilityservices@gmail.com">adlfacilityservices@gmail.com</a>
+            <p>Quotes, capability statements &amp; walk-throughs</p>
+          </div>
         </div>
-        <div class="ct-card">
-          <small>03 · Service Area &amp; Registration</small>
-          <h2>Adelaide &amp; Regional SA</h2>
-          <p>ADL Facility Services Pty Ltd · ABN 94 694 260 994 · $20M Public Liability.</p>
-        </div>
-        <div class="ct-scope-card">
-          <small>04 · Need a tailored scope?</small>
-          <h2>Request a 24h Site Scope</h2>
-          <p>Tap-to-select your facility type, frequency, and Adelaide suburb in under 60 seconds.</p>
-          <a class="cr-apply-cta" href="quote.html">
-            <span class="cr-apply-glass" aria-hidden="true"></span>
-            <span class="cr-apply-badge" aria-hidden="true">
-              <span class="cr-apply-dot"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <span class="cr-apply-label">Get a Free Quote <span class="cr-apply-arrow">→</span></span>
-          </a>
+
+        <!-- Conversational 4-Step Animated Get in Touch Input -->
+        <div class="ct-touch-block">
+          <div class="ct-touch-label">Get in touch</div>
+
+          <form id="ctStepForm" autocomplete="off">
+            <div class="ct-step-row">
+              <div class="ct-input-box">
+                <input class="ct-step-input" id="ctStepInput" type="text" placeholder="Enter your name" aria-label="Contact enquiry input" required>
+                <span class="ct-step-bar" id="ctStepBar"></span>
+              </div>
+              <button class="ct-next-btn" type="submit" id="ctNextBtn">
+                <span id="ctNextText">Next</span>
+                <span class="ct-next-dot" aria-hidden="true"></span>
+                <span class="ct-next-circle" id="ctNextArrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="ct-step-hints" id="ctStepHints">
+              <button type="button" class="ct-step-hint is-active" data-step="0">01 Enter your name</button>
+              <button type="button" class="ct-step-hint" data-step="1">02 Phone or e-mail</button>
+              <button type="button" class="ct-step-hint" data-step="2">03 Adelaide suburb</button>
+              <button type="button" class="ct-step-hint" data-step="3">04 Site details</button>
+            </div>
+          </form>
+
+          <div class="ct-done-box" id="ctDoneBox" role="status">
+            <strong>Message received.</strong>
+            <p id="ctDoneMsg">Thank you — our Adelaide operations team will get back to you within one business day, or call <a href="tel:0452342956" style="color:var(--navy);font-weight:700;">0452 342 956</a>.</p>
+            <a class="cr-apply-cta" href="quote.html">
+              <span class="cr-apply-glass" aria-hidden="true"></span>
+              <span class="cr-apply-badge" aria-hidden="true">
+                <span class="cr-apply-dot"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="cr-apply-label">Request a 24h Scope →</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <form class="ct-form-card" id="contactForm">
-        <h2>Send a message</h2>
-        <p class="ct-form-sub">No lock-in quotes · 100% Police-Cleared &amp; WHS compliant crews.</p>
+      <!-- Right-Edge Vertical Navigation Rail -->
+      <aside class="ct-side-rail" aria-label="Site sections">
+        <a class="ct-rail-link" href="hero-concepts/v4-3-salesmore-split.html">Home</a>
+        <a class="ct-rail-link" href="services.html">Our services</a>
+        <a class="ct-rail-link" href="industries.html">Industries</a>
+        <a class="ct-rail-link" href="our-work.html">Our work</a>
+        <a class="ct-rail-link" href="safety.html">Safety &amp; WHS</a>
+        <a class="ct-rail-link" href="careers.html">Careers</a>
+        <a class="ct-rail-link is-active" href="contact.html">Contacts</a>
+      </aside>
 
-        <span class="ct-topics-label">Enquiry Topic</span>
-        <div class="ct-chips">
-          <label class="ct-chip"><input type="radio" name="topic" value="General Enquiry" checked><span>General Enquiry</span></label>
-          <label class="ct-chip"><input type="radio" name="topic" value="Site Walk-Through"><span>Site Walk-Through</span></label>
-          <label class="ct-chip"><input type="radio" name="topic" value="Capability Statement"><span>Capability Statement</span></label>
-          <label class="ct-chip"><input type="radio" name="topic" value="Urgent Support"><span>Urgent Support</span></label>
+      <!-- Bottom Editorial Corner Strip -->
+      <div class="ct-bottom-row">
+        <div class="ct-page-num">07 <small>/ 07</small></div>
+        <div class="ct-bottom-links">
+          <span>$20M Public Liability · 100% Police-Cleared</span>
+          <a href="quote.html">Request 24h Quote ↗</a>
         </div>
-
-        <div class="ct-frow">
-          <div class="ct-field"><label for="cname">Name / Organisation</label><input id="cname" required placeholder="Jane Smith, Acme Corp"></div>
-          <div class="ct-field"><label for="cphone">Phone</label><input id="cphone" type="tel" required placeholder="04XX XXX XXX"></div>
-        </div>
-        <div class="ct-frow">
-          <div class="ct-field"><label for="cemail">Email</label><input id="cemail" type="email" required placeholder="you@company.com.au"></div>
-          <div class="ct-field"><label for="csuburb">Suburb / Location</label><input id="csuburb" placeholder="Adelaide CBD, Norwood"></div>
-        </div>
-        <div class="ct-field"><label for="cmsg">How can we help?</label><textarea id="cmsg" required placeholder="Tell us about your site, hours, or questions..."></textarea></div>
-
-        <button class="cr-apply-cta" type="submit" id="contactSubmit">
-          <span class="cr-apply-glass" aria-hidden="true"></span>
-          <span class="cr-apply-badge" aria-hidden="true">
-            <span class="cr-apply-dot"></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg>
-          </span>
-          <span class="cr-apply-label">Send Message <span class="cr-apply-arrow">→</span></span>
-        </button>
-
-        <div class="ct-done" id="cdone" role="status">
-          <strong>Message received.</strong> Thank you — our Adelaide operations team will get back to you within one business day, or call <a href="tel:0452342956" style="color:var(--navy);font-weight:700;">0452 342 956</a>.
-        </div>
-      </form>
+      </div>
     </section>
   </main>
 
@@ -300,30 +402,80 @@
         btn.setAttribute('aria-expanded', open);
       });
 
-      var form = document.getElementById('contactForm');
-      if(form) form.addEventListener('submit', function(e){
-        e.preventDefault();
-        document.getElementById('contactSubmit').style.display = 'none';
-        document.getElementById('cdone').classList.add('show');
-      });
-
-      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-        document.querySelectorAll('.cr-apply-cta').forEach(function(ctaBtn){
-          ctaBtn.addEventListener('mousemove', function(e){
-            var r = ctaBtn.getBoundingClientRect();
-            var x = (e.clientX - r.left) / r.width;
-            var y = (e.clientY - r.top) / r.height;
-            ctaBtn.style.setProperty('--bx', (x * 100).toFixed(1) + '%');
-            ctaBtn.style.setProperty('--by', (y * 100).toFixed(1) + '%');
-            ctaBtn.style.setProperty('--tx', ((x - 0.5) * 8).toFixed(2) + 'px');
-            ctaBtn.style.setProperty('--ty', ((y - 0.5) * 6).toFixed(2) + 'px');
-          });
-          ctaBtn.addEventListener('mouseleave', function(){
-            ctaBtn.style.setProperty('--tx', '0px');
-            ctaBtn.style.setProperty('--ty', '0px');
-          });
+      /* Subtle parallax on Adelaide map backdrop */
+      var stage = document.getElementById('contactStage');
+      var mapLayer = document.getElementById('ctMapLayer');
+      if(stage && mapLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        stage.addEventListener('mousemove', function(e){
+          var r = stage.getBoundingClientRect();
+          var dx = ((e.clientX - r.left) / r.width - 0.5) * -14;
+          var dy = ((e.clientY - r.top) / r.height - 0.5) * -10;
+          mapLayer.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+        });
+        stage.addEventListener('mouseleave', function(){
+          mapLayer.style.transform = 'translate3d(0,0,0)';
         });
       }
+
+      /* Conversational 4-Step Animated Input */
+      var steps = [
+        { key:'name', placeholder:'Enter your name', type:'text', btn:'Next' },
+        { key:'contact', placeholder:'Enter phone or e-mail', type:'text', btn:'Next' },
+        { key:'suburb', placeholder:'Enter Adelaide suburb', type:'text', btn:'Next' },
+        { key:'message', placeholder:'Tell us about your site', type:'text', btn:'Send' }
+      ];
+      var answers = {};
+      var cur = 0;
+      var form = document.getElementById('ctStepForm');
+      var input = document.getElementById('ctStepInput');
+      var bar = document.getElementById('ctStepBar');
+      var nextText = document.getElementById('ctNextText');
+      var nextArrow = document.getElementById('ctNextArrow');
+      var hints = document.querySelectorAll('.ct-step-hint');
+      var doneBox = document.getElementById('ctDoneBox');
+      var doneMsg = document.getElementById('ctDoneMsg');
+
+      function renderStep(idx){
+        cur = idx;
+        input.classList.add('is-switching');
+        setTimeout(function(){
+          input.type = steps[cur].type;
+          input.placeholder = steps[cur].placeholder;
+          input.value = answers[steps[cur].key] || '';
+          bar.style.width = ((cur + 1) / steps.length * 100) + '%';
+          nextText.textContent = steps[cur].btn;
+          nextArrow.textContent = cur === steps.length - 1 ? '✓' : '→';
+          hints.forEach(function(h, i){
+            h.classList.toggle('is-active', i === cur);
+            h.classList.toggle('is-done', i < cur && !!answers[steps[i].key]);
+          });
+          input.classList.remove('is-switching');
+          input.focus();
+        }, 160);
+      }
+
+      hints.forEach(function(h){
+        h.addEventListener('click', function(){
+          answers[steps[cur].key] = input.value.trim();
+          renderStep(Number(h.getAttribute('data-step')));
+        });
+      });
+
+      if(form) form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var val = input.value.trim();
+        if(!val){ input.focus(); return; }
+        answers[steps[cur].key] = val;
+        if(cur < steps.length - 1){
+          renderStep(cur + 1);
+        } else {
+          form.style.display = 'none';
+          if(doneMsg && answers.name){
+            doneMsg.innerHTML = 'Thanks <strong>' + answers.name.replace(/</g,'&lt;') + '</strong> — our Adelaide operations team will follow up within one business day, or call <a href="tel:0452342956" style="color:var(--navy);font-weight:700;">0452 342 956</a>.';
+          }
+          doneBox.classList.add('show');
+        }
+      });
     })();
   </script>
 </body>

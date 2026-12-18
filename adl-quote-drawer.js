@@ -1,0 +1,251 @@
+/* ADL Facility Services — Floating Right-Side 3-Step Quote Drawer (Careers Sheet Style) */
+(function(){
+  if (window.__adlQuoteDrawerLoaded) return;
+  window.__adlQuoteDrawerLoaded = true;
+
+  var inSubdir = /\/hero-concepts\//.test(location.pathname);
+  var logoSrc = inSubdir ? '../adl-logo-transparent.png' : './adl-logo-transparent.png';
+
+  var css = [
+    '.aqd-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.40);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .32s ease;display:flex;justify-content:flex-end;align-items:stretch;padding:16px;font-family:"Poppins",sans-serif;color:#142244;}',
+    '.aqd-backdrop.is-open{opacity:1;pointer-events:auto;}',
+    '.aqd-drawer{position:relative;width:min(700px,calc(100vw - 32px));max-height:calc(100vh - 32px);background:#FFFFFF;border-radius:24px;box-shadow:-24px 28px 80px rgba(15,23,42,.24),0 0 0 1px rgba(20,34,68,.06);display:flex;flex-direction:column;overflow:hidden;transform:translateX(64px) scale(.96);opacity:0;transition:transform .48s cubic-bezier(.22,1.12,.36,1),opacity .32s ease;}',
+    '.aqd-backdrop.is-open .aqd-drawer{transform:translateX(0) scale(1);opacity:1;}',
+    '.aqd-head{position:relative;padding:24px 28px 18px;text-align:center;background:linear-gradient(180deg,#E5F1FF 0%,#F5F9FF 62%,#FFFFFF 100%);border-bottom:1px solid #F1F5F9;flex:none;}',
+    '.aqd-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(20,34,68,.10);background:rgba(255,255,255,.88);color:#142244;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .18s,transform .18s;}',
+    '.aqd-close:hover{background:#FFFFFF;transform:rotate(90deg);}',
+    '.aqd-avatars{display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;}',
+    '.aqd-av{width:36px;height:36px;border-radius:50%;border:2.5px solid #FFFFFF;display:grid;place-items:center;font-size:11px;font-weight:700;color:#FFFFFF;box-shadow:0 4px 12px rgba(20,34,68,.12);margin-left:-8px;}',
+    '.aqd-av:first-child{margin-left:0;background:linear-gradient(135deg,#324E90,#53A2C7);}',
+    '.aqd-av:nth-child(2){width:44px;height:44px;background:#FFFFFF;padding:5px;z-index:2;}',
+    '.aqd-av:nth-child(2) img{width:100%;height:100%;object-fit:contain;}',
+    '.aqd-av:nth-child(3){background:linear-gradient(135deg,#142244,#324E90);}',
+    '.aqd-head h2{font-size:20px;font-weight:700;color:#142244;letter-spacing:-.02em;margin:0 0 3px;}',
+    '.aqd-head p{font-size:12.5px;color:#64748B;margin:0;}',
+    '.aqd-body{display:grid;grid-template-columns:196px 1fr;flex:1;min-height:0;overflow:hidden;}',
+    '.aqd-side{background:#FAFBFD;border-right:1px solid #F1F5F9;padding:16px 12px;display:flex;flex-direction:column;gap:6px;}',
+    '.aqd-side-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94A3B8;padding:4px 10px 6px;}',
+    '.aqd-tab{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:#475569;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;transition:all .18s;}',
+    '.aqd-tab span{display:inline-flex;align-items:center;gap:8px;}',
+    '.aqd-tab .chev{font-size:14px;opacity:.4;transition:transform .2s,opacity .2s;}',
+    '.aqd-tab:hover{background:#FFFFFF;color:#142244;}',
+    '.aqd-tab.is-active{background:#FFFFFF;color:#324E90;border-color:rgba(50,78,144,.14);box-shadow:0 4px 12px rgba(20,34,68,.06);}',
+    '.aqd-tab.is-active .chev{opacity:1;transform:translateX(2px);color:#324E90;}',
+    '.aqd-prog{margin-top:auto;padding:10px 8px 4px;}',
+    '.aqd-prog small{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#64748B;margin-bottom:6px;}',
+    '.aqd-track{height:5px;border-radius:999px;background:#E2E8F0;overflow:hidden;}',
+    '.aqd-bar{height:100%;width:33.33%;border-radius:999px;background:linear-gradient(90deg,#324E90,#53A2C7);transition:width .35s cubic-bezier(.22,1,.36,1);}',
+    '.aqd-main{padding:20px 24px;overflow-y:auto;display:flex;flex-direction:column;}',
+    '.aqd-pane{display:none;animation:aqdSlide .3s cubic-bezier(.22,1,.36,1) both;}',
+    '.aqd-pane.is-active{display:flex;flex-direction:column;flex:1;}',
+    '@keyframes aqdSlide{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}',
+    '.aqd-title{font-size:15.5px;font-weight:700;color:#142244;margin-bottom:13px;}',
+    '.aqd-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;}',
+    '.aqd-field{display:flex;flex-direction:column;gap:5px;}',
+    '.aqd-field.full{grid-column:1 / -1;}',
+    '.aqd-field label{font-size:11.5px;font-weight:600;color:#475569;}',
+    '.aqd-field input,.aqd-field textarea{width:100%;padding:0 12px;border:1px solid #E2E8F0;border-radius:11px;background:#F8FAFC;font-family:inherit;font-size:13px;color:#142244;outline:none;transition:border-color .18s,background .18s,box-shadow .18s;}',
+    '.aqd-field input{height:40px;}',
+    '.aqd-field textarea{padding:10px 12px;min-height:72px;resize:vertical;}',
+    '.aqd-field input:focus,.aqd-field textarea:focus{border-color:#53A2C7;background:#FFFFFF;box-shadow:0 0 0 3px rgba(83,162,199,.14);}',
+    '.aqd-chips{display:flex;flex-wrap:wrap;gap:7px;}',
+    '.aqd-chip{position:relative;cursor:pointer;}',
+    '.aqd-chip input{position:absolute;opacity:0;pointer-events:none;}',
+    '.aqd-chip span{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;border:1px solid #E2E8F0;background:#F8FAFC;font-size:12px;font-weight:500;color:#142244;transition:all .16s ease;user-select:none;}',
+    '.aqd-chip:hover span{border-color:#53A2C7;}',
+    '.aqd-chip input:checked + span{background:#324E90;border-color:#324E90;color:#FFFFFF;font-weight:600;box-shadow:0 4px 10px rgba(50,78,144,.22);}',
+    '.aqd-quiz{display:flex;flex-direction:column;gap:9px;}',
+    '.aqd-qrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:13px;background:#F8FAFC;border:1px solid #E2E8F0;}',
+    '.aqd-qq{font-size:12px;font-weight:600;color:#142244;line-height:1.35;}',
+    '.aqd-qq small{display:block;font-size:10.5px;font-weight:400;color:#64748B;margin-top:2px;}',
+    '.aqd-yn-pair{display:inline-flex;gap:5px;flex:none;}',
+    '.aqd-yn{position:relative;cursor:pointer;}',
+    '.aqd-yn input{position:absolute;opacity:0;pointer-events:none;}',
+    '.aqd-yn span{display:inline-flex;align-items:center;justify-content:center;min-width:50px;height:30px;padding:0 10px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:11.5px;font-weight:700;color:#475569;transition:all .16s ease;user-select:none;}',
+    '.aqd-yn.is-yes input:checked + span{background:#16A34A;border-color:#16A34A;color:#FFFFFF;box-shadow:0 4px 10px rgba(22,163,74,.25);}',
+    '.aqd-yn.is-no input:checked + span{background:#142244;border-color:#142244;color:#FFFFFF;}',
+    '.aqd-foot{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;}',
+    '.aqd-ghost{height:40px;padding:0 16px;border-radius:999px;border:1px solid #D1D5DB;background:#FFFFFF;color:#475569;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;}',
+    '.aqd-ghost:hover{background:#F8FAFC;}',
+    '.aqd-cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 6px;border-radius:9999px;border:1.5px solid rgba(255,255,255,.65);background:linear-gradient(120deg,#142244 0%,#284688 38%,#3B7FB8 70%,#53A2C7 100%);color:#FFFFFF;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.65),0 10px 22px -4px rgba(50,78,144,.36);transition:transform .24s ease,box-shadow .24s ease;margin-left:auto;}',
+    '.aqd-cta:hover{transform:translateY(-2px) scale(1.02);box-shadow:inset 0 2px 4px rgba(255,255,255,.85),0 14px 28px -4px rgba(50,78,144,.48);}',
+    '.aqd-cta-b{width:30px;height:30px;border-radius:50%;background:#FFFFFF;color:#324E90;display:grid;place-items:center;position:relative;flex:none;}',
+    '.aqd-cta-b svg{width:14px;height:14px;}',
+    '.aqd-cta-dot{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#CFD661;border:1.5px solid #FFFFFF;}',
+    '.aqd-success{display:none;text-align:center;padding:28px 14px;animation:aqdSlide .35s ease both;}',
+    '.aqd-success.is-active{display:block;}',
+    '.aqd-sring{width:60px;height:60px;border-radius:50%;background:#DCFCE7;color:#16A34A;display:grid;place-items:center;margin:0 auto 14px;font-size:26px;font-weight:800;}',
+    '.aqd-success h3{font-size:19px;font-weight:700;color:#142244;margin:0 0 8px;}',
+    '.aqd-success p{font-size:13px;color:#4B5563;line-height:1.6;max-width:38ch;margin:0 auto 18px;}',
+    '@media (max-width:720px){.aqd-backdrop{padding:10px;}.aqd-drawer{width:100%;max-height:calc(100vh - 20px);border-radius:20px;}.aqd-body{grid-template-columns:1fr;}.aqd-side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #F1F5F9;padding:10px 12px;}.aqd-side-lbl,.aqd-prog{display:none;}.aqd-tab{width:auto;white-space:nowrap;}.aqd-form{grid-template-columns:1fr;}.aqd-qrow{flex-direction:column;align-items:flex-start;}}'
+  ].join('');
+
+  var styleEl = document.createElement('style');
+  styleEl.textContent = css;
+  document.head.appendChild(styleEl);
+
+  var html = [
+    '<div class="aqd-backdrop" id="adlQuoteDrawer" role="dialog" aria-modal="true" aria-labelledby="aqdTitle" aria-hidden="true">',
+    '  <div class="aqd-drawer">',
+    '    <div class="aqd-head">',
+    '      <button class="aqd-close" type="button" id="aqdCloseBtn" aria-label="Close quote drawer">×</button>',
+    '      <div class="aqd-avatars" aria-hidden="true">',
+    '        <span class="aqd-av">SA</span>',
+    '        <span class="aqd-av"><img src="' + logoSrc + '" alt="ADL"></span>',
+    '        <span class="aqd-av">24h</span>',
+    '      </div>',
+    '      <h2 id="aqdTitle">Request a 24h Site Scope</h2>',
+    '      <p>Tap your options &amp; quick Yes/No checklist in under 60 seconds.</p>',
+    '    </div>',
+    '    <div class="aqd-body">',
+    '      <aside class="aqd-side" aria-label="Quote steps">',
+    '        <div class="aqd-side-lbl">Scope Steps</div>',
+    '        <button class="aqd-tab is-active" type="button" data-aqd-step="1"><span>Site &amp; Scope</span><span class="chev">›</span></button>',
+    '        <button class="aqd-tab" type="button" data-aqd-step="2"><span>Quick Quiz</span><span class="chev">›</span></button>',
+    '        <button class="aqd-tab" type="button" data-aqd-step="3"><span>Your Details</span><span class="chev">›</span></button>',
+    '        <div class="aqd-prog"><small><span>Progress</span><span id="aqdPct">Step 1/3</span></small><div class="aqd-track"><div class="aqd-bar" id="aqdBar"></div></div></div>',
+    '      </aside>',
+    '      <div class="aqd-main">',
+    '        <form id="aqdForm" style="display:flex;flex-direction:column;flex:1;">',
+    '          <div class="aqd-pane is-active" data-aqd-pane="1">',
+    '            <div class="aqd-title">1. Site &amp; Scope</div>',
+    '            <div class="aqd-form">',
+    '              <div class="aqd-field full"><label>Facility / Service Type</label><div class="aqd-chips">',
+    '                <label class="aqd-chip"><input type="radio" name="q_service" value="Commercial & Office" checked><span>Commercial &amp; Office</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_service" value="Medical & Dental"><span>Medical &amp; Dental</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_service" value="Childcare & Education"><span>Childcare &amp; Education</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_service" value="Industrial & Handover"><span>Industrial &amp; Handover</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_service" value="Periodic / Floor Care"><span>Periodic / Floor Care</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_service" value="Facility Maintenance"><span>Facility Maintenance</span></label>',
+    '              </div></div>',
+    '              <div class="aqd-field full"><label>Frequency</label><div class="aqd-chips">',
+    '                <label class="aqd-chip"><input type="radio" name="q_freq" value="Daily" checked><span>Daily</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_freq" value="3x Weekly"><span>3x Weekly</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_freq" value="Weekly"><span>Weekly</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_freq" value="One-Off / Handover"><span>One-Off / Handover</span></label>',
+    '              </div></div>',
+    '              <div class="aqd-field full"><label>Adelaide Region</label><div class="aqd-chips">',
+    '                <label class="aqd-chip"><input type="radio" name="q_region" value="Adelaide CBD" checked><span>Adelaide CBD</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_region" value="Inner Suburbs"><span>Inner Suburbs</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_region" value="North / South"><span>North / South</span></label>',
+    '                <label class="aqd-chip"><input type="radio" name="q_region" value="Regional SA"><span>Regional SA</span></label>',
+    '              </div></div>',
+    '            </div>',
+    '            <div class="aqd-foot"><button class="aqd-cta" type="button" data-aqd-goto="2"><span class="aqd-cta-b"><span class="aqd-cta-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span>Next: Quick Quiz →</span></button></div>',
+    '          </div>',
+    '          <div class="aqd-pane" data-aqd-pane="2">',
+    '            <div class="aqd-title">2. Quick Site Quiz (Yes / No)</div>',
+    '            <div class="aqd-quiz">',
+    '              <div class="aqd-qrow"><div class="aqd-qq">After-hours or weekend access?<small>Alarmed or key-fob entry</small></div><div class="aqd-yn-pair"><label class="aqd-yn is-yes"><input type="radio" name="aq_ah" value="Yes" checked><span>Yes</span></label><label class="aqd-yn is-no"><input type="radio" name="aq_ah" value="No"><span>No</span></label></div></div>',
+    '              <div class="aqd-qrow"><div class="aqd-qq">Consumables &amp; bin restocking?<small>Washroom paper, soap &amp; liners</small></div><div class="aqd-yn-pair"><label class="aqd-yn is-yes"><input type="radio" name="aq_con" value="Yes" checked><span>Yes</span></label><label class="aqd-yn is-no"><input type="radio" name="aq_con" value="No"><span>No</span></label></div></div>',
+    '              <div class="aqd-qrow"><div class="aqd-qq">Floor machine / carpet care?<small>Scrubbing, strip &amp; seal, or steam</small></div><div class="aqd-yn-pair"><label class="aqd-yn is-yes"><input type="radio" name="aq_flr" value="Yes"><span>Yes</span></label><label class="aqd-yn is-no"><input type="radio" name="aq_flr" value="No" checked><span>No</span></label></div></div>',
+    '              <div class="aqd-qrow"><div class="aqd-qq">WHS / SWMS &amp; Police Pack?<small>Compliance docs for audits</small></div><div class="aqd-yn-pair"><label class="aqd-yn is-yes"><input type="radio" name="aq_whs" value="Yes" checked><span>Yes</span></label><label class="aqd-yn is-no"><input type="radio" name="aq_whs" value="No"><span>No</span></label></div></div>',
+    '              <div class="aqd-qrow"><div class="aqd-qq">Urgent 24h site walk-through?<small>On-site inspection with Adelaide ops</small></div><div class="aqd-yn-pair"><label class="aqd-yn is-yes"><input type="radio" name="aq_walk" value="Yes" checked><span>Yes</span></label><label class="aqd-yn is-no"><input type="radio" name="aq_walk" value="No"><span>No</span></label></div></div>',
+    '            </div>',
+    '            <div class="aqd-foot"><button class="aqd-ghost" type="button" data-aqd-goto="1">← Back</button><button class="aqd-cta" type="button" data-aqd-goto="3"><span class="aqd-cta-b"><span class="aqd-cta-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span>Next: Details →</span></button></div>',
+    '          </div>',
+    '          <div class="aqd-pane" data-aqd-pane="3">',
+    '            <div class="aqd-title">3. Your Contact Details</div>',
+    '            <div class="aqd-form">',
+    '              <div class="aqd-field"><label for="aqdName">Name / Organisation</label><input id="aqdName" type="text" placeholder="Jane Smith, Acme Corp" required></div>',
+    '              <div class="aqd-field"><label for="aqdPhone">Phone Number</label><input id="aqdPhone" type="tel" placeholder="04XX XXX XXX" required></div>',
+    '              <div class="aqd-field"><label for="aqdEmail">Email Address</label><input id="aqdEmail" type="email" placeholder="you@company.com.au" required></div>',
+    '              <div class="aqd-field"><label for="aqdSuburb">Suburb (optional)</label><input id="aqdSuburb" type="text" placeholder="Adelaide CBD, Norwood"></div>',
+    '              <div class="aqd-field full"><label for="aqdNotes">Site Notes (optional)</label><textarea id="aqdNotes" placeholder="Approximate m², access hours, or special requirements..."></textarea></div>',
+    '            </div>',
+    '            <div class="aqd-foot"><button class="aqd-ghost" type="button" data-aqd-goto="2">← Back</button><button class="aqd-cta" type="submit"><span class="aqd-cta-b"><span class="aqd-cta-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Request 24h Scope →</span></button></div>',
+    '          </div>',
+    '        </form>',
+    '        <div class="aqd-success" id="aqdSuccess">',
+    '          <div class="aqd-sring">✓</div>',
+    '          <h3>24h Scope Request Received!</h3>',
+    '          <p>Thank you — our Adelaide operations team will send your tailored scope within 24 hours, or call <a href="tel:0452342956" style="color:#324E90;font-weight:700;text-decoration:none;">0452 342 956</a>.</p>',
+    '          <button class="aqd-cta" type="button" id="aqdDoneBtn" style="margin:0 auto;"><span class="aqd-cta-b"><span class="aqd-cta-dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 12 2 2 4-4"/></svg></span><span>Done</span></button>',
+    '        </div>',
+    '      </div>',
+    '    </div>',
+    '  </div>',
+    '</div>'
+  ].join('');
+
+  var wrap = document.createElement('div');
+  wrap.innerHTML = html;
+  document.body.appendChild(wrap.firstChild);
+
+  var backdrop = document.getElementById('adlQuoteDrawer');
+  var form = document.getElementById('aqdForm');
+  var success = document.getElementById('aqdSuccess');
+  var tabs = backdrop.querySelectorAll('.aqd-tab');
+  var panes = backdrop.querySelectorAll('.aqd-pane');
+  var bar = document.getElementById('aqdBar');
+  var pct = document.getElementById('aqdPct');
+
+  function setStep(num){
+    tabs.forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-aqd-step') === String(num)); });
+    panes.forEach(function(p){ p.classList.toggle('is-active', p.getAttribute('data-aqd-pane') === String(num)); });
+    bar.style.width = (num * 33.333) + '%';
+    pct.textContent = 'Step ' + num + '/3';
+  }
+
+  function openDrawer(opts){
+    opts = opts || {};
+    form.style.display = 'flex';
+    success.classList.remove('is-active');
+    setStep(1);
+    if (opts.email) {
+      var em = document.getElementById('aqdEmail');
+      if (em) em.value = opts.email;
+    }
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer(){
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('aqdCloseBtn').addEventListener('click', closeDrawer);
+  document.getElementById('aqdDoneBtn').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', function(e){ if (e.target === backdrop) closeDrawer(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeDrawer(); });
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      if (form.style.display === 'none') return;
+      setStep(Number(t.getAttribute('data-aqd-step')));
+    });
+  });
+  backdrop.querySelectorAll('[data-aqd-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ setStep(Number(b.getAttribute('data-aqd-goto'))); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    form.style.display = 'none';
+    success.classList.add('is-active');
+    bar.style.width = '100%';
+    pct.textContent = 'Done ✓';
+    form.reset();
+  });
+
+  /* Intercept all quote.html links & footer quote forms across the site */
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('a[href*="quote.html"], [data-open-quote]');
+    if (!link) return;
+    e.preventDefault();
+    openDrawer();
+  });
+
+  document.addEventListener('submit', function(e){
+    var f = e.target.closest('form[action*="quote.html"]');
+    if (!f) return;
+    e.preventDefault();
+    var emInput = f.querySelector('input[type="email"]');
+    openDrawer({ email: emInput ? emInput.value.trim() : '' });
+  });
+
+  window.openAdlQuoteDrawer = openDrawer;
+})();

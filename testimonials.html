@@ -57,100 +57,149 @@
     @keyframes adlCurtainSlice { 0% { opacity:0; clip-path:inset(0 0 100% 0); transform:perspective(900px) translateY(38px) rotateX(12deg); } 100% { opacity:1; clip-path:inset(0 0 0% 0); transform:perspective(900px) translateY(0) rotateX(0deg); } }
     @keyframes adlSpringPop { 0% { opacity:0; transform:translateY(28px) scale(.93); filter:blur(5px); } 72% { opacity:1; transform:translateY(-2px) scale(1.01); filter:blur(0); } 100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
 
-    .tm-wrap { max-width:1200px; margin:0 auto; padding:112px clamp(18px, 4vw, 48px) 32px; }
+    .tm-wrap { max-width:1240px; margin:0 auto; padding:110px clamp(18px, 4vw, 48px) 32px; }
 
-    /* Hero Header */
+    /* Centered Editorial Header (Light-Mode Reference Match) */
     .tm-hero {
-      display:grid; grid-template-columns:1.2fr 0.8fr; gap:32px; align-items:end;
-      margin-bottom:44px;
+      text-align:center;
+      max-width:62ch;
+      margin:0 auto 34px;
     }
     .tm-hero h1 {
-      font-size:clamp(34px, 4.8vw, 56px); font-weight:800; line-height:1.04; letter-spacing:-.035em;
-      color:var(--ink); margin-bottom:14px;
+      font-size:clamp(34px, 4.6vw, 54px); font-weight:800; line-height:1.06; letter-spacing:-.035em;
+      color:var(--ink); margin-bottom:12px;
       animation:adlCurtainSlice .9s cubic-bezier(.16,1,.3,1) .08s both;
     }
     .tm-hero h1 span { color:var(--navy); }
     .tm-hero p {
-      font-size:15px; line-height:1.65; color:#4B5563; max-width:52ch;
-      animation:adlCurtainSlice .84s cubic-bezier(.16,1,.3,1) .2s both;
+      font-size:14.5px; line-height:1.65; color:#64748B; max-width:52ch; margin:0 auto;
+      animation:adlCurtainSlice .84s cubic-bezier(.16,1,.3,1) .18s both;
     }
-    .tm-hero-right {
-      display:flex; flex-direction:column; align-items:flex-end; gap:14px;
-      animation:adlSpringPop .86s cubic-bezier(.22,1,.36,1) .28s both;
-    }
-    .tm-score-box {
-      display:flex; align-items:center; gap:16px;
-      padding:16px 22px; border-radius:20px;
-      background:#FFFFFF; border:1px solid rgba(50,78,144,.14);
-      box-shadow:0 12px 30px rgba(20,34,68,.06);
-    }
-    .tm-score-num { font-size:36px; font-weight:800; color:var(--ink); letter-spacing:-.04em; line-height:1; }
-    .tm-score-stars { color:var(--navy); font-size:15px; letter-spacing:2px; margin-bottom:2px; }
-    .tm-score-meta { font-size:11.5px; color:#64748B; }
-    .tm-jump-btn {
-      display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 22px;
-      border-radius:999px; background:linear-gradient(125deg, var(--ink) 0%, var(--navy) 55%, var(--sky) 100%);
-      color:#FFFFFF; text-decoration:none; font-size:13px; font-weight:700;
-      box-shadow:0 10px 24px rgba(20,34,68,.18); transition:transform .22s ease, box-shadow .22s ease;
-    }
-    .tm-jump-btn:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(20,34,68,.24); }
 
-    /* Sector Filter Tabs */
-    .tm-filters {
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
-      padding-bottom:22px; margin-bottom:28px;
-      border-bottom:1px solid rgba(50,78,144,.12);
+    /* Escalating Centered Avatar Strip */
+    .tm-av-strip {
+      display:flex; align-items:center; justify-content:center; gap:clamp(8px, 1.4vw, 16px);
+      margin:0 auto 36px;
+      padding:8px 0;
+      animation:adlSpringPop .86s cubic-bezier(.22,1,.36,1) .24s both;
     }
-    .tm-filter-tabs { display:flex; flex-wrap:wrap; gap:8px; }
-    .tm-tab {
-      height:36px; padding:0 16px; border-radius:10px;
-      border:1px solid rgba(50,78,144,.14); background:#FFFFFF; color:var(--ink);
-      font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
-      transition:background .18s, color .18s, border-color .18s, transform .18s;
+    .tm-av-btn {
+      border:2px solid #FFFFFF; border-radius:50%; padding:0; cursor:pointer;
+      display:grid; place-items:center; flex:none;
+      font-family:inherit; font-weight:700; color:#FFFFFF;
+      box-shadow:0 8px 20px rgba(20,34,68,.12);
+      transition:transform .34s cubic-bezier(.22,1,.36,1), width .34s ease, height .34s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
-    .tm-tab:hover { border-color:var(--sky); transform:translateY(-1px); }
-    .tm-tab.is-active { background:var(--navy); border-color:var(--navy); color:#FFFFFF; box-shadow:0 6px 16px rgba(50,78,144,.22); }
-    .tm-count { font-size:12.5px; font-weight:600; color:#64748B; }
+    .tm-av-btn.d0 {
+      width:68px; height:68px; font-size:20px; opacity:1; z-index:4;
+      border:3px solid var(--navy);
+      box-shadow:0 14px 30px rgba(50,78,144,.28), 0 0 0 5px rgba(83,162,199,.22);
+      transform:scale(1.04);
+    }
+    .tm-av-btn.d1 { width:54px; height:54px; font-size:15px; opacity:.86; z-index:3; }
+    .tm-av-btn.d2 { width:44px; height:44px; font-size:12.5px; opacity:.58; z-index:2; }
+    .tm-av-btn.d3 { width:36px; height:36px; font-size:11px; opacity:.32; z-index:1; }
+    .tm-av-btn:hover { opacity:1; transform:translateY(-3px) scale(1.06); }
 
-    /* 3-Column Testimonials Grid */
-    .tm-grid {
-      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px;
-      margin-bottom:72px;
+    /* 3-Card Peeking Light-Mode Spotlight Stage */
+    .tm-stage-wrap {
+      position:relative;
+      width:100vw;
+      margin-left:calc(50% - 50vw);
+      padding:8px 0 28px;
+      overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
     }
-    .tm-card {
-      --mx:50%; --my:50%; --rx:0deg; --ry:0deg;
-      position:relative; overflow:hidden;
-      background:#FFFFFF; border:1px solid rgba(50,78,144,.12); border-radius:22px;
-      padding:26px 24px 22px;
-      display:flex; flex-direction:column; justify-content:space-between; gap:18px;
-      box-shadow:0 12px 32px rgba(20,34,68,.05);
-      transition:transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s ease, border-color .25s ease;
+    .tm-stage {
+      display:grid;
+      grid-template-columns:minmax(260px, 1fr) minmax(560px, 680px) minmax(260px, 1fr);
+      gap:24px;
+      align-items:stretch;
+      max-width:1440px;
+      margin:0 auto;
+      padding:0 16px;
     }
-    .tm-card::before {
-      content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-      background:radial-gradient(260px circle at var(--mx) var(--my), rgba(83,162,199,.18), rgba(207,214,97,.12) 44%, transparent 72%);
-      opacity:0; transition:opacity .28s ease;
+    .tm-spot-card {
+      border-radius:24px;
+      background:#FFFFFF;
+      border:1px solid rgba(50,78,144,.12);
+      padding:18px;
+      display:grid;
+      grid-template-columns:0.36fr 0.64fr;
+      gap:16px;
+      min-height:290px;
+      transition:transform .38s cubic-bezier(.22,1,.36,1), opacity .34s ease, box-shadow .34s ease, border-color .3s ease;
     }
-    .tm-card:hover::before { opacity:1; }
-    .tm-card > * { position:relative; z-index:1; }
-    .tm-card:hover {
-      transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.015);
-      box-shadow:0 22px 46px rgba(20,34,68,.12), 0 0 0 1px rgba(83,162,199,.34);
+    .tm-spot-card.is-side {
+      opacity:.46;
+      transform:scale(.95);
+      cursor:pointer;
+      box-shadow:0 8px 24px rgba(20,34,68,.04);
     }
-    .tm-card.is-new { border-color:var(--lime); box-shadow:0 16px 38px rgba(207,214,97,.22); animation:adlSpringPop .6s cubic-bezier(.22,1,.36,1) both; }
-    .tm-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .tm-stars { color:var(--navy); font-size:14px; letter-spacing:2px; }
-    .tm-sector { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--sky); }
-    .tm-quote { font-size:13.5px; line-height:1.68; color:#334155; }
-    .tm-author { display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px solid rgba(50,78,144,.08); }
-    .tm-av {
-      width:40px; height:40px; border-radius:12px; flex:none;
-      background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 100%);
-      color:#FFFFFF; font-size:13px; font-weight:700;
+    .tm-spot-card.is-side:hover { opacity:.76; transform:scale(.97); }
+    .tm-spot-card.is-center {
+      opacity:1;
+      transform:scale(1);
+      border:1.5px solid rgba(83,162,199,.52);
+      box-shadow:0 24px 56px rgba(20,34,68,.11), 0 0 0 1px rgba(207,214,97,.28);
+    }
+    .tm-spot-left {
+      display:flex; flex-direction:column; justify-content:space-between;
+      padding:10px 8px 10px 10px;
+    }
+    .tm-spot-kicker {
+      display:inline-flex; align-items:center; gap:7px;
+      font-size:12px; font-weight:600; color:#64748B;
+    }
+    .tm-spot-kicker i { font-style:normal; color:var(--sky); font-size:15px; }
+    .tm-spot-tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tm-spot-tag {
+      padding:5px 10px; border-radius:8px;
+      background:#EEF4FA; border:1px solid rgba(50,78,144,.10);
+      font-size:11px; font-weight:600; color:var(--ink);
+    }
+    .tm-spot-right {
+      background:#F7F9FC;
+      border:1px solid rgba(50,78,144,.08);
+      border-radius:18px;
+      padding:22px 24px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+    }
+    .tm-spot-author { display:flex; align-items:center; gap:12px; }
+    .tm-spot-av {
+      width:44px; height:44px; border-radius:50%; flex:none;
+      color:#FFFFFF; font-size:14px; font-weight:700;
       display:grid; place-items:center;
+      box-shadow:0 6px 14px rgba(20,34,68,.16);
     }
-    .tm-author strong { display:block; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.2; }
-    .tm-author span { display:block; font-size:11.5px; color:#64748B; margin-top:2px; }
+    .tm-spot-author strong { display:block; font-size:15px; font-weight:700; color:var(--ink); line-height:1.2; }
+    .tm-spot-author span { display:block; font-size:12px; color:#64748B; margin-top:2px; }
+    .tm-spot-stars {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:16px; letter-spacing:2px; color:var(--navy);
+    }
+    .tm-spot-stars b { font-size:13px; letter-spacing:0; color:var(--ink); font-weight:700; }
+    .tm-spot-quote { font-size:14px; line-height:1.68; color:#334155; }
+
+    /* Bottom Centered Arrow Controls */
+    .tm-controls {
+      display:flex; flex-direction:column; align-items:center; gap:14px;
+      margin:4px auto 68px;
+    }
+    .tm-arrows { display:flex; align-items:center; gap:10px; }
+    .tm-arrow-btn {
+      width:42px; height:42px; border-radius:11px;
+      border:1px solid rgba(50,78,144,.16); background:#FFFFFF; color:var(--ink);
+      font-size:16px; font-weight:700; cursor:pointer;
+      display:grid; place-items:center;
+      box-shadow:0 6px 16px rgba(20,34,68,.06);
+      transition:background .2s, color .2s, border-color .2s, transform .2s;
+    }
+    .tm-arrow-btn:hover { background:var(--navy); border-color:var(--navy); color:#FFFFFF; transform:translateY(-2px); }
+    .tm-controls-meta { display:flex; align-items:center; gap:14px; font-size:12.5px; color:#64748B; }
+    .tm-controls-meta a { color:var(--navy); font-weight:700; text-decoration:none; }
+    .tm-controls-meta a:hover { text-decoration:underline; }
 
     /* Feedback Submission Section */
     .tm-form-sec {
@@ -211,12 +260,16 @@
     .tm-form-msg.show { display:block; animation:adlSpringPop .4s ease both; }
 
     @media (max-width:960px) {
-      .tm-hero, .tm-form-sec { grid-template-columns:1fr; }
-      .tm-hero-right { align-items:flex-start; }
-      .tm-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .tm-form-sec { grid-template-columns:1fr; }
+      .tm-stage-wrap { width:100%; margin-left:0; -webkit-mask-image:none; mask-image:none; }
+      .tm-stage { grid-template-columns:1fr; padding:0; }
+      .tm-spot-card.is-side { display:none; }
+      .tm-spot-card.is-center { grid-template-columns:1fr; }
+      .tm-spot-left { padding:4px 4px 0; gap:10px; }
     }
     @media (max-width:640px) {
-      .tm-grid, .tm-row { grid-template-columns:1fr; }
+      .tm-row { grid-template-columns:1fr; }
+      .tm-av-btn.d3 { display:none; }
     }
 
     /* Shared Light-Mode Concentric-Hexagon Footer (matching Home) */
@@ -307,34 +360,27 @@
 
   <main class="tm-wrap">
     <section class="tm-hero">
-      <div>
-        <h1>What Our <span>Clients Say.</span></h1>
-        <p>Verified feedback from Adelaide facility managers, medical clinics, schools, and commercial property operators across South Australia.</p>
-      </div>
-      <div class="tm-hero-right">
-        <div class="tm-score-box">
-          <div class="tm-score-num" id="tmAvgScore">5.0</div>
-          <div>
-            <div class="tm-score-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <div class="tm-score-meta" id="tmTotalMeta">Based on verified SA clients</div>
-          </div>
-        </div>
-        <a class="tm-jump-btn" href="#leave-feedback">Share Your Feedback ↓</a>
-      </div>
+      <h1>Our client <span>stories</span></h1>
+      <p>Adelaide facility managers, medical clinics, and commercial operators share how ADL’s written scopes and police-cleared crews keep every site spotless.</p>
     </section>
 
-    <div class="tm-filters">
-      <div class="tm-filter-tabs" id="tmTabs" role="tablist" aria-label="Filter reviews by sector">
-        <button class="tm-tab is-active" type="button" data-sector="All">All Reviews</button>
-        <button class="tm-tab" type="button" data-sector="Commercial">Commercial</button>
-        <button class="tm-tab" type="button" data-sector="Medical">Medical &amp; Dental</button>
-        <button class="tm-tab" type="button" data-sector="Education">Education</button>
-        <button class="tm-tab" type="button" data-sector="Industrial">Industrial</button>
-      </div>
-      <span class="tm-count" id="tmCount">Showing 6 reviews</span>
+    <div class="tm-av-strip" id="tmAvStrip" role="tablist" aria-label="Select a client review"></div>
+
+    <div class="tm-stage-wrap">
+      <div class="tm-stage" id="tmStage" aria-live="polite"></div>
     </div>
 
-    <section class="tm-grid" id="tmGrid" aria-label="Client testimonials list"></section>
+    <div class="tm-controls">
+      <div class="tm-arrows">
+        <button class="tm-arrow-btn" type="button" id="tmPrev" aria-label="Previous review">←</button>
+        <button class="tm-arrow-btn" type="button" id="tmNext" aria-label="Next review">→</button>
+      </div>
+      <div class="tm-controls-meta">
+        <span id="tmTotalMeta">5.0 ★ · 6 verified SA reviews</span>
+        <span>·</span>
+        <a href="#leave-feedback">Leave Your Feedback ↓</a>
+      </div>
+    </div>
 
     <!-- Client Feedback Submission Form -->
     <section class="tm-form-sec" id="leave-feedback" aria-labelledby="fbHeading">
@@ -502,12 +548,21 @@
       }
 
       var SEED = [
-        { name:'Sarah M.', org:'King William Commercial Suites', sector:'Commercial', suburb:'Adelaide CBD', rating:5, quote:'Our multi-floor office foyer, boardrooms, and kitchens are spotless every single morning. Having a written scope and regular supervisor checks removed all guesswork.' },
-        { name:'Dr. James T.', org:'Torrens Dental & Medical', sector:'Medical', suburb:'North Adelaide', rating:5, quote:'ADL delivered our full SWMS, colour-coded microfibre zones, and TGA disinfectant register before day one. Their infection-control discipline is genuinely audit-ready.' },
-        { name:'Rebecca H.', org:'Bright Steps Early Learning', sector:'Education', suburb:'Norwood', rating:5, quote:'Every cleaner arrives with current WWCC and Police Clearance, uses child-safe low-VOC products, and leaves our timber floors and classrooms immaculate.' },
-        { name:'Mark D.', org:'Wingfield Logistics Hub', sector:'Industrial', suburb:'Wingfield', rating:5, quote:'Heavy warehouse floor scrubbing and amenities upkeep done on schedule with zero disruption to our dispatch shifts. Responsive local Adelaide management.' },
-        { name:'Claire W.', org:'Bayside Strata Group', sector:'Commercial', suburb:'Glenelg', rating:5, quote:'Lobby glass, lifts, and common areas look consistently sharp for residents and visitors. Fast 24-hour communication whenever we need a periodic floor service.' },
-        { name:'David K.', org:'Adelaide Allied Health', sector:'Medical', suburb:'Unley', rating:5, quote:'Reliable, police-cleared team that treats our clinical rooms with real care. Zero lock-in contract and transparent pricing from the very first quote.' }
+        { name:'Sarah Mitchell', org:'King William Commercial Suites', sector:'Commercial', suburb:'Adelaide CBD', rating:5, tags:['Commercial','After-Hours','Written Scope'], quote:'Our multi-floor office foyer, boardrooms, and kitchens are spotless every single morning. Having a written scope and regular supervisor checks removed all guesswork.' },
+        { name:'Dr. James Turner', org:'Torrens Dental & Medical', sector:'Medical', suburb:'North Adelaide', rating:5, tags:['Clinical','Infection Control','SWMS Pack'], quote:'ADL delivered our full SWMS, colour-coded microfibre zones, and TGA disinfectant register before day one. Their infection-control discipline is genuinely audit-ready.' },
+        { name:'Rebecca Hayes', org:'Bright Steps Early Learning', sector:'Education', suburb:'Norwood', rating:5, tags:['Education','WWCC Cleared','Child-Safe'], quote:'Every cleaner arrives with current WWCC and Police Clearance, uses child-safe low-VOC products, and leaves our timber floors and classrooms immaculate.' },
+        { name:'Mark Davies', org:'Wingfield Logistics Hub', sector:'Industrial', suburb:'Wingfield', rating:5, tags:['Industrial','Floor Scrubbing','24/7 SA'], quote:'Heavy warehouse floor scrubbing and amenities upkeep done on schedule with zero disruption to our dispatch shifts. Responsive local Adelaide management.' },
+        { name:'Claire Wright', org:'Bayside Strata Group', sector:'Commercial', suburb:'Glenelg', rating:5, tags:['Strata','Lobbies & Lifts','24h Response'], quote:'Lobby glass, lifts, and common areas look consistently sharp for residents and visitors. Fast 24-hour communication whenever we need a periodic floor service.' },
+        { name:'David Kowalski', org:'Adelaide Allied Health', sector:'Medical', suburb:'Unley', rating:5, tags:['Medical','Zero Lock-In','Police-Cleared'], quote:'Reliable, police-cleared team that treats our clinical rooms with real care. Zero lock-in contract and transparent pricing from the very first quote.' }
+      ];
+
+      var AV_COLORS = [
+        'linear-gradient(135deg,#142244,#324E90)',
+        'linear-gradient(135deg,#324E90,#53A2C7)',
+        'linear-gradient(135deg,#1F3B73,#53A2C7)',
+        'linear-gradient(135deg,#142244,#4073A8)',
+        'linear-gradient(135deg,#2B4C8C,#53A2C7)',
+        'linear-gradient(135deg,#192E5B,#324E90)'
       ];
 
       var STORE_KEY = 'adl_testimonials_v1';
@@ -522,10 +577,9 @@
       }
 
       var userReviews = loadSaved();
-      var activeSector = 'All';
-      var grid = document.getElementById('tmGrid');
-      var countEl = document.getElementById('tmCount');
-      var avgEl = document.getElementById('tmAvgScore');
+      var activeIdx = 0;
+      var avStrip = document.getElementById('tmAvStrip');
+      var stage = document.getElementById('tmStage');
       var metaEl = document.getElementById('tmTotalMeta');
 
       function esc(s){
@@ -541,58 +595,62 @@
         return s;
       }
 
-      function bindTilt(card){
-        if (reduced) return;
-        card.addEventListener('mousemove', function(e){
-          var r = card.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width;
-          var y = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-          card.style.setProperty('--rx', (-(y - 0.5) * 8).toFixed(2) + 'deg');
-          card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
-        });
-        card.addEventListener('mouseleave', function(){
-          card.style.setProperty('--rx', '0deg');
-          card.style.setProperty('--ry', '0deg');
-        });
-      }
-
-      function render(highlightFirst){
-        var all = userReviews.concat(SEED);
-        var avg = all.reduce(function(sum, it){ return sum + (Number(it.rating) || 5); }, 0) / Math.max(1, all.length);
-        avgEl.textContent = avg.toFixed(1);
-        metaEl.textContent = 'Based on ' + all.length + ' verified SA reviews';
-
-        var list = all.filter(function(it){ return activeSector === 'All' || it.sector === activeSector; });
-        countEl.textContent = 'Showing ' + list.length + ' review' + (list.length === 1 ? '' : 's');
-        grid.innerHTML = '';
-
-        list.forEach(function(item, idx){
-          var el = document.createElement('article');
-          el.className = 'tm-card' + (highlightFirst && idx === 0 ? ' is-new' : '');
-          el.innerHTML =
-            '<div class="tm-card-top">' +
-              '<span class="tm-stars" aria-label="' + item.rating + ' out of 5 stars">' + starsStr(item.rating) + '</span>' +
-              '<span class="tm-sector">' + esc(item.sector) + '</span>' +
-            '</div>' +
-            '<p class="tm-quote">“' + esc(item.quote) + '”</p>' +
-            '<div class="tm-author">' +
-              '<span class="tm-av" aria-hidden="true">' + esc(initials(item.name)) + '</span>' +
+      function buildCard(item, idx, roleClass){
+        var tags = (item.tags && item.tags.length) ? item.tags : [item.sector || 'Commercial', item.suburb || 'Adelaide SA', 'Verified'];
+        var card = document.createElement('article');
+        card.className = 'tm-spot-card ' + roleClass;
+        card.innerHTML =
+          '<div class="tm-spot-left">' +
+            '<span class="tm-spot-kicker"><i>✳</i> Facility Type</span>' +
+            '<div class="tm-spot-tags">' + tags.map(function(t){ return '<span class="tm-spot-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+          '</div>' +
+          '<div class="tm-spot-right">' +
+            '<div class="tm-spot-author">' +
+              '<span class="tm-spot-av" style="background:' + AV_COLORS[idx % AV_COLORS.length] + ';" aria-hidden="true">' + esc(initials(item.name)) + '</span>' +
               '<div><strong>' + esc(item.name) + '</strong><span>' + esc(item.org) + (item.suburb ? ' · ' + esc(item.suburb) : '') + '</span></div>' +
-            '</div>';
-          bindTilt(el);
-          grid.appendChild(el);
-        });
+            '</div>' +
+            '<div class="tm-spot-stars" aria-label="' + item.rating + ' out of 5 stars">' + starsStr(item.rating) + ' <b>' + Number(item.rating || 5).toFixed(1) + '</b></div>' +
+            '<p class="tm-spot-quote">“' + esc(item.quote) + '”</p>' +
+          '</div>';
+        if (roleClass === 'is-side') {
+          card.addEventListener('click', function(){ activeIdx = idx; render(); });
+        }
+        return card;
       }
 
-      document.querySelectorAll('#tmTabs .tm-tab').forEach(function(tab){
-        tab.addEventListener('click', function(){
-          activeSector = tab.getAttribute('data-sector');
-          document.querySelectorAll('#tmTabs .tm-tab').forEach(function(t){ t.classList.toggle('is-active', t === tab); });
-          render(false);
-        });
-      });
+      function render(){
+        var all = userReviews.concat(SEED);
+        var len = all.length;
+        activeIdx = ((activeIdx % len) + len) % len;
+        var avg = all.reduce(function(sum, it){ return sum + (Number(it.rating) || 5); }, 0) / Math.max(1, len);
+        metaEl.textContent = avg.toFixed(1) + ' ★ · ' + len + ' verified SA reviews';
+
+        /* Escalating Avatar Strip */
+        avStrip.innerHTML = '';
+        for (var offset = -3; offset <= 3; offset++) {
+          var idx = ((activeIdx + offset) % len + len) % len;
+          var dist = Math.abs(offset);
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tm-av-btn d' + dist;
+          b.style.background = AV_COLORS[idx % AV_COLORS.length];
+          b.setAttribute('aria-label', all[idx].name + ' — ' + all[idx].org);
+          b.textContent = initials(all[idx].name);
+          (function(targetIdx){ b.addEventListener('click', function(){ activeIdx = targetIdx; render(); }); })(idx);
+          avStrip.appendChild(b);
+        }
+
+        /* 3-Card Peeking Stage: Prev | Active Center | Next */
+        var prevIdx = (activeIdx - 1 + len) % len;
+        var nextIdx = (activeIdx + 1) % len;
+        stage.innerHTML = '';
+        stage.appendChild(buildCard(all[prevIdx], prevIdx, 'is-side'));
+        stage.appendChild(buildCard(all[activeIdx], activeIdx, 'is-center'));
+        stage.appendChild(buildCard(all[nextIdx], nextIdx, 'is-side'));
+      }
+
+      document.getElementById('tmPrev').addEventListener('click', function(){ activeIdx--; render(); });
+      document.getElementById('tmNext').addEventListener('click', function(){ activeIdx++; render(); });
 
       /* Interactive Star Rating Picker */
       var selectedRating = 5;
@@ -624,21 +682,20 @@
         var quote = document.getElementById('fbQuote').value.trim();
         if (!name || !org || !quote) return;
 
-        userReviews.unshift({ name:name, org:org, sector:sector, suburb:suburb, rating:selectedRating, quote:quote });
+        userReviews.unshift({ name:name, org:org, sector:sector, suburb:suburb, rating:selectedRating, tags:[sector, suburb, 'Verified'], quote:quote });
         saveList(userReviews);
-        activeSector = 'All';
-        document.querySelectorAll('#tmTabs .tm-tab').forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-sector') === 'All'); });
-        render(true);
+        activeIdx = 0;
+        render();
 
         form.reset();
         selectedRating = 5;
         paintStars(5);
-        msg.textContent = '✓ Thank you, ' + name + '! Your feedback is now live in the client wall above.';
+        msg.textContent = '✓ Thank you, ' + name + '! Your story is now live in the spotlight above.';
         msg.classList.add('show');
-        grid.scrollIntoView({ behavior:'smooth', block:'start' });
+        avStrip.scrollIntoView({ behavior:'smooth', block:'center' });
       });
 
-      render(false);
+      render();
     })();
   </script>
   <script src="./adl-quote-drawer.js"></script>

@@ -103,7 +103,7 @@
     '      <div class="aqd-head-text">',
     '        <div class="aqd-head-pill">24h Written Scope · Adelaide &amp; SA</div>',
     '        <h2 id="aqdTitle">Build Your Site Cleaning Scope</h2>',
-    '        <p>Zero lock-in quotes · $20M Public Liability · 100% Police-Cleared</p>',
+    '        <p>Zero lock in quotes · $20M Public Liability · 100% Police Cleared</p>',
     '      </div>',
     '      <button class="aqd-close" type="button" id="aqdCloseBtn" aria-label="Close quote drawer">×</button>',
     '    </div>',

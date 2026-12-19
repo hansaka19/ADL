@@ -2401,6 +2401,20 @@
     @media (prefers-reduced-motion:reduce) {
       .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core, .av-ft-sat { animation:none !important; }
     }
+      /* Centered & Enlarged Navbar Logo (Desktop + Mobile) */
+    @media (min-width:901px) {
+      header.top-center #v3Dock { height:62px; min-height:62px; padding:0 16px; gap:clamp(4px,.55vw,8px); }
+      header.top-center #v3Dock .adl-nav-links { display:contents !important; }
+      header.top-center #v3Dock .pd-brand { display:none !important; }
+      header.top-center #v3Dock .adl-nav-links > .pd-link:nth-of-type(-n+4) { order:1; }
+      header.top-center #v3Dock .pd-logo { order:2; width:50px; height:50px; padding:3px; margin:0 10px; border-radius:50%; background:#FFFFFF; border:1.5px solid rgba(50,78,144,.16); box-shadow:0 4px 14px rgba(20,34,68,.13); transition:transform .25s ease, box-shadow .25s ease; }
+      header.top-center #v3Dock .pd-logo:hover { transform:scale(1.06); box-shadow:0 6px 18px rgba(20,34,68,.18); }
+      header.top-center #v3Dock .adl-nav-links > .pd-link:nth-of-type(n+5) { order:3; }
+      header.top-center #v3Dock .adl-nav-links > .pd-cta { order:4; margin-left:6px; }
+    }
+    @media (max-width:900px) {
+      header.top-center #v3Dock .pd-logo { width:40px; height:40px; padding:3px; }
+    }
   </style>
 </head>
 <body>

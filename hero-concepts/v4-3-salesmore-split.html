@@ -2418,22 +2418,24 @@
       header.top-center #v3Dock .pd-logo { width:42px; height:42px; padding:0; background:transparent !important; border:0 !important; box-shadow:none !important; }
       header.top-center #v3Dock .pd-logo img { width:100%; height:100%; object-fit:contain; }
     }
-    /* Hero Sleek Stacked Frosted Glass Pills (Aurelium Editorial Style, ADL Palette) */
-    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:24px; }
-    .hero-call-pill { display:inline-flex; align-items:center; gap:9px; height:52px; padding:0 20px; border-radius:9999px; background:rgba(255,255,255,.14); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.26); color:#FFFFFF; text-decoration:none; font-size:14px; font-weight:600; letter-spacing:-.01em; transition:transform .24s ease, background .24s ease, border-color .24s ease; }
-    .hero-call-pill svg { width:16px; height:16px; color:var(--lime); flex:none; }
-    .hero-call-pill:hover { transform:translateY(-2px); background:rgba(255,255,255,.22); border-color:rgba(207,214,97,.75); }
-    .hero-pill-stack { display:flex; flex-direction:column; align-items:flex-start; gap:8px; max-width:290px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
-    .hero-frost-pill { display:inline-flex; align-items:center; gap:10px; width:100%; padding:9px 18px 9px 14px; border-radius:9999px; background:linear-gradient(90deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.07) 100%); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); color:#FFFFFF; font-size:13.5px; font-weight:500; letter-spacing:.005em; white-space:nowrap; transition:transform .24s ease, background .24s ease; }
-    .hero-frost-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 8px rgba(207,214,97,.75); flex:none; }
-    .hero-frost-pill:hover { transform:translateX(5px); background:linear-gradient(90deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.12) 100%); }
+    /* Hero Bold Editorial Typography — Zero Pills, Pure Type (ADL Palette) */
+    .hero-sec h1 { font-size:clamp(44px, 5.8vw, 74px) !important; line-height:.98 !important; letter-spacing:-.04em !important; }
+    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-bottom:34px; }
+    .hero-phone-link { display:inline-flex; align-items:center; gap:6px; color:#FFFFFF; text-decoration:none; font-size:15px; font-weight:600; letter-spacing:-.01em; padding:6px 2px; border-bottom:1.5px solid rgba(255,255,255,.42); transition:color .22s ease, border-color .22s ease, transform .22s ease; }
+    .hero-phone-link:hover { color:var(--lime); border-color:var(--lime); transform:translateY(-1px); }
+    .hero-editorial-stats { display:flex; flex-wrap:nowrap; align-items:flex-start; gap:clamp(24px, 3.6vw, 48px); padding-top:22px; border-top:1px solid rgba(255,255,255,.22); max-width:460px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
+    .hero-ed-stat { display:flex; flex-direction:column; gap:2px; }
+    .hero-ed-stat strong { font-size:clamp(28px, 3vw, 38px); font-weight:700; line-height:1; letter-spacing:-.035em; color:#FFFFFF; }
+    .hero-ed-stat span { font-size:12.5px; font-weight:500; color:rgba(255,255,255,.78); letter-spacing:.01em; white-space:nowrap; }
     @media (max-width:640px) {
-      .hero-cta-row { gap:10px; margin-bottom:18px; }
-      .hero-call-pill { height:48px; padding:0 16px; font-size:13px; }
-      .hero-pill-stack { max-width:260px; gap:7px; }
-      .hero-frost-pill { padding:8px 15px 8px 12px; font-size:12.5px; }
+      .hero-sec h1 { font-size:clamp(38px, 10.5vw, 48px) !important; }
+      .hero-cta-row { gap:14px; margin-bottom:24px; }
+      .hero-phone-link { font-size:14px; }
+      .hero-editorial-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; width:100%; max-width:100%; padding-top:16px; }
+      .hero-ed-stat strong { font-size:24px; }
+      .hero-ed-stat span { font-size:11.5px; }
     }
-    @media (prefers-reduced-motion:reduce) { .hero-pill-stack { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .hero-editorial-stats { animation:none !important; } }
   </style>
 </head>
 <body>
@@ -2455,15 +2457,21 @@
             </span>
             <span class="cr-apply-label">Get a Free Quote <span class="cr-apply-arrow">→</span></span>
           </a>
-          <a class="hero-call-pill" href="tel:0452342956" aria-label="Call Adelaide direct line 0452 342 956">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>0452 342 956</span>
-          </a>
+          <a class="hero-phone-link" href="tel:0452342956" aria-label="Call Adelaide direct line 0452 342 956">0452 342 956 ↗</a>
         </div>
-        <div class="hero-pill-stack" aria-label="ADL Facility Services key assurances">
-          <span class="hero-frost-pill">$20M Public Liability Insured</span>
-          <span class="hero-frost-pill">100% Police Cleared Crews</span>
-          <span class="hero-frost-pill">24h Tailored Cleaning Scope</span>
+        <div class="hero-editorial-stats" aria-label="ADL Facility Services key assurances">
+          <div class="hero-ed-stat">
+            <strong>$20M</strong>
+            <span>Public liability</span>
+          </div>
+          <div class="hero-ed-stat">
+            <strong>100%</strong>
+            <span>Police cleared</span>
+          </div>
+          <div class="hero-ed-stat">
+            <strong>24h</strong>
+            <span>Written scope</span>
+          </div>
         </div>
       </div>
       <div></div>
@@ -3271,22 +3279,24 @@
     header.top-center #v3Dock .pd-cta.cr-apply-cta--nav .cr-apply-badge svg { width:13px; height:13px; }
     header.top-center #v3Dock .pd-cta.cr-apply-cta--nav .cr-apply-dot { top:3px; right:3px; width:5.5px; height:5.5px; border-width:1px; }
     header.top-center #v3Dock .pd-cta.cr-apply-cta--nav:hover { background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); color:#FFFFFF; }
-    /* Hero Sleek Stacked Frosted Glass Pills (Aurelium Editorial Style, ADL Palette) */
-    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:24px; }
-    .hero-call-pill { display:inline-flex; align-items:center; gap:9px; height:52px; padding:0 20px; border-radius:9999px; background:rgba(255,255,255,.14); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.26); color:#FFFFFF; text-decoration:none; font-size:14px; font-weight:600; letter-spacing:-.01em; transition:transform .24s ease, background .24s ease, border-color .24s ease; }
-    .hero-call-pill svg { width:16px; height:16px; color:var(--lime); flex:none; }
-    .hero-call-pill:hover { transform:translateY(-2px); background:rgba(255,255,255,.22); border-color:rgba(207,214,97,.75); }
-    .hero-pill-stack { display:flex; flex-direction:column; align-items:flex-start; gap:8px; max-width:290px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
-    .hero-frost-pill { display:inline-flex; align-items:center; gap:10px; width:100%; padding:9px 18px 9px 14px; border-radius:9999px; background:linear-gradient(90deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.07) 100%); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); color:#FFFFFF; font-size:13.5px; font-weight:500; letter-spacing:.005em; white-space:nowrap; transition:transform .24s ease, background .24s ease; }
-    .hero-frost-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 8px rgba(207,214,97,.75); flex:none; }
-    .hero-frost-pill:hover { transform:translateX(5px); background:linear-gradient(90deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.12) 100%); }
+    /* Hero Bold Editorial Typography — Zero Pills, Pure Type (ADL Palette) */
+    .hero-sec h1 { font-size:clamp(44px, 5.8vw, 74px) !important; line-height:.98 !important; letter-spacing:-.04em !important; }
+    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-bottom:34px; }
+    .hero-phone-link { display:inline-flex; align-items:center; gap:6px; color:#FFFFFF; text-decoration:none; font-size:15px; font-weight:600; letter-spacing:-.01em; padding:6px 2px; border-bottom:1.5px solid rgba(255,255,255,.42); transition:color .22s ease, border-color .22s ease, transform .22s ease; }
+    .hero-phone-link:hover { color:var(--lime); border-color:var(--lime); transform:translateY(-1px); }
+    .hero-editorial-stats { display:flex; flex-wrap:nowrap; align-items:flex-start; gap:clamp(24px, 3.6vw, 48px); padding-top:22px; border-top:1px solid rgba(255,255,255,.22); max-width:460px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
+    .hero-ed-stat { display:flex; flex-direction:column; gap:2px; }
+    .hero-ed-stat strong { font-size:clamp(28px, 3vw, 38px); font-weight:700; line-height:1; letter-spacing:-.035em; color:#FFFFFF; }
+    .hero-ed-stat span { font-size:12.5px; font-weight:500; color:rgba(255,255,255,.78); letter-spacing:.01em; white-space:nowrap; }
     @media (max-width:640px) {
-      .hero-cta-row { gap:10px; margin-bottom:18px; }
-      .hero-call-pill { height:48px; padding:0 16px; font-size:13px; }
-      .hero-pill-stack { max-width:260px; gap:7px; }
-      .hero-frost-pill { padding:8px 15px 8px 12px; font-size:12.5px; }
+      .hero-sec h1 { font-size:clamp(38px, 10.5vw, 48px) !important; }
+      .hero-cta-row { gap:14px; margin-bottom:24px; }
+      .hero-phone-link { font-size:14px; }
+      .hero-editorial-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; width:100%; max-width:100%; padding-top:16px; }
+      .hero-ed-stat strong { font-size:24px; }
+      .hero-ed-stat span { font-size:11.5px; }
     }
-    @media (prefers-reduced-motion:reduce) { .hero-pill-stack { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .hero-editorial-stats { animation:none !important; } }
   </style>
   <script>
     (function(){

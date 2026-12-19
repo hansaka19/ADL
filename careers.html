@@ -649,9 +649,89 @@
     @media (prefers-reduced-motion:reduce) {
       .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core, .av-ft-sat { animation:none !important; }
     }
+    /* Kinetic Depth Motion System (matching Home) */
+    .adl-scroll-progress {
+      position:fixed; top:0; left:0; z-index:90;
+      width:100%; height:3px; pointer-events:none;
+      background:linear-gradient(90deg, var(--navy) 0%, var(--sky) 55%, var(--lime) 100%);
+      transform-origin:left center;
+      transform:scaleX(0);
+      will-change:transform;
+    }
+    @keyframes adlNavSpring {
+      0% { opacity:0; transform:translateY(-28px) scale(.94); }
+      70% { opacity:1; transform:translateY(3px) scale(1.01); }
+      100% { opacity:1; transform:translateY(0) scale(1); }
+    }
+    @keyframes adlCurtainSlice {
+      0% { opacity:0; clip-path:inset(0 0 100% 0); transform:perspective(900px) translateY(42px) rotateX(14deg); }
+      100% { opacity:1; clip-path:inset(0 0 0% 0); transform:perspective(900px) translateY(0) rotateX(0deg); }
+    }
+    @keyframes adlSpringPop {
+      0% { opacity:0; transform:translateY(30px) scale(.92); filter:blur(6px); }
+      72% { opacity:1; transform:translateY(-3px) scale(1.015); filter:blur(0); }
+      100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+    }
+    header.top-center #v3Dock { animation:adlNavSpring .82s cubic-bezier(.22,1,.36,1) both; }
+    .cr-hero h1 { animation:adlCurtainSlice .92s cubic-bezier(.16,1,.3,1) .14s both; }
+    .cr-stage { animation:adlSpringPop .92s cubic-bezier(.22,1,.36,1) .06s both; }
+
+    .bp-reveal {
+      opacity:0;
+      transform:perspective(900px) translateY(38px) rotateX(10deg) scale(.96);
+      filter:blur(5px);
+      transition:opacity .78s cubic-bezier(.16,1,.3,1), transform .84s cubic-bezier(.16,1,.3,1), filter .72s ease;
+      will-change:opacity, transform, filter;
+    }
+    .bp-reveal[data-anim="curtain"] {
+      clip-path:inset(0 0 96% 0);
+      transform:translateY(32px);
+      filter:none;
+      transition:opacity .76s cubic-bezier(.16,1,.3,1), clip-path .84s cubic-bezier(.16,1,.3,1), transform .84s cubic-bezier(.16,1,.3,1);
+    }
+    .bp-reveal[data-anim="zoom-spring"] {
+      transform:translateY(36px) scale(.91);
+      filter:blur(6px);
+      transition:opacity .75s ease, transform .88s cubic-bezier(.34,1.35,.64,1), filter .7s ease;
+    }
+    .bp-reveal[data-anim="tilt-card"] {
+      transform:perspective(1000px) translateY(44px) rotateX(14deg) rotateZ(-1.2deg) scale(.94);
+    }
+    .bp-reveal.is-in,
+    .bp-reveal[data-anim="curtain"].is-in,
+    .bp-reveal[data-anim="zoom-spring"].is-in,
+    .bp-reveal[data-anim="tilt-card"].is-in {
+      opacity:1;
+      clip-path:inset(0 0 0% 0);
+      transform:none;
+      filter:blur(0);
+    }
+
+    .cr-why-card {
+      --mx:50%; --my:50%; --rx:0deg; --ry:0deg;
+      position:relative; overflow:hidden;
+    }
+    .cr-why-card::before {
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+      background:radial-gradient(240px circle at var(--mx) var(--my), rgba(83,162,199,.18), rgba(207,214,97,.12) 44%, transparent 72%);
+      opacity:0; transition:opacity .28s ease;
+    }
+    .cr-why-card:hover::before { opacity:1; }
+    .cr-why-card > * { position:relative; z-index:1; }
+    .cr-why-card:hover {
+      transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.015) !important;
+      box-shadow:0 22px 44px rgba(20,34,68,.12), 0 0 0 1px rgba(83,162,199,.34) !important;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .adl-scroll-progress { display:none; }
+      header.top-center #v3Dock, .cr-hero h1, .cr-stage { animation:none !important; }
+      .bp-reveal, .bp-reveal[data-anim] { opacity:1; clip-path:none; transform:none; filter:none; transition:none; }
+    }
   </style>
 </head>
 <body>
+  <div class="adl-scroll-progress" id="adlScrollProg" aria-hidden="true"></div>
   <header class="top-center">
     <nav class="pill-dock" id="v3Dock" aria-label="Primary">
       <a class="pd-logo" href="hero-concepts/v4-3-salesmore-split.html"><img src="./adl-logo-transparent.png" alt="ADL"></a>
@@ -1552,6 +1632,57 @@
           if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDrawer(c.getAttribute('data-role') || ''); }
         });
       });
+
+      /* Kinetic Depth Scroll Progress, Directional Reveals & 3D Tilt Spotlight */
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var prog = document.getElementById('adlScrollProg');
+      if (prog && !reduced) {
+        var ticking = false;
+        window.addEventListener('scroll', function(){
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function(){
+              var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+              prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) + ')';
+              ticking = false;
+            });
+          }
+        }, { passive: true });
+      }
+      document.querySelectorAll('.cr-sec-head, .cr-acc-title').forEach(function(el){ el.setAttribute('data-anim', 'curtain'); });
+      document.querySelectorAll('.cr-acc-frame, .cr-bottom-grid').forEach(function(el){ el.setAttribute('data-anim', 'zoom-spring'); });
+      document.querySelectorAll('.cr-why-card').forEach(function(el, idx){
+        el.setAttribute('data-anim', 'tilt-card');
+        el.style.transitionDelay = ((idx % 4) * 80) + 'ms';
+      });
+      var revEls = document.querySelectorAll('.cr-sec-head, .cr-why-card, .cr-acc-frame, .cr-acc-title, .cr-bottom-grid');
+      if (!('IntersectionObserver' in window) || reduced) {
+        revEls.forEach(function(el){ el.classList.add('is-in'); });
+      } else {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+        revEls.forEach(function(el){ el.classList.add('bp-reveal'); io.observe(el); });
+      }
+      if (!reduced) {
+        document.querySelectorAll('.cr-why-card').forEach(function(card){
+          card.addEventListener('mousemove', function(e){
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width;
+            var y = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            card.style.setProperty('--rx', (-(y - 0.5) * 9).toFixed(2) + 'deg');
+            card.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
+          });
+          card.addEventListener('mouseleave', function(){
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+          });
+        });
+      }
 
       /* Magnetic Liquid Refraction on all Liquid Glass CTAs */
       if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){

@@ -2418,10 +2418,13 @@
       header.top-center #v3Dock .pd-logo { width:42px; height:42px; padding:0; background:transparent !important; border:0 !important; box-shadow:none !important; }
       header.top-center #v3Dock .pd-logo img { width:100%; height:100%; object-fit:contain; }
     }
-    /* Hero Bold Oversized Headline + CTA Row + Green Liquid-Glass Call Button */
+    /* Hero Bold Oversized Headline + Lowered CTA/Card + Bottom-Right Green Call Button */
     .hero-sec h1 { font-size:clamp(54px, 7.2vw, 94px) !important; line-height:.94 !important; letter-spacing:-.045em !important; max-width:13ch !important; }
-    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:24px; }
+    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:34px; margin-bottom:20px; }
     .hero-call-btn { position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:11px; height:52px; padding:0 22px 0 8px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-size:14px; font-weight:600; letter-spacing:-.01em; background:linear-gradient(120deg, #1E4629 0%, #347036 36%, #689E3E 72%, #B5C954 100%); border:1.5px solid rgba(255,255,255,.62); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,44,24,.46), inset 0 0 14px rgba(207,214,97,.36), 0 12px 26px -4px rgba(20,56,28,.40), 0 8px 22px -2px rgba(104,158,62,.36); overflow:visible; transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease, border-color .28s ease; }
+    @media (min-width:901px) {
+      .hero-sec .hero-call-btn { position:absolute; right:clamp(28px, 4.5vw, 68px); bottom:clamp(34px, 5.5vh, 60px); z-index:8; }
+    }
     .hero-call-btn::before { content:""; position:absolute; left:10%; right:10%; bottom:-10px; height:22px; border-radius:999px; background:linear-gradient(90deg, rgba(52,112,54,.55) 0%, rgba(104,158,62,.72) 55%, rgba(207,214,97,.82) 100%); filter:blur(15px); z-index:-1; opacity:.78; transition:opacity .32s ease, transform .32s ease; pointer-events:none; }
     .hero-call-glass { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
     .hero-call-glass::before { content:""; position:absolute; left:10px; right:10px; top:2px; height:44%; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.08) 70%, transparent 100%); }
@@ -2442,7 +2445,7 @@
     @keyframes adlPhoneRing { 0%, 100% { transform:rotate(0deg); } 20% { transform:rotate(-16deg); } 40% { transform:rotate(14deg); } 60% { transform:rotate(-12deg); } 80% { transform:rotate(10deg); } }
     @media (max-width:640px) {
       .hero-sec h1 { font-size:clamp(42px, 11.5vw, 56px) !important; line-height:.96 !important; max-width:100% !important; }
-      .hero-cta-row { gap:10px; margin-bottom:18px; }
+      .hero-cta-row { gap:10px; margin-top:20px; margin-bottom:18px; }
       .hero-call-btn { height:48px; padding:0 18px 0 6px; gap:9px; }
       .hero-call-ico { width:34px; height:34px; }
       .hero-call-num b { font-size:13.5px; }

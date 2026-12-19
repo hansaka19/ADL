@@ -62,6 +62,9 @@
     '.cr-apply-cta:hover .cr-apply-arrow{transform:translateX(5px)}',
     '.cr-apply-cta:active{transform:translate3d(var(--tx),-1px,0) scale(.985)}',
     '@keyframes adlCrLiquidFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:20% 50%}}',
+    '.av-ft-bottom-bar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 0 8px}',
+    '.av-ft-bottom-bar .av-ft-brand-lockup{justify-content:center;margin:0}',
+    '.av-ft-bottom-bar .av-ft-copy{margin:0;text-align:center}',
 
     '.adl-nav-mq,.adl-nav-mb,.adl-nav-dr{display:none}',
 

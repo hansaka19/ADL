@@ -2418,23 +2418,22 @@
       header.top-center #v3Dock .pd-logo { width:42px; height:42px; padding:0; background:transparent !important; border:0 !important; box-shadow:none !important; }
       header.top-center #v3Dock .pd-logo img { width:100%; height:100%; object-fit:contain; }
     }
-    /* Hero Sleek Frosted Glass CTA Row & Trust Strip */
-    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:26px; }
-    .hero-call-pill { display:inline-flex; align-items:center; gap:9px; height:52px; padding:0 20px; border-radius:9999px; background:rgba(20,34,68,.38); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.28); color:#FFFFFF; text-decoration:none; font-size:14px; font-weight:600; letter-spacing:-.01em; box-shadow:0 10px 26px rgba(10,18,40,.18); transition:transform .24s ease, background .24s ease, border-color .24s ease; }
+    /* Hero Sleek Stacked Frosted Glass Pills (Aurelium Editorial Style, ADL Palette) */
+    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:24px; }
+    .hero-call-pill { display:inline-flex; align-items:center; gap:9px; height:52px; padding:0 20px; border-radius:9999px; background:rgba(255,255,255,.14); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.26); color:#FFFFFF; text-decoration:none; font-size:14px; font-weight:600; letter-spacing:-.01em; transition:transform .24s ease, background .24s ease, border-color .24s ease; }
     .hero-call-pill svg { width:16px; height:16px; color:var(--lime); flex:none; }
-    .hero-call-pill:hover { transform:translateY(-2px); background:rgba(20,34,68,.56); border-color:rgba(207,214,97,.7); }
-    .hero-trust-strip { display:inline-flex; flex-wrap:nowrap; align-items:center; gap:0; max-width:100%; padding:13px 6px; border-radius:18px; background:rgba(20,34,68,.36); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.20); box-shadow:0 14px 36px rgba(10,18,40,.22); animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
-    .hero-trust-item { display:inline-flex; align-items:center; gap:9px; padding:2px 18px; color:#FFFFFF; font-size:13.5px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; }
-    .hero-trust-item + .hero-trust-item { border-left:1px solid rgba(255,255,255,.20); }
-    .hero-trust-item svg { width:16px; height:16px; color:var(--lime); flex:none; }
+    .hero-call-pill:hover { transform:translateY(-2px); background:rgba(255,255,255,.22); border-color:rgba(207,214,97,.75); }
+    .hero-pill-stack { display:flex; flex-direction:column; align-items:flex-start; gap:8px; max-width:290px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
+    .hero-frost-pill { display:inline-flex; align-items:center; gap:10px; width:100%; padding:9px 18px 9px 14px; border-radius:9999px; background:linear-gradient(90deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.07) 100%); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); color:#FFFFFF; font-size:13.5px; font-weight:500; letter-spacing:.005em; white-space:nowrap; transition:transform .24s ease, background .24s ease; }
+    .hero-frost-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 8px rgba(207,214,97,.75); flex:none; }
+    .hero-frost-pill:hover { transform:translateX(5px); background:linear-gradient(90deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.12) 100%); }
     @media (max-width:640px) {
       .hero-cta-row { gap:10px; margin-bottom:18px; }
       .hero-call-pill { height:48px; padding:0 16px; font-size:13px; }
-      .hero-trust-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; padding:10px 4px; border-radius:16px; }
-      .hero-trust-item { justify-content:center; padding:4px 6px; gap:5px; font-size:11.5px; }
-      .hero-trust-item svg { width:14px; height:14px; }
+      .hero-pill-stack { max-width:260px; gap:7px; }
+      .hero-frost-pill { padding:8px 15px 8px 12px; font-size:12.5px; }
     }
-    @media (prefers-reduced-motion:reduce) { .hero-trust-strip { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .hero-pill-stack { animation:none !important; } }
   </style>
 </head>
 <body>
@@ -2461,19 +2460,10 @@
             <span>0452 342 956</span>
           </a>
         </div>
-        <div class="hero-trust-strip" aria-label="ADL Facility Services key assurances">
-          <span class="hero-trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span>$20M Insured</span>
-          </span>
-          <span class="hero-trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
-            <span>Police Cleared</span>
-          </span>
-          <span class="hero-trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>24h Scope</span>
-          </span>
+        <div class="hero-pill-stack" aria-label="ADL Facility Services key assurances">
+          <span class="hero-frost-pill">$20M Public Liability Insured</span>
+          <span class="hero-frost-pill">100% Police Cleared Crews</span>
+          <span class="hero-frost-pill">24h Tailored Cleaning Scope</span>
         </div>
       </div>
       <div></div>
@@ -3281,23 +3271,22 @@
     header.top-center #v3Dock .pd-cta.cr-apply-cta--nav .cr-apply-badge svg { width:13px; height:13px; }
     header.top-center #v3Dock .pd-cta.cr-apply-cta--nav .cr-apply-dot { top:3px; right:3px; width:5.5px; height:5.5px; border-width:1px; }
     header.top-center #v3Dock .pd-cta.cr-apply-cta--nav:hover { background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); color:#FFFFFF; }
-    /* Hero Sleek Frosted Glass CTA Row & Trust Strip */
-    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:26px; }
-    .hero-call-pill { display:inline-flex; align-items:center; gap:9px; height:52px; padding:0 20px; border-radius:9999px; background:rgba(20,34,68,.38); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.28); color:#FFFFFF; text-decoration:none; font-size:14px; font-weight:600; letter-spacing:-.01em; box-shadow:0 10px 26px rgba(10,18,40,.18); transition:transform .24s ease, background .24s ease, border-color .24s ease; }
+    /* Hero Sleek Stacked Frosted Glass Pills (Aurelium Editorial Style, ADL Palette) */
+    .hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:24px; }
+    .hero-call-pill { display:inline-flex; align-items:center; gap:9px; height:52px; padding:0 20px; border-radius:9999px; background:rgba(255,255,255,.14); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.26); color:#FFFFFF; text-decoration:none; font-size:14px; font-weight:600; letter-spacing:-.01em; transition:transform .24s ease, background .24s ease, border-color .24s ease; }
     .hero-call-pill svg { width:16px; height:16px; color:var(--lime); flex:none; }
-    .hero-call-pill:hover { transform:translateY(-2px); background:rgba(20,34,68,.56); border-color:rgba(207,214,97,.7); }
-    .hero-trust-strip { display:inline-flex; flex-wrap:nowrap; align-items:center; gap:0; max-width:100%; padding:13px 6px; border-radius:18px; background:rgba(20,34,68,.36); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.20); box-shadow:0 14px 36px rgba(10,18,40,.22); animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
-    .hero-trust-item { display:inline-flex; align-items:center; gap:9px; padding:2px 18px; color:#FFFFFF; font-size:13.5px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; }
-    .hero-trust-item + .hero-trust-item { border-left:1px solid rgba(255,255,255,.20); }
-    .hero-trust-item svg { width:16px; height:16px; color:var(--lime); flex:none; }
+    .hero-call-pill:hover { transform:translateY(-2px); background:rgba(255,255,255,.22); border-color:rgba(207,214,97,.75); }
+    .hero-pill-stack { display:flex; flex-direction:column; align-items:flex-start; gap:8px; max-width:290px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
+    .hero-frost-pill { display:inline-flex; align-items:center; gap:10px; width:100%; padding:9px 18px 9px 14px; border-radius:9999px; background:linear-gradient(90deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.07) 100%); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); color:#FFFFFF; font-size:13.5px; font-weight:500; letter-spacing:.005em; white-space:nowrap; transition:transform .24s ease, background .24s ease; }
+    .hero-frost-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 8px rgba(207,214,97,.75); flex:none; }
+    .hero-frost-pill:hover { transform:translateX(5px); background:linear-gradient(90deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.12) 100%); }
     @media (max-width:640px) {
       .hero-cta-row { gap:10px; margin-bottom:18px; }
       .hero-call-pill { height:48px; padding:0 16px; font-size:13px; }
-      .hero-trust-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; padding:10px 4px; border-radius:16px; }
-      .hero-trust-item { justify-content:center; padding:4px 6px; gap:5px; font-size:11.5px; }
-      .hero-trust-item svg { width:14px; height:14px; }
+      .hero-pill-stack { max-width:260px; gap:7px; }
+      .hero-frost-pill { padding:8px 15px 8px 12px; font-size:12.5px; }
     }
-    @media (prefers-reduced-motion:reduce) { .hero-trust-strip { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .hero-pill-stack { animation:none !important; } }
   </style>
   <script>
     (function(){

@@ -2087,8 +2087,8 @@
     header.top-center #v3Dock { animation:adlNavSpring .82s cubic-bezier(.22,1,.36,1) both; }
     .hero-sec h1 { animation:adlCurtainSlice .92s cubic-bezier(.16,1,.3,1) .08s both; transform-origin:left bottom; }
     .hero-sec p.lead { animation:adlCurtainSlice .86s cubic-bezier(.16,1,.3,1) .24s both; }
-    .hero-sec .gel-split-cta {
-      animation:adlSpringPop .82s cubic-bezier(.22,1,.36,1) .38s both, adlCtaRipple 2.4s 1.25s infinite ease-in-out;
+    .hero-sec .gel-split-cta, .hero-sec .cr-apply-cta {
+      animation:adlSpringPop .82s cubic-bezier(.22,1,.36,1) .38s both, crLiquidFlow 7s 1.25s ease-in-out infinite alternate;
       will-change:transform;
     }
     .hero-sec #heroWaveCard { animation:adlSpringPop .92s cubic-bezier(.22,1,.36,1) .52s both, adlHeroFloat 5.6s 1.5s ease-in-out infinite; }
@@ -2159,7 +2159,7 @@
 
     @media (prefers-reduced-motion:reduce) {
       .adl-scroll-progress { display:none; }
-      header.top-center #v3Dock, .hero-sec h1, .hero-sec p.lead, .hero-sec .gel-split-cta, .hero-sec #heroWaveCard { animation:none !important; }
+      header.top-center #v3Dock, .hero-sec h1, .hero-sec p.lead, .hero-sec .gel-split-cta, .hero-sec .cr-apply-cta, .hero-sec #heroWaveCard { animation:none !important; }
       .bp-reveal, .bp-reveal[data-anim] { opacity:1; clip-path:none; transform:none; filter:none; transition:none; }
       .av-wave-svg path { stroke-dashoffset:0; transition:none; }
     }
@@ -2411,7 +2411,7 @@
       <a class="pd-link" href="../safety.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Safety</span></a>
       <a class="pd-link" href="../careers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Careers</span></a>
       <a class="pd-link" href="../contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.11 3h3a2 2 0 0 1 2 1.72l.7 2.81L9.09 10.9a16 16 0 0 0 6 6l1.27-1.27 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Contact</span></a>
-      <a class="pd-cta" href="../quote.html" aria-label="Get a Quote"><svg viewBox="0 0 24 24" class="pd-cta-arrow arr-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 18.3638L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="pd-cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="pd-cta-text">Get a Quote</span><span class="pd-cta-circle"></span><svg viewBox="0 0 24 24" class="pd-cta-arrow arr-1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 18.3638L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="chev-mini" aria-hidden="true">→</span></a>
+      <a class="pd-cta cr-apply-cta cr-apply-cta--nav" href="../quote.html" aria-label="Get a Quote"><span class="cr-apply-glass" aria-hidden="true"></span><span class="cr-apply-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m9 12 2 2 4-4"/></svg><span class="cr-apply-dot"></span></span><span class="cr-apply-label">Get a Quote <span class="cr-apply-arrow">→</span></span></a>
       </div>
     </nav>
   </header>
@@ -2421,10 +2421,13 @@
       <div>
         <h1>Care for <span>every corner</span> of your site.</h1>
         <p class="lead">Written scopes, supervisor audits, and 100% police-cleared crews keeping Adelaide workplaces spotless, dry, and safe.</p>
-        <a class="gel-split-cta" href="../quote.html">
-          <span class="gel-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <span class="lbl">Get a Free Quote</span>
-          <span class="gel-chev-cap">→</span>
+        <a class="cr-apply-cta" href="../quote.html">
+          <span class="cr-apply-glass" aria-hidden="true"></span>
+          <span class="cr-apply-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="cr-apply-dot"></span>
+          </span>
+          <span class="cr-apply-label">Get a Free Quote <span class="cr-apply-arrow">→</span></span>
         </a>
         <div class="sphere-card" id="heroWaveCard">
           <div class="hc-media">
@@ -2642,10 +2645,13 @@
       <h2 id="careHeading" style="font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.15;max-width:22ch;margin:0 auto 12px;">Tell us what needs care.</h2>
       <p style="font-size:14.5px;line-height:1.6;color:#4B5563;max-width:54ch;margin:0 auto 28px;">Choose the kind of space you need help with. We will shape a practical cleaning scope around your people, schedule and standards.</p>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-bottom:52px;padding:6px 0 14px;overflow:visible;">
-        <a class="gel-split-cta" href="../quote.html">
-          <span class="gel-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <span class="lbl">Get a Free Quote</span>
-          <span class="gel-chev-cap">→</span>
+        <a class="cr-apply-cta" href="../quote.html">
+          <span class="cr-apply-glass" aria-hidden="true"></span>
+          <span class="cr-apply-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="cr-apply-dot"></span>
+          </span>
+          <span class="cr-apply-label">Get a Free Quote <span class="cr-apply-arrow">→</span></span>
         </a>
         <a href="tel:0452342956" style="display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;background:#FFFFFF;border:1px solid #E5E7EB;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(20,34,68,.05);">0452 342 956</a>
       </div>
@@ -2965,10 +2971,13 @@
         <h2>Your site’s next clean is already handled.</h2>
         <p>Get a clear, 24-hour tailored scope for your Adelaide or regional SA facility with zero lock-in contracts.</p>
         <div class="av-cta-actions">
-          <a class="gel-split-cta" href="../quote.html">
-            <span class="gel-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <span class="lbl">Get a Free Quote</span>
-            <span class="gel-chev-cap">→</span>
+          <a class="cr-apply-cta" href="../quote.html">
+            <span class="cr-apply-glass" aria-hidden="true"></span>
+            <span class="cr-apply-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="cr-apply-dot"></span>
+            </span>
+            <span class="cr-apply-label">Get a Free Quote <span class="cr-apply-arrow">→</span></span>
           </a>
           <a href="tel:0452342956" style="display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:999px;background:#FFFFFF;border:1px solid #E5E7EB;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;box-shadow:0 2px 8px rgba(20,34,68,.05);">0452 342 956</a>
         </div>
@@ -3295,11 +3304,18 @@
     .cr-apply-cta:hover .cr-apply-arrow { transform:translateX(5px); }
     .cr-apply-cta:active { transform:translate3d(var(--tx), -1px, 0) scale(.985); }
     @keyframes crLiquidFlow { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:20% 50%; } }
+    header.top-center #v3Dock .pd-cta.cr-apply-cta--nav { height:36px; min-height:36px; min-width:0; padding:0 15px 0 5px; gap:8px; font-size:11.5px; font-weight:600; border-radius:9999px; background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); background-size:210% 210%; color:#FFFFFF; border:1.5px solid rgba(255,255,255,.65); box-shadow:inset 0 2px 3px rgba(255,255,255,.65), inset 0 -2px 5px rgba(20,34,68,.42), 0 6px 14px -3px rgba(50,78,144,.34); overflow:visible; animation:crLiquidFlow 7s ease-in-out infinite alternate; }
+    header.top-center #v3Dock .pd-cta.cr-apply-cta--nav::before { left:10%; right:10%; bottom:-6px; height:14px; filter:blur(10px); opacity:.55; }
+    header.top-center #v3Dock .pd-cta.cr-apply-cta--nav::after { display:none; content:none; }
+    header.top-center #v3Dock .pd-cta.cr-apply-cta--nav .cr-apply-badge { width:26px; height:26px; }
+    header.top-center #v3Dock .pd-cta.cr-apply-cta--nav .cr-apply-badge svg { width:13px; height:13px; }
+    header.top-center #v3Dock .pd-cta.cr-apply-cta--nav .cr-apply-dot { top:3px; right:3px; width:5.5px; height:5.5px; border-width:1px; }
+    header.top-center #v3Dock .pd-cta.cr-apply-cta--nav:hover { background:linear-gradient(120deg,#142244 0%,#284688 32%,#3B7FB8 62%,#53A2C7 84%,#7CC5DF 100%); color:#FFFFFF; }
   </style>
   <script>
     (function(){
-      var ctaBtn = document.querySelector('.cr-apply-cta');
-      if(ctaBtn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.cr-apply-cta').forEach(function(ctaBtn){
         ctaBtn.addEventListener('mousemove', function(e){
           var r = ctaBtn.getBoundingClientRect();
           var x = (e.clientX - r.left) / r.width;
@@ -3313,7 +3329,7 @@
           ctaBtn.style.setProperty('--tx', '0px');
           ctaBtn.style.setProperty('--ty', '0px');
         });
-      }
+      });
     })();
   </script>
   <script src="../adl-quote-drawer.js"></script>

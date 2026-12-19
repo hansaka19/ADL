@@ -324,6 +324,19 @@
       .adl-scroll-progress { display:none; }
       header.top-center #v3Dock, .ct-heading-wrap h1 { animation:none !important; }
     }
+    /* Contact Page 2-Column FAQ */
+    .bp-faq-wrap { max-width:1180px; margin:24px auto 0; padding:0 clamp(18px,5vw,48px); }
+    .bp-faq-head { text-align:center; margin-bottom:28px; }
+    .bp-faq-head h2 { font-size:clamp(24px,2.8vw,32px); font-weight:700; color:var(--ink); letter-spacing:-.025em; }
+    .bp-faq-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+    .bp-faq-item { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:12px; padding:18px 20px; box-shadow:0 2px 10px rgba(20,34,68,.03); transition:box-shadow .2s, transform .2s; }
+    .bp-faq-item:hover { box-shadow:0 8px 22px rgba(20,34,68,.07); transform:translateY(-2px); }
+    .bp-faq-item summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .bp-faq-item summary::-webkit-details-marker { display:none; }
+    .bp-faq-item summary::after { content:"▾"; font-size:14px; color:#64748B; transition:transform .2s; flex:none; }
+    .bp-faq-item[open] summary::after { transform:rotate(180deg); }
+    .bp-faq-item p { margin-top:10px; font-size:13px; line-height:1.6; color:#4B5563; }
+    @media (max-width:860px) { .bp-faq-grid { grid-template-columns:minmax(0,1fr); } }
   </style>
 </head>
 <body>
@@ -466,6 +479,30 @@
             <span class="cr-apply-label">Request 24h Quote <span class="cr-apply-arrow">→</span></span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section class="bp-faq-wrap" aria-labelledby="contactFaqHeading">
+      <div class="bp-faq-head">
+        <h2 id="contactFaqHeading">Frequently Asked Questions</h2>
+      </div>
+      <div class="bp-faq-grid">
+        <details class="bp-faq-item" open>
+          <summary>How fast can we receive a tailored cleaning scope?</summary>
+          <p>Within 24 hours of your enquiry, we deliver a written site scope, WHS &amp; SWMS documentation, and clear pricing with zero lock-in.</p>
+        </details>
+        <details class="bp-faq-item">
+          <summary>Are all ADL cleaners police-cleared and insured?</summary>
+          <p>Yes. 100% of our Adelaide &amp; regional SA crew members hold current National Police Clearances, and every site is covered by $20M public liability insurance.</p>
+        </details>
+        <details class="bp-faq-item">
+          <summary>Do you service regional South Australia?</summary>
+          <p>Yes, we cover metropolitan Adelaide as well as regional South Australian commercial, medical, and industrial facilities.</p>
+        </details>
+        <details class="bp-faq-item">
+          <summary>How do supervisor audits work?</summary>
+          <p>Our supervisors conduct regular on-site inspections and condition reporting so hygiene standards stay consistent every shift.</p>
+        </details>
       </div>
     </section>
   </main>

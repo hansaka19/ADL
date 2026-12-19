@@ -2421,16 +2421,25 @@
     /* Hero Bold Editorial Typography — Zero Pills, Pure Type (ADL Palette) */
     .hero-sec h1 { font-size:clamp(44px, 5.8vw, 74px) !important; line-height:.98 !important; letter-spacing:-.04em !important; }
     .hero-cta-row { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-bottom:30px; }
-    .hero-call-btn { position:relative; display:inline-flex; align-items:center; gap:11px; height:52px; padding:0 22px 0 8px; border-radius:9999px; background:#FFFFFF; color:var(--ink); text-decoration:none; font-size:14px; font-weight:700; letter-spacing:-.01em; border:1.5px solid rgba(255,255,255,.9); box-shadow:0 12px 28px -4px rgba(10,18,40,.28), inset 0 1px 0 #FFFFFF; transition:transform .28s cubic-bezier(.22,1.2,.36,1), box-shadow .28s ease, background .24s ease; }
-    .hero-call-ico { position:relative; width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 65%, var(--sky) 100%); color:#FFFFFF; display:grid; place-items:center; flex:none; box-shadow:0 4px 10px rgba(20,34,68,.24); transition:transform .32s cubic-bezier(.22,1.35,.36,1); }
+    .hero-call-btn { position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 24px 0 8px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-size:14px; font-weight:600; letter-spacing:-.01em; background:linear-gradient(120deg, #1E4629 0%, #347036 36%, #689E3E 72%, #B5C954 100%); border:1.5px solid rgba(255,255,255,.62); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,44,24,.46), inset 0 0 14px rgba(207,214,97,.36), 0 12px 26px -4px rgba(20,56,28,.40), 0 8px 22px -2px rgba(104,158,62,.36); overflow:visible; transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease, border-color .28s ease; }
+    .hero-call-btn::before { content:""; position:absolute; left:10%; right:10%; bottom:-10px; height:22px; border-radius:999px; background:linear-gradient(90deg, rgba(52,112,54,.55) 0%, rgba(104,158,62,.72) 55%, rgba(207,214,97,.82) 100%); filter:blur(15px); z-index:-1; opacity:.78; transition:opacity .32s ease, transform .32s ease; pointer-events:none; }
+    .hero-call-glass { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
+    .hero-call-glass::before { content:""; position:absolute; left:10px; right:10px; top:2px; height:44%; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.08) 70%, transparent 100%); }
+    .hero-call-glass::after { content:""; position:absolute; top:-20%; bottom:-20%; left:-45%; width:38%; background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,.45) 50%, transparent 100%); transform:skewX(-18deg); animation:adlCallSheen 4.4s ease-in-out infinite; }
+    .hero-call-ico { position:relative; z-index:1; width:36px; height:36px; border-radius:50%; background:#FFFFFF; color:#1E4629; display:grid; place-items:center; flex:none; box-shadow:0 3px 10px rgba(20,34,68,.22), inset 0 -1px 2px rgba(30,70,41,.14); transition:transform .32s cubic-bezier(.22,1.35,.36,1); }
+    .hero-call-ico::before { content:""; position:absolute; inset:-2px; border-radius:50%; border:1.5px solid rgba(207,214,97,.85); animation:adlCallSonar 2.6s cubic-bezier(.16,1,.3,1) infinite; pointer-events:none; }
+    .hero-call-ico::after { content:""; position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; box-shadow:0 0 6px rgba(207,214,97,.95); }
     .hero-call-ico svg { width:16px; height:16px; }
-    .hero-call-ico::after { content:""; position:absolute; top:3px; right:3px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; box-shadow:0 0 6px rgba(207,214,97,.9); }
-    .hero-call-num { display:flex; flex-direction:column; line-height:1.1; }
-    .hero-call-num small { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:#64748B; }
-    .hero-call-num b { font-size:14px; font-weight:700; color:var(--ink); }
-    .hero-call-btn:hover { transform:translateY(-3px) scale(1.02); background:#F7F9FC; box-shadow:0 18px 36px -4px rgba(10,18,40,.34), 0 0 0 3px rgba(207,214,97,.35); }
-    .hero-call-btn:hover .hero-call-ico { transform:scale(1.08) rotate(-10deg); }
-    .hero-call-btn:active { transform:translateY(-1px) scale(.99); }
+    .hero-call-num { position:relative; z-index:1; display:flex; flex-direction:column; line-height:1.12; text-shadow:0 1px 2px rgba(20,44,24,.32); }
+    .hero-call-num small { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(251,253,216,.88); }
+    .hero-call-num b { font-size:14px; font-weight:700; color:#FFFFFF; }
+    .hero-call-btn:hover { transform:translateY(-4px) scale(1.03); border-color:rgba(255,255,255,.92); box-shadow:inset 0 2px 4px rgba(255,255,255,.92), inset 0 -3px 8px rgba(20,44,24,.38), inset 0 0 20px rgba(207,214,97,.42), 0 18px 36px -4px rgba(20,56,28,.48), 0 12px 28px -2px rgba(104,158,62,.52); }
+    .hero-call-btn:hover::before { opacity:1; transform:scaleX(1.1) translateY(3px); }
+    .hero-call-btn:hover .hero-call-ico svg { animation:adlPhoneRing .55s ease-in-out infinite; }
+    .hero-call-btn:active { transform:translateY(-1px) scale(.985); }
+    @keyframes adlCallSonar { 0% { transform:scale(1); opacity:.85; } 70%, 100% { transform:scale(1.52); opacity:0; } }
+    @keyframes adlCallSheen { 0%, 62% { left:-45%; opacity:0; } 70% { opacity:1; } 100% { left:135%; opacity:0; } }
+    @keyframes adlPhoneRing { 0%, 100% { transform:rotate(0deg); } 20% { transform:rotate(-16deg); } 40% { transform:rotate(14deg); } 60% { transform:rotate(-12deg); } 80% { transform:rotate(10deg); } }
     .hero-editorial-stats { display:flex; flex-wrap:nowrap; align-items:flex-start; gap:clamp(24px, 3.6vw, 48px); padding-top:22px; border-top:1px solid rgba(255,255,255,.22); max-width:460px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
     .hero-ed-stat { display:flex; flex-direction:column; gap:2px; }
     .hero-ed-stat strong { font-size:clamp(28px, 3vw, 38px); font-weight:700; line-height:1; letter-spacing:-.035em; color:#FFFFFF; }
@@ -2445,7 +2454,7 @@
       .hero-ed-stat strong { font-size:24px; }
       .hero-ed-stat span { font-size:11.5px; }
     }
-    @media (prefers-reduced-motion:reduce) { .hero-editorial-stats { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .hero-editorial-stats, .hero-call-ico::before, .hero-call-glass::after, .hero-call-btn:hover .hero-call-ico svg { animation:none !important; } }
   </style>
 </head>
 <body>
@@ -2468,6 +2477,7 @@
             <span class="cr-apply-label">Get a Free Quote <span class="cr-apply-arrow">→</span></span>
           </a>
           <a class="hero-call-btn" href="tel:0452342956" aria-label="Call Adelaide direct line 0452 342 956">
+            <span class="hero-call-glass" aria-hidden="true"></span>
             <span class="hero-call-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </span>
@@ -3300,16 +3310,25 @@
     /* Hero Bold Editorial Typography — Zero Pills, Pure Type (ADL Palette) */
     .hero-sec h1 { font-size:clamp(44px, 5.8vw, 74px) !important; line-height:.98 !important; letter-spacing:-.04em !important; }
     .hero-cta-row { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-bottom:30px; }
-    .hero-call-btn { position:relative; display:inline-flex; align-items:center; gap:11px; height:52px; padding:0 22px 0 8px; border-radius:9999px; background:#FFFFFF; color:var(--ink); text-decoration:none; font-size:14px; font-weight:700; letter-spacing:-.01em; border:1.5px solid rgba(255,255,255,.9); box-shadow:0 12px 28px -4px rgba(10,18,40,.28), inset 0 1px 0 #FFFFFF; transition:transform .28s cubic-bezier(.22,1.2,.36,1), box-shadow .28s ease, background .24s ease; }
-    .hero-call-ico { position:relative; width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 65%, var(--sky) 100%); color:#FFFFFF; display:grid; place-items:center; flex:none; box-shadow:0 4px 10px rgba(20,34,68,.24); transition:transform .32s cubic-bezier(.22,1.35,.36,1); }
+    .hero-call-btn { position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 24px 0 8px; border-radius:9999px; text-decoration:none; color:#FFFFFF; font-size:14px; font-weight:600; letter-spacing:-.01em; background:linear-gradient(120deg, #1E4629 0%, #347036 36%, #689E3E 72%, #B5C954 100%); border:1.5px solid rgba(255,255,255,.62); box-shadow:inset 0 2px 3px rgba(255,255,255,.72), inset 0 -3px 7px rgba(20,44,24,.46), inset 0 0 14px rgba(207,214,97,.36), 0 12px 26px -4px rgba(20,56,28,.40), 0 8px 22px -2px rgba(104,158,62,.36); overflow:visible; transition:transform .32s cubic-bezier(.22,1.2,.36,1), box-shadow .32s ease, border-color .28s ease; }
+    .hero-call-btn::before { content:""; position:absolute; left:10%; right:10%; bottom:-10px; height:22px; border-radius:999px; background:linear-gradient(90deg, rgba(52,112,54,.55) 0%, rgba(104,158,62,.72) 55%, rgba(207,214,97,.82) 100%); filter:blur(15px); z-index:-1; opacity:.78; transition:opacity .32s ease, transform .32s ease; pointer-events:none; }
+    .hero-call-glass { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
+    .hero-call-glass::before { content:""; position:absolute; left:10px; right:10px; top:2px; height:44%; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.08) 70%, transparent 100%); }
+    .hero-call-glass::after { content:""; position:absolute; top:-20%; bottom:-20%; left:-45%; width:38%; background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,.45) 50%, transparent 100%); transform:skewX(-18deg); animation:adlCallSheen 4.4s ease-in-out infinite; }
+    .hero-call-ico { position:relative; z-index:1; width:36px; height:36px; border-radius:50%; background:#FFFFFF; color:#1E4629; display:grid; place-items:center; flex:none; box-shadow:0 3px 10px rgba(20,34,68,.22), inset 0 -1px 2px rgba(30,70,41,.14); transition:transform .32s cubic-bezier(.22,1.35,.36,1); }
+    .hero-call-ico::before { content:""; position:absolute; inset:-2px; border-radius:50%; border:1.5px solid rgba(207,214,97,.85); animation:adlCallSonar 2.6s cubic-bezier(.16,1,.3,1) infinite; pointer-events:none; }
+    .hero-call-ico::after { content:""; position:absolute; top:5px; right:5px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; box-shadow:0 0 6px rgba(207,214,97,.95); }
     .hero-call-ico svg { width:16px; height:16px; }
-    .hero-call-ico::after { content:""; position:absolute; top:3px; right:3px; width:7px; height:7px; border-radius:50%; background:var(--lime); border:1.5px solid #FFFFFF; box-shadow:0 0 6px rgba(207,214,97,.9); }
-    .hero-call-num { display:flex; flex-direction:column; line-height:1.1; }
-    .hero-call-num small { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:#64748B; }
-    .hero-call-num b { font-size:14px; font-weight:700; color:var(--ink); }
-    .hero-call-btn:hover { transform:translateY(-3px) scale(1.02); background:#F7F9FC; box-shadow:0 18px 36px -4px rgba(10,18,40,.34), 0 0 0 3px rgba(207,214,97,.35); }
-    .hero-call-btn:hover .hero-call-ico { transform:scale(1.08) rotate(-10deg); }
-    .hero-call-btn:active { transform:translateY(-1px) scale(.99); }
+    .hero-call-num { position:relative; z-index:1; display:flex; flex-direction:column; line-height:1.12; text-shadow:0 1px 2px rgba(20,44,24,.32); }
+    .hero-call-num small { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(251,253,216,.88); }
+    .hero-call-num b { font-size:14px; font-weight:700; color:#FFFFFF; }
+    .hero-call-btn:hover { transform:translateY(-4px) scale(1.03); border-color:rgba(255,255,255,.92); box-shadow:inset 0 2px 4px rgba(255,255,255,.92), inset 0 -3px 8px rgba(20,44,24,.38), inset 0 0 20px rgba(207,214,97,.42), 0 18px 36px -4px rgba(20,56,28,.48), 0 12px 28px -2px rgba(104,158,62,.52); }
+    .hero-call-btn:hover::before { opacity:1; transform:scaleX(1.1) translateY(3px); }
+    .hero-call-btn:hover .hero-call-ico svg { animation:adlPhoneRing .55s ease-in-out infinite; }
+    .hero-call-btn:active { transform:translateY(-1px) scale(.985); }
+    @keyframes adlCallSonar { 0% { transform:scale(1); opacity:.85; } 70%, 100% { transform:scale(1.52); opacity:0; } }
+    @keyframes adlCallSheen { 0%, 62% { left:-45%; opacity:0; } 70% { opacity:1; } 100% { left:135%; opacity:0; } }
+    @keyframes adlPhoneRing { 0%, 100% { transform:rotate(0deg); } 20% { transform:rotate(-16deg); } 40% { transform:rotate(14deg); } 60% { transform:rotate(-12deg); } 80% { transform:rotate(10deg); } }
     .hero-editorial-stats { display:flex; flex-wrap:nowrap; align-items:flex-start; gap:clamp(24px, 3.6vw, 48px); padding-top:22px; border-top:1px solid rgba(255,255,255,.22); max-width:460px; animation:adlSpringPop .88s cubic-bezier(.22,1,.36,1) .48s both; }
     .hero-ed-stat { display:flex; flex-direction:column; gap:2px; }
     .hero-ed-stat strong { font-size:clamp(28px, 3vw, 38px); font-weight:700; line-height:1; letter-spacing:-.035em; color:#FFFFFF; }
@@ -3324,7 +3343,7 @@
       .hero-ed-stat strong { font-size:24px; }
       .hero-ed-stat span { font-size:11.5px; }
     }
-    @media (prefers-reduced-motion:reduce) { .hero-editorial-stats { animation:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .hero-editorial-stats, .hero-call-ico::before, .hero-call-glass::after, .hero-call-btn:hover .hero-call-ico svg { animation:none !important; } }
   </style>
   <script>
     (function(){

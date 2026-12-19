@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" href="./adl-logo-transparent.png">
+  <title>Capability Statement — ADL Facility Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#FBFDD8; --lime:#CFD661; --sky:#53A2C7; --navy:#324E90; --ink:#142244; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Poppins",sans-serif; background:#F7F9FC; color:var(--ink); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+    .adl-scroll-progress {
+      position:fixed; top:0; left:0; z-index:90;
+      width:100%; height:3px; pointer-events:none;
+      background:linear-gradient(90deg, var(--navy) 0%, var(--sky) 55%, var(--lime) 100%);
+      transform-origin:left center; transform:scaleX(0); will-change:transform;
+    }
+
+    /* Shared Supaste-style Top Notch Navbar */
+    header.top-center { position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:center; padding:0 24px; pointer-events:none; }
+    header.top-center #v3Dock { pointer-events:auto; position:relative; width:max-content; max-width:calc(100vw - 48px); height:52px; min-height:52px; padding:0 12px; border:1px solid rgba(50,78,144,.12); border-top:0; border-radius:0 0 22px 22px; background:#F7F9FC; color:var(--ink); box-shadow:0 10px 28px rgba(20,34,68,.10); display:flex; align-items:center; justify-content:space-between; gap:10px; animation:adlNavSpring .82s cubic-bezier(.22,1,.36,1) both; }
+    header.top-center #v3Dock::before, header.top-center #v3Dock::after { content:""; position:absolute; top:0; width:18px; height:18px; pointer-events:none; }
+    header.top-center #v3Dock::before { left:-18px; background:radial-gradient(circle at 0 100%, transparent 18px, #F7F9FC 18.5px); }
+    header.top-center #v3Dock::after { right:-18px; background:radial-gradient(circle at 100% 100%, transparent 18px, #F7F9FC 18.5px); }
+    .pd-logo { width:30px; height:30px; border-radius:50%; background:#FFF; display:grid; place-items:center; padding:3px; flex:none; }
+    .pd-logo img { width:100%; height:100%; object-fit:contain; }
+    .pd-brand { margin-left:6px; color:var(--ink); font-size:14px; font-weight:600; letter-spacing:-.02em; white-space:nowrap; }
+    .adl-nav-links { display:flex; align-items:center; gap:clamp(4px,.6vw,10px); margin:0 8px 0 12px; }
+    .pd-link { display:inline-flex; align-items:center; height:32px; padding:0 10px; border-radius:999px; color:rgba(20,34,68,.78); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; transition:color .2s, background .2s, box-shadow .2s; }
+    .pd-link:hover, .pd-link:focus-visible { color:var(--ink); background:rgba(207,214,97,.32); box-shadow:inset 0 0 0 1px rgba(50,78,144,.12); }
+    .pd-cta { display:inline-flex; align-items:center; flex:none; height:34px; margin-left:6px; padding:0 0 0 4px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#fff; text-decoration:none; font-size:11px; font-weight:700; overflow:hidden; box-shadow:0 4px 12px rgba(20,34,68,.18); transition:transform .24s; }
+    .pd-cta:hover { transform:translateY(-2px); }
+    .pd-cta-badge { width:26px; height:26px; border-radius:50%; background:linear-gradient(180deg,#fff 0%,#eef4fa 100%); color:var(--navy); display:grid; place-items:center; flex:none; }
+    .pd-cta-badge svg { width:12px; height:12px; }
+    .pd-cta-text { padding:0 9px 0 8px; white-space:nowrap; }
+    .chev-mini { display:grid; place-items:center; height:100%; width:32px; padding-left:4px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); font-size:12px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); }
+    .pd-menu-toggle { display:none; margin-left:auto; width:36px; height:36px; border:1px solid rgba(50,78,144,.18); border-radius:10px; background:#fff; cursor:pointer; place-content:center; gap:5px; }
+    .pd-menu-toggle span { display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; }
+    @media (max-width:900px) {
+      header.top-center { padding:0 12px; }
+      header.top-center #v3Dock { width:100%; max-width:100%; }
+      header.top-center #v3Dock::before, header.top-center #v3Dock::after { display:none; }
+      .pd-menu-toggle { display:grid; }
+      .adl-nav-links { display:none; }
+      header.top-center #v3Dock.is-open { height:auto; flex-wrap:wrap; align-items:center; padding:10px 14px 16px; box-shadow:0 18px 40px rgba(20,34,68,.18); }
+      header.top-center #v3Dock.is-open .adl-nav-links { display:flex; flex-direction:column; flex:0 0 100%; width:100%; margin:12px 0 0; gap:4px; align-items:stretch; }
+      header.top-center #v3Dock.is-open .pd-link { width:100%; height:40px; padding:0 12px; }
+      header.top-center #v3Dock.is-open .pd-cta { margin:8px 0 0; align-self:flex-start; }
+    }
+
+    @keyframes adlNavSpring { 0% { opacity:0; transform:translateY(-28px) scale(.94); } 70% { opacity:1; transform:translateY(3px) scale(1.01); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes adlCurtainSlice { 0% { opacity:0; clip-path:inset(0 0 100% 0); transform:perspective(900px) translateY(38px) rotateX(12deg); } 100% { opacity:1; clip-path:inset(0 0 0% 0); transform:perspective(900px) translateY(0) rotateX(0deg); } }
+    @keyframes capPanelIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+    .cap-wrap { max-width:1180px; margin:0 auto; padding:108px clamp(18px, 4vw, 44px) 32px; }
+
+    /* Hero Banner */
+    .cap-hero {
+      background:linear-gradient(145deg, var(--ink) 0%, var(--navy) 60%, var(--sky) 100%);
+      color:#FFFFFF;
+      border-radius:26px;
+      padding:clamp(30px, 4.5vw, 50px);
+      display:grid; grid-template-columns:1.25fr 0.75fr; gap:28px; align-items:center;
+      box-shadow:0 22px 54px rgba(20,34,68,.16);
+      margin-bottom:32px;
+    }
+    .cap-hero h1 { font-size:clamp(32px, 4.4vw, 48px); font-weight:800; line-height:1.06; letter-spacing:-.035em; margin-bottom:12px; animation:adlCurtainSlice .88s cubic-bezier(.16,1,.3,1) .06s both; }
+    .cap-hero p { font-size:14px; line-height:1.65; color:rgba(255,255,255,.86); max-width:54ch; }
+    .cap-hero-actions { display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
+    .cap-dl-btn {
+      display:inline-flex; align-items:center; gap:10px;
+      height:46px; padding:0 22px; border-radius:12px;
+      background:var(--lime); color:var(--ink); text-decoration:none;
+      font-size:13px; font-weight:700;
+      box-shadow:0 10px 24px rgba(20,34,68,.24);
+      transition:transform .2s, background .2s;
+    }
+    .cap-dl-btn:hover { transform:translateY(-2px); background:var(--cream); }
+    .cap-quote-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      height:42px; padding:0 20px; border-radius:12px;
+      background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+      color:#FFFFFF; text-decoration:none; font-size:12.5px; font-weight:600;
+      transition:background .2s, transform .2s;
+    }
+    .cap-quote-btn:hover { background:rgba(255,255,255,.24); transform:translateY(-1px); }
+
+    /* 5 Sub-Tabs Navigation Bar */
+    .cap-tabs {
+      display:grid;
+      grid-template-columns:repeat(5, minmax(0, 1fr));
+      gap:10px;
+      margin-bottom:26px;
+    }
+    .cap-tab {
+      text-align:left;
+      padding:14px 16px;
+      border-radius:16px;
+      background:#FFFFFF;
+      border:1px solid rgba(50,78,144,.14);
+      cursor:pointer;
+      font-family:inherit;
+      color:var(--ink);
+      transition:transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .cap-tab:hover { border-color:var(--sky); transform:translateY(-2px); box-shadow:0 10px 22px rgba(20,34,68,.06); }
+    .cap-tab small { display:block; font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--sky); margin-bottom:4px; }
+    .cap-tab strong { display:block; font-size:13px; font-weight:700; line-height:1.25; color:var(--ink); }
+    .cap-tab.is-active {
+      background:linear-gradient(145deg, var(--ink) 0%, var(--navy) 100%);
+      border-color:var(--navy);
+      box-shadow:0 14px 30px rgba(20,34,68,.18);
+    }
+    .cap-tab.is-active small { color:var(--lime); }
+    .cap-tab.is-active strong { color:#FFFFFF; }
+
+    /* Sub-Tab Panels */
+    .cap-panel {
+      display:none;
+      background:#FFFFFF;
+      border:1px solid rgba(50,78,144,.12);
+      border-radius:26px;
+      padding:clamp(26px, 4vw, 44px);
+      box-shadow:0 18px 46px rgba(20,34,68,.06);
+    }
+    .cap-panel.is-active { display:block; animation:capPanelIn .38s cubic-bezier(.16,1,.3,1) both; }
+    .cap-panel-head { margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid rgba(50,78,144,.10); }
+    .cap-panel-head h2 { font-size:clamp(24px, 3vw, 34px); font-weight:800; letter-spacing:-.03em; color:var(--ink); margin-bottom:10px; }
+    .cap-panel-head p { font-size:14px; line-height:1.7; color:#475569; max-width:74ch; }
+
+    .cap-h3 { font-size:17px; font-weight:700; color:var(--ink); margin:28px 0 14px; display:flex; align-items:center; gap:10px; }
+    .cap-h3::before { content:""; width:4px; height:18px; border-radius:99px; background:linear-gradient(180deg, var(--navy), var(--sky)); flex:none; }
+    .cap-body-p { font-size:13.5px; line-height:1.72; color:#475569; margin-bottom:14px; max-width:80ch; }
+
+    .cap-grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-bottom:22px; }
+    .cap-grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; margin-bottom:22px; }
+    .cap-box {
+      padding:18px 20px; border-radius:16px;
+      background:#F7F9FC; border:1px solid rgba(50,78,144,.10);
+    }
+    .cap-box strong { display:block; font-size:14px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+    .cap-box p { font-size:12.5px; line-height:1.6; color:#475569; margin:0; }
+
+    /* Table for Safety & Quality Pillars */
+    .cap-table-wrap { overflow-x:auto; margin:16px 0 24px; border-radius:16px; border:1px solid rgba(50,78,144,.12); }
+    .cap-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; }
+    .cap-table th { background:#EEF4FA; color:var(--ink); font-weight:700; padding:14px 18px; border-bottom:1px solid rgba(50,78,144,.12); }
+    .cap-table td { padding:14px 18px; color:#475569; line-height:1.6; border-bottom:1px solid rgba(50,78,144,.08); vertical-align:top; }
+    .cap-table tr:last-child td { border-bottom:0; }
+    .cap-table td:first-child { font-weight:700; color:var(--ink); width:30%; }
+
+    /* Document Links List */
+    .cap-docs { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:14px; }
+    .cap-doc-link {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 18px; border-radius:14px;
+      background:#EEF4FA; border:1px solid rgba(50,78,144,.14);
+      color:var(--ink); text-decoration:none; font-size:13px; font-weight:600;
+      transition:transform .2s, border-color .2s, background .2s;
+    }
+    .cap-doc-link:hover { transform:translateY(-2px); border-color:var(--sky); background:#FFFFFF; }
+    .cap-doc-link span:last-child { color:var(--navy); font-weight:700; white-space:nowrap; }
+
+    .cap-cta-bar {
+      margin-top:26px; padding:20px 24px; border-radius:18px;
+      background:linear-gradient(135deg, #EEF4FA 0%, #FFFFFF 100%);
+      border:1px solid rgba(50,78,144,.14);
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .cap-cta-bar strong { font-size:15px; color:var(--ink); display:block; }
+    .cap-cta-bar span { font-size:12.5px; color:#64748B; }
+    .cap-cta-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      height:42px; padding:0 20px; border-radius:10px;
+      background:var(--navy); color:#FFFFFF; text-decoration:none;
+      font-size:12.5px; font-weight:700; transition:background .2s, transform .2s;
+    }
+    .cap-cta-btn:hover { background:var(--ink); transform:translateY(-1px); }
+
+    @media (max-width:960px) {
+      .cap-hero { grid-template-columns:1fr; }
+      .cap-hero-actions { align-items:flex-start; flex-direction:row; flex-wrap:wrap; }
+      .cap-tabs { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .cap-grid-3 { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:640px) {
+      .cap-tabs, .cap-grid-3, .cap-grid-2, .cap-docs { grid-template-columns:1fr; }
+    }
+
+    /* Shared Light-Mode Concentric-Hexagon Footer (matching Home) */
+    .av-footer { position:relative; width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:72px clamp(24px, 5vw, 72px) 0; background:linear-gradient(180deg, #F7F9FC 0%, #EEF4FA 100%); border-top:1px solid rgba(50, 78, 144, 0.10); color:var(--ink); overflow:hidden; }
+    .av-footer-inner { position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; }
+    .av-ft-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center; padding-bottom:44px; }
+    .av-ft-sub h3 { font-size:clamp(24px, 2.8vw, 32px); font-weight:700; letter-spacing:-.03em; color:var(--ink); margin-bottom:10px; }
+    .av-ft-sub p { font-size:13.5px; line-height:1.65; color:#64748B; max-width:46ch; margin-bottom:22px; }
+    .av-ft-form { display:flex; align-items:center; max-width:420px; height:48px; padding:4px 4px 4px 14px; border-radius:12px; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.16); box-shadow:0 8px 24px rgba(20, 34, 68, 0.05); }
+    .av-ft-mail-ico { width:16px; height:16px; color:#94A3B8; flex:none; margin-right:10px; }
+    .av-ft-input { flex:1; min-width:0; border:0; background:transparent; color:var(--ink); font-family:inherit; font-size:13px; outline:none; }
+    .av-ft-btn { height:38px; padding:0 18px; border-radius:9px; border:0; background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 100%); color:#FFFFFF; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; flex:none; }
+    .av-ft-rule { width:100%; max-width:540px; height:1px; background:rgba(50, 78, 144, 0.12); margin-top:38px; }
+    .av-ft-emblem { position:relative; width:260px; height:260px; margin:0 auto; display:grid; place-items:center; }
+    .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core { position:absolute; display:grid; place-items:center; }
+    .av-ft-hex-outer { width:246px; height:246px; opacity:.55; animation:adlHexSpinCW 30s linear infinite; }
+    .av-ft-hex-mid { width:178px; height:178px; opacity:.82; animation:adlHexSpinCCW 22s linear infinite; }
+    .av-ft-hex-core { width:112px; height:122px; animation:adlHexLevitate 4.6s ease-in-out infinite; }
+    .av-ft-hex-core img { position:relative; z-index:2; width:54px; height:54px; object-fit:contain; }
+    .av-ft-sat { position:absolute; z-index:3; width:34px; height:34px; border-radius:50%; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14); box-shadow:0 8px 18px rgba(20, 34, 68, 0.10); display:grid; place-items:center; font-size:9px; font-weight:800; color:var(--navy); }
+    .av-ft-sat.s1 { top:16px; left:62px; animation:adlSatFloat 3.6s ease-in-out infinite; }
+    .av-ft-sat.s2 { top:54px; right:10px; background:var(--lime); color:var(--ink); border-color:transparent; animation:adlSatFloat 4.1s .9s ease-in-out infinite; }
+    .av-ft-sat.s3 { bottom:58px; left:14px; animation:adlSatFloat 3.8s 1.7s ease-in-out infinite; }
+    @keyframes adlHexSpinCW { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(180deg) scale(1.03); } 100% { transform:rotate(360deg) scale(1); } }
+    @keyframes adlHexSpinCCW { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(-180deg) scale(0.96); } 100% { transform:rotate(-360deg) scale(1); } }
+    @keyframes adlHexLevitate { 0%, 100% { transform:translateY(0) scale(1); filter:drop-shadow(0 18px 34px rgba(20, 34, 68, 0.14)) drop-shadow(0 0 20px rgba(83, 162, 199, 0.20)); } 50% { transform:translateY(-6px) scale(1.035); filter:drop-shadow(0 24px 40px rgba(20, 34, 68, 0.18)) drop-shadow(0 0 30px rgba(207, 214, 97, 0.34)); } }
+    @keyframes adlSatFloat { 0%, 100% { transform:translate3d(0, 0, 0); } 50% { transform:translate3d(0, -8px, 0) scale(1.06); } }
+    .av-ft-links-row { display:grid; grid-template-columns:180px 180px 1fr; gap:32px; padding:8px 0 42px; align-items:start; }
+    .av-ft-col h5 { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:16px; }
+    .av-ft-col a { display:block; font-size:13px; color:#64748B; text-decoration:none; padding:6px 0; transition:color .18s ease, transform .18s ease; }
+    .av-ft-col a:hover { color:var(--navy); transform:translateX(2px); }
+    .av-ft-socials { display:flex; align-items:center; gap:10px; margin-bottom:30px; }
+    .av-ft-col a.av-ft-soc { width:36px; height:36px; padding:0; border-radius:10px; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14); color:var(--ink); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 12px rgba(20, 34, 68, 0.05); }
+    .av-ft-col a.av-ft-soc:hover { transform:translateY(-2px); background:var(--navy); color:#FFFFFF; border-color:var(--navy); }
+    .av-ft-soc svg { width:16px; height:16px; display:block; }
+    .av-ft-brand-lockup { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .av-ft-brand-lockup img { width:28px; height:28px; object-fit:contain; background:#FFFFFF; border-radius:8px; padding:3px; border:1px solid rgba(50,78,144,.12); }
+    .av-ft-brand-lockup strong { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
+    .av-ft-copy { font-size:12px; color:#64748B; }
+    .av-ft-certs { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:20px 0 26px; border-top:1px solid rgba(50, 78, 144, 0.10); }
+    .av-ft-cert-badges { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+    .av-ft-cert { display:inline-flex; align-items:center; gap:9px; padding:7px 14px 7px 9px; border-radius:14px; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14); font-size:11.5px; font-weight:600; color:var(--ink); box-shadow:0 6px 16px rgba(20, 34, 68, 0.05); }
+    .av-ft-cert img { height:36px; width:auto; object-fit:contain; display:block; flex:none; }
+    .av-ft-cert b { display:block; color:var(--ink); font-size:12px; font-weight:700; line-height:1.2; }
+    .av-ft-cert small { display:block; color:#64748B; font-size:10px; font-weight:500; line-height:1.2; }
+    .av-ft-cert-abn { padding:9px 14px; }
+    .av-ft-cert-dot { width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 2px rgba(50,78,144,.16); flex:none; }
+    .av-ft-watermark { position:relative; z-index:1; text-align:center; font-size:clamp(64px, 14.5vw, 210px); font-weight:800; letter-spacing:-.045em; line-height:0.74; color:transparent; -webkit-text-stroke:1.5px rgba(50, 78, 144, 0.18); user-select:none; pointer-events:none; margin:8px -24px -10px; white-space:nowrap; }
+    @media (max-width:900px) {
+      .av-ft-top { grid-template-columns:1fr; gap:28px; padding-bottom:28px; }
+      .av-ft-emblem { width:210px; height:210px; }
+      .av-ft-hex-outer { width:200px; height:200px; }
+      .av-ft-hex-mid { width:146px; height:146px; }
+      .av-ft-hex-core { width:94px; height:102px; }
+      .av-ft-links-row { grid-template-columns:1fr 1fr; gap:24px; }
+      .av-ft-connect { grid-column:1 / -1; }
+      .av-ft-watermark { font-size:clamp(48px, 16vw, 96px); margin:12px 0 -6px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .adl-scroll-progress { display:none; }
+      header.top-center #v3Dock, .cap-hero h1, .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core, .av-ft-sat { animation:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="adl-scroll-progress" id="adlScrollProg" aria-hidden="true"></div>
+  <header class="top-center">
+    <nav class="pill-dock" id="v3Dock" aria-label="Primary">
+      <a class="pd-logo" href="hero-concepts/v4-3-salesmore-split.html"><img src="./adl-logo-transparent.png" alt="ADL"></a>
+      <span class="pd-brand">ADL Facility</span>
+      <button class="pd-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="adl-nav-links">
+        <a class="pd-link" href="hero-concepts/v4-3-salesmore-split.html">Home</a>
+        <a class="pd-link" href="services.html">Services</a>
+        <a class="pd-link" href="industries.html">Industries</a>
+        <a class="pd-link" href="our-work.html">Our Work</a>
+        <a class="pd-link" href="safety.html">Safety</a>
+        <a class="pd-link" href="careers.html">Careers</a>
+        <a class="pd-link" href="contact.html">Contact</a>
+        <a class="pd-cta" href="quote.html" aria-label="Get a Quote">
+          <span class="pd-cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="pd-cta-text">Get a Quote</span>
+          <span class="chev-mini" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cap-wrap">
+    <section class="cap-hero">
+      <div>
+        <h1>Capability Statement</h1>
+        <p>Explore ADL Facility Services Pty Ltd’s governance, environmental stewardship, Reflect Action Plan, diversity &amp; inclusion, WHS safety systems, and 5-pillar quality assurance framework across Adelaide &amp; Regional South Australia.</p>
+      </div>
+      <div class="cap-hero-actions">
+        <a class="cap-dl-btn" href="ADL-Capability-Statement.pdf" download="ADL-Facility-Services-Capability-Statement.pdf">Download Capability PDF ↓</a>
+        <a class="cap-quote-btn" href="quote.html">Request a 24h Tailored Scope →</a>
+      </div>
+    </section>
+
+    <!-- 5 Interactive Capability Sub-Tabs -->
+    <div class="cap-tabs" id="capTabs" role="tablist" aria-label="Capability Statement Sections">
+      <button class="cap-tab is-active" type="button" role="tab" aria-selected="true" data-tab="environmental">
+        <small>01</small>
+        <strong>Environmental Policy</strong>
+      </button>
+      <button class="cap-tab" type="button" role="tab" aria-selected="false" data-tab="action-plan">
+        <small>02</small>
+        <strong>Action Plan</strong>
+      </button>
+      <button class="cap-tab" type="button" role="tab" aria-selected="false" data-tab="diversity">
+        <small>03</small>
+        <strong>Diversity &amp; Inclusion</strong>
+      </button>
+      <button class="cap-tab" type="button" role="tab" aria-selected="false" data-tab="health-safety">
+        <small>04</small>
+        <strong>Health, Safety &amp; Wellbeing</strong>
+      </button>
+      <button class="cap-tab" type="button" role="tab" aria-selected="false" data-tab="quality-assurance">
+        <small>05</small>
+        <strong>Quality Assurance &amp; Control</strong>
+      </button>
+    </div>
+
+    <!-- TAB 1: Environmental Policy Statement -->
+    <section class="cap-panel is-active" id="tab-environmental" role="tabpanel">
+      <div class="cap-panel-head">
+        <h2>1. Environmental Policy Statement</h2>
+        <p>At ADL Facility Services, we are committed to preserving natural resources and minimising our usage accordingly. Our highly-trained specialists actively create, implement, and sustain environmentally responsible procedures, supported by ongoing training for all employees so that every crew member upholds our eco-friendly standards.</p>
+      </div>
+      <h3 class="cap-h3">Areas That We Cover</h3>
+      <div class="cap-grid-3">
+        <div class="cap-box"><strong>Environmentally Responsible Procurement</strong><p>Prioritising sustainable, locally sourced, and accredited eco-friendly suppliers.</p></div>
+        <div class="cap-box"><strong>Chemical Selection Procedures</strong><p>Biodegradable, low-VOC, and TGA-compliant cleaning solutions with calibrated dispensing.</p></div>
+        <div class="cap-box"><strong>Consumable Supplies Selection</strong><p>Eco-certified paper products, liners, and washroom consumables to cut landfill waste.</p></div>
+        <div class="cap-box"><strong>Equipment Selection Procedures</strong><p>Energy-efficient HEPA filtration vacuums and water-saving floor-care machinery.</p></div>
+        <div class="cap-box"><strong>Packaging &amp; Shipping Procedures</strong><p>Concentrated bulk refills and minimal-plastic delivery logistics.</p></div>
+        <div class="cap-box"><strong>Cleaning Methods &amp; Procedures</strong><p>Colour-coded microfibre systems that cut chemical &amp; water use while lifting hygiene.</p></div>
+        <div class="cap-box"><strong>Recycling &amp; Disposal Methods</strong><p>Sorted waste streams and responsible recycling across commercial premises.</p></div>
+        <div class="cap-box"><strong>Policy &amp; Procedures Training</strong><p>Mandatory induction and refresher training on environmental best practices.</p></div>
+        <div class="cap-box"><strong>Continuous Improvement Plan</strong><p>Regular operational audits to measure and further reduce our environmental footprint.</p></div>
+      </div>
+      <p class="cap-body-p">Our commitment to eco-friendly initiatives elevates ADL Facility Services above the competition. Our overall objective is to provide a safe and healthy working environment for employees, clients, and visitors alike.</p>
+      <div class="cap-cta-bar">
+        <div><strong>Contact Us Today</strong><span>Learn more about our environmental policy statement or request a tailored site quote.</span></div>
+        <a class="cap-cta-btn" href="quote.html">Get a 24h Quotation →</a>
+      </div>
+    </section>
+
+    <!-- TAB 2: Action Plan -->
+    <section class="cap-panel" id="tab-action-plan" role="tabpanel">
+      <div class="cap-panel-head">
+        <h2>2. Reflect Action Plan</h2>
+        <p>ADL Facility Services is proud to connect with a smart action plan for the future through our Reflect Action Plan. We recognise Aboriginal and Torres Strait Islander peoples as the First Peoples of Australia and pay our respects to the Traditional Owners and Custodians of the Country where we operate across South Australia and beyond.</p>
+      </div>
+      <p class="cap-body-p">We honour their enduring connection to land, waters, communities, and culture, and pay respect to Elders past and present. We are dedicated to building meaningful partnerships, advancing reconciliation, and creating sustainable opportunities, cultural respect, and community engagement.</p>
+      <h3 class="cap-h3">Through This Action Plan, ADL Facility Services Will:</h3>
+      <div class="cap-grid-2">
+        <div class="cap-box"><strong>Strengthen Community Relationships</strong><p>Build genuine, lasting partnerships with local communities, organisations, and businesses across South Australia.</p></div>
+        <div class="cap-box"><strong>Build Cultural Respect &amp; Understanding</strong><p>Embed cultural awareness and respect across our leadership, supervisors, and frontline workforce.</p></div>
+        <div class="cap-box"><strong>Create Meaningful Opportunities</strong><p>Drive inclusive employment pathways, supplier diversity, procurement, and training initiatives.</p></div>
+        <div class="cap-box"><strong>Measure &amp; Report Progress</strong><p>Track our reconciliation commitments with accountability and transparent reporting.</p></div>
+      </div>
+      <p class="cap-body-p">Reconciliation is an ongoing journey of listening and learning. At ADL Facility Services, we believe we achieve more together than apart — uniting communities through shared respect, equity, and opportunity.</p>
+    </section>
+
+    <!-- TAB 3: Diversity -->
+    <section class="cap-panel" id="tab-diversity" role="tabpanel">
+      <div class="cap-panel-head">
+        <h2>3. Diversity, Equity &amp; Inclusion</h2>
+        <p>At ADL Facility Services, we believe our greatest strength lies in the diversity of our people. As a proud South Australian cleaning and facility services provider, we are committed to building an inclusive, respectful, and equitable workplace that genuinely reflects the vibrant communities we serve every day.</p>
+      </div>
+      <h3 class="cap-h3">Our Core Pillars of Diversity &amp; Inclusion</h3>
+      <div class="cap-grid-2">
+        <div class="cap-box"><strong>Cultural &amp; Linguistic Diversity</strong><p>We celebrate different traditions, provide accessible training materials, and foster a supportive environment where every team member is respected regardless of background or first language.</p></div>
+        <div class="cap-box"><strong>Indigenous Employment &amp; Supply Partnerships</strong><p>We actively support employment pathways, cultural awareness across our teams, and partnerships with Indigenous-owned businesses and suppliers.</p></div>
+        <div class="cap-box"><strong>Gender Equity &amp; Leadership Pathways</strong><p>We champion equal pay, fair scheduling, and clear career progression — ensuring women and underrepresented groups have equal access to supervisory, operational, and management roles.</p></div>
+        <div class="cap-box"><strong>Accessibility, Intergenerational &amp; Flexible Work</strong><p>As an equal opportunity employer, we welcome people of all abilities, neurodiverse backgrounds, and life stages with practical workplace adjustments and flexible shifts across SA.</p></div>
+      </div>
+      <h3 class="cap-h3">How We Put Diversity Into Action</h3>
+      <div class="cap-grid-2">
+        <div class="cap-box"><strong>Fair &amp; Inclusive Recruitment</strong><p>Hiring strictly on merit, attitude, and capability while partnering with local community and employment networks.</p></div>
+        <div class="cap-box"><strong>Accessible Training &amp; Safety Support</strong><p>Clear, hands-on inductions, WHS training, and chemical safety guidance tailored for full comprehension on site.</p></div>
+        <div class="cap-box"><strong>Diverse &amp; Ethical Supply Chain</strong><p>Prioritising local, social-enterprise, and diverse suppliers when procuring equipment, consumables, and uniforms.</p></div>
+        <div class="cap-box"><strong>Zero-Tolerance Culture &amp; Safe Reporting</strong><p>Zero tolerance for discrimination, harassment, or bias, backed by open communication channels and prompt leadership action.</p></div>
+      </div>
+      <div class="cap-cta-bar">
+        <div><strong>Our Promise</strong><span>Diversity is not just a policy — it is the foundation of how we work, grow, and care for our people and clients across South Australia.</span></div>
+        <a class="cap-cta-btn" href="careers.html">Explore Careers →</a>
+      </div>
+    </section>
+
+    <!-- TAB 4: Health, Safety & Wellbeing -->
+    <section class="cap-panel" id="tab-health-safety" role="tabpanel">
+      <div class="cap-panel-head">
+        <h2>4. Health, Safety &amp; Wellbeing</h2>
+        <p>At ADL Facility Services, the health, safety, and welfare of our workers, contractors, clients, and site visitors come before anything else. Operating across Greater Adelaide and wider South Australia, our structured WHS Management System exceeds Australian legislative requirements and embeds practical safety procedures into every site we service.</p>
+      </div>
+      <h3 class="cap-h3">Our Core Safety Commitments</h3>
+      <div class="cap-grid-2">
+        <div class="cap-box"><strong>Zero-Harm Mindset</strong><p>Every task is planned and executed to prevent injury, illness, and property damage before work begins.</p></div>
+        <div class="cap-box"><strong>Full WHS Legislative Compliance</strong><p>Operations strictly align with the South Australian Work Health and Safety Act 2012, WHS Regulations, and SafeWork SA codes of practice.</p></div>
+        <div class="cap-box"><strong>Continuous Improvement</strong><p>Regular site procedure audits, incident reviews, and safety protocol updates to stay ahead of industry standards.</p></div>
+        <div class="cap-box"><strong>Injury Management &amp; Rehabilitation</strong><p>Structured, compassionate return-to-work programs prioritising recovery, dignity, and sustainable reintegration.</p></div>
+      </div>
+      <h3 class="cap-h3">How We Keep Every Site Safe</h3>
+      <div class="cap-table-wrap">
+        <table class="cap-table">
+          <thead><tr><th>Safety Pillar</th><th>Practical Standards &amp; Procedures</th></tr></thead>
+          <tbody>
+            <tr><td>Risk Assessment &amp; SWMS</td><td>Site-specific Job Safety Analyses (JSAs), Safe Work Method Statements (SWMS), and hazard inspections completed before commencing high-risk, industrial, or builders cleaning tasks.</td></tr>
+            <tr><td>Chemical Safety &amp; SDS</td><td>Full Safety Data Sheets (SDS) maintained on-site and digitally for all products; colour-coded microfibre systems and dilution controls prevent cross-contamination and chemical exposure.</td></tr>
+            <tr><td>Trained &amp; Vetted Personnel</td><td>All staff hold National Police Clearances and receive hands-on inductions in manual handling, slip/trip prevention, working at heights, PPE usage, and Construction White Cards where required.</td></tr>
+            <tr><td>Equipment Maintenance &amp; Tagging</td><td>Commercial vacuums, auto-scrubbers, pressure washers, and pure-water pole systems are routinely inspected, serviced, and electrically tested and tagged to Australian Standards.</td></tr>
+            <tr><td>Site Security &amp; Emergency Readiness</td><td>Strict sign-in/out compliance, after-hours alarm and key-holding protocols, and clear emergency evacuation awareness on every client premises.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="cap-h3">Safety Data Sheets &amp; Chemical Safety Packs</h3>
+      <div class="cap-docs">
+        <a class="cap-doc-link" href="quote.html"><span>Site Chemical Safety Data Sheets (SDS Register)</span><span>Request Pack →</span></a>
+        <a class="cap-doc-link" href="safety.html"><span>Colour-Coded Microfibre &amp; Infection Control Guide</span><span>View Safety →</span></a>
+      </div>
+    </section>
+
+    <!-- TAB 5: Quality Assurance & Control -->
+    <section class="cap-panel" id="tab-quality-assurance" role="tabpanel">
+      <div class="cap-panel-head">
+        <h2>5. Quality Assurance &amp; Control</h2>
+        <p>At ADL Facility Services, consistent, measurable excellence is at the heart of every clean. Across Adelaide and wider South Australia, we combine rigorous staff training with an ISO-aligned Quality Management System, routine 50-point site inspections, and transparent digital reporting so your premises stay spotless, hygienic, and audit-ready.</p>
+      </div>
+      <h3 class="cap-h3">Our 5-Pillar Quality Control Framework</h3>
+      <div class="cap-table-wrap">
+        <table class="cap-table">
+          <thead><tr><th>Quality Pillar</th><th>How We Deliver Consistent Results</th></tr></thead>
+          <tbody>
+            <tr><td>1. Intensive Staff Orientation &amp; Training</td><td>Hands-on inductions covering surface-specific care, hospital-grade disinfection, colour-coded cross-contamination prevention, chemical dilution accuracy, and equipment handling before working independently.</td></tr>
+            <tr><td>2. Customised Site Scope &amp; Checklists</td><td>Tailored Site Cleaning Specification detailing daily, weekly, and periodic tasks so nothing is missed and expectations are 100% aligned from day one.</td></tr>
+            <tr><td>3. Digital Check-Ins &amp; Photo Verification</td><td>GPS-verified digital arrival/departure logs and timestamped before-and-after photo logs for high-priority zones, bond cleans, and short-stay turnarounds.</td></tr>
+            <tr><td>4. Routine Supervisor Site Audits</td><td>Scheduled and unannounced inspections using a 50-point quality scorecard checking high-touch points, edges, glass, restrooms, and floor finishes.</td></tr>
+            <tr><td>5. Rapid Rectification &amp; 100% Guarantee</td><td>If any detail ever falls short, dedicated account managers respond immediately and dispatch a team to rectify promptly at zero additional cost.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="cap-h3">WHS, SWMS &amp; Governance Documentation</h3>
+      <div class="cap-docs">
+        <a class="cap-doc-link" href="ADL-Capability-Statement.pdf" download="ADL-Facility-Services-Capability-Statement.pdf"><span>Chemical Spill Emergency Plan</span><span>Capability Pack ↓</span></a>
+        <a class="cap-doc-link" href="ADL-Capability-Statement.pdf" download="ADL-Facility-Services-Capability-Statement.pdf"><span>Emergency Response Plan (ERP)</span><span>Capability Pack ↓</span></a>
+        <a class="cap-doc-link" href="ADL-Capability-Statement.pdf" download="ADL-Facility-Services-Capability-Statement.pdf"><span>Quality &amp; Child Safety Policy</span><span>Capability Pack ↓</span></a>
+        <a class="cap-doc-link" href="ADL-Capability-Statement.pdf" download="ADL-Facility-Services-Capability-Statement.pdf"><span>Rubbish Removal Safe Work Method Statement</span><span>Capability Pack ↓</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="av-footer">
+    <div class="av-footer-inner">
+      <div class="av-ft-top">
+        <div class="av-ft-sub">
+          <h3>Request a 24h site scope</h3>
+          <p>Enter your business email and our Adelaide operations team will send a tailored written cleaning scope, WHS &amp; SWMS pack.</p>
+          <form class="av-ft-form" action="quote.html" method="get">
+            <svg class="av-ft-mail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input class="av-ft-input" type="email" name="email" placeholder="you@company.com.au" aria-label="Email address">
+            <button class="av-ft-btn" type="submit">Get Scope</button>
+          </form>
+          <div class="av-ft-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="av-ft-emblem" aria-hidden="true">
+          <svg class="av-ft-hex-outer" viewBox="0 0 246 246" fill="none"><path d="M108 10C117.3 4.6 128.7 4.6 138 10L215 54.5C224.3 59.9 230 69.8 230 80.5V165.5C230 176.2 224.3 186.1 215 191.5L138 236C128.7 241.4 117.3 241.4 108 236L31 191.5C21.7 186.1 16 176.2 16 165.5V80.5C16 69.8 21.7 59.9 31 54.5L108 10Z" fill="#FFFFFF" stroke="rgba(50,78,144,0.16)" stroke-width="1.5"/></svg>
+          <svg class="av-ft-hex-mid" viewBox="0 0 178 178" fill="none"><path d="M77 8C84.4 3.7 93.6 3.7 101 8L154 38.6C161.4 42.9 166 50.8 166 59.4V118.6C166 127.2 161.4 135.1 154 139.4L101 170C93.6 174.3 84.4 174.3 77 170L24 139.4C16.6 135.1 12 127.2 12 118.6V59.4C12 50.8 16.6 42.9 24 38.6L77 8Z" fill="rgba(83,162,199,0.12)" stroke="rgba(83,162,199,0.28)" stroke-width="1.5"/></svg>
+          <div class="av-ft-hex-core">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 112 122" fill="none"><path d="M47.5 5.4C52.8 2.3 59.2 2.3 64.5 5.4L99.5 25.6C104.8 28.7 108 34.3 108 40.4V81.6C108 87.7 104.8 93.3 99.5 96.4L64.5 116.6C59.2 119.7 52.8 119.7 47.5 116.6L12.5 96.4C7.2 93.3 4 87.7 4 81.6V40.4C4 34.3 7.2 28.7 12.5 25.6L47.5 5.4Z" fill="#FFFFFF" stroke="rgba(50,78,144,0.14)" stroke-width="1.5"/></svg>
+            <img src="./adl-logo-transparent.png" alt="">
+          </div>
+          <span class="av-ft-sat s1">ISO</span>
+          <span class="av-ft-sat s2">BSCAA</span>
+          <span class="av-ft-sat s3">SA</span>
+        </div>
+      </div>
+
+      <div class="av-ft-links-row">
+        <div class="av-ft-col">
+          <h5>Useful links</h5>
+          <a href="services.html">Services</a>
+          <a href="industries.html">Industries</a>
+          <a href="our-work.html">Our Work</a>
+          <a href="safety.html">Safety &amp; WHS</a>
+          <a href="capability-statement.html">Capability Statement</a>
+        </div>
+        <div class="av-ft-col">
+          <h5>Company</h5>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms-and-scope.html">Terms &amp; Scope</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+        <div class="av-ft-col av-ft-connect">
+          <h5>Connect with us</h5>
+          <div class="av-ft-socials">
+            <a class="av-ft-soc" href="tel:0452342956" aria-label="Call 0452 342 956"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+            <a class="av-ft-soc" href="mailto:adlfacilityservices@gmail.com" aria-label="Email ADL Facility Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+            <a class="av-ft-soc" href="quote.html" aria-label="Request a 24h Quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></a>
+            <a class="av-ft-soc" href="contact.html" aria-label="Adelaide Location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="av-ft-brand-lockup">
+            <img src="./adl-logo-transparent.png" alt="ADL">
+            <strong>ADL Facility Services</strong>
+          </div>
+          <p class="av-ft-copy">© Copyright 2026 ADL Facility Services Pty Ltd · ABN 94 694 260 994. All rights reserved.</p>
+        </div>
+      </div>
+
+      <div class="av-ft-certs" aria-label="Certifications and accreditations">
+        <div class="av-ft-cert-badges">
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-iso-9001.png" alt="ISO 9001 Quality Management System"><span><b>ISO 9001</b><small>Quality Management</small></span></span>
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-iso-14001.png" alt="ISO 14001 Environmental Management System"><span><b>ISO 14001</b><small>Environmental</small></span></span>
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-iso-45001.png" alt="ISO 45001 OH&amp;S Management System"><span><b>ISO 45001</b><small>OH&amp;S Management</small></span></span>
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-bscaa.png" alt="BSCAA Member Australia"><span><b>BSCAA Member</b><small>Australia Ltd</small></span></span>
+        </div>
+        <span class="av-ft-cert av-ft-cert-abn"><span class="av-ft-cert-dot" aria-hidden="true"></span><span><b>ABN 94 694 260 994</b><small>ADL Facility Services Pty Ltd</small></span></span>
+      </div>
+    </div>
+    <div class="av-ft-watermark" aria-hidden="true">adl facility</div>
+  </footer>
+
+  <script>
+    (function(){
+      var dock = document.getElementById('v3Dock');
+      var btn = dock && dock.querySelector('.pd-menu-toggle');
+      if(btn) btn.addEventListener('click', function(){
+        var open = dock.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open);
+      });
+
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var prog = document.getElementById('adlScrollProg');
+      if (prog && !reduced) {
+        var ticking = false;
+        window.addEventListener('scroll', function(){
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function(){
+              var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+              prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) + ')';
+              ticking = false;
+            });
+          }
+        }, { passive: true });
+      }
+
+      /* 5 Sub-Tabs Switcher with URL Hash Support */
+      var tabs = document.querySelectorAll('#capTabs .cap-tab');
+      var panels = document.querySelectorAll('.cap-panel');
+      function activate(key){
+        var found = false;
+        tabs.forEach(function(t){
+          var on = t.getAttribute('data-tab') === key;
+          if (on) found = true;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (!found) { key = 'environmental'; tabs[0].classList.add('is-active'); tabs[0].setAttribute('aria-selected', 'true'); }
+        panels.forEach(function(p){ p.classList.toggle('is-active', p.id === 'tab-' + key); });
+      }
+      tabs.forEach(function(t){
+        t.addEventListener('click', function(){
+          var key = t.getAttribute('data-tab');
+          activate(key);
+          if (history.replaceState) history.replaceState(null, '', '#' + key);
+        });
+      });
+      if (location.hash) activate(location.hash.slice(1));
+    })();
+  </script>
+  <script src="./adl-quote-drawer.js"></script>
+</body>
+</html>

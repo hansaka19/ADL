@@ -250,6 +250,37 @@
       .av-ft-connect { grid-column:1 / -1; }
       .av-ft-watermark { font-size:clamp(48px, 16vw, 96px); margin:12px 0 -6px; }
     }
+  
+    /* Ambient Continuous Gyroscopic Hexagon Emblem Animation (Footer) */
+    @keyframes adlHexSpinCW {
+      0% { transform:rotate(0deg) scale(1); }
+      50% { transform:rotate(180deg) scale(1.03); }
+      100% { transform:rotate(360deg) scale(1); }
+    }
+    @keyframes adlHexSpinCCW {
+      0% { transform:rotate(0deg) scale(1); }
+      50% { transform:rotate(-180deg) scale(0.96); }
+      100% { transform:rotate(-360deg) scale(1); }
+    }
+    @keyframes adlHexLevitate {
+      0%, 100% { transform:translateY(0) scale(1); filter:drop-shadow(0 18px 34px rgba(20, 34, 68, 0.14)) drop-shadow(0 0 20px rgba(83, 162, 199, 0.20)); }
+      50% { transform:translateY(-6px) scale(1.035); filter:drop-shadow(0 24px 40px rgba(20, 34, 68, 0.18)) drop-shadow(0 0 30px rgba(207, 214, 97, 0.34)); }
+    }
+    @keyframes adlSatFloat {
+      0%, 100% { transform:translate3d(0, 0, 0); }
+      50% { transform:translate3d(0, -8px, 0) scale(1.06); }
+    }
+    .av-ft-hex-outer { animation:adlHexSpinCW 30s linear infinite; will-change:transform; }
+    .av-ft-hex-mid { animation:adlHexSpinCCW 22s linear infinite; will-change:transform; }
+    .av-ft-hex-core { animation:adlHexLevitate 4.6s ease-in-out infinite; will-change:transform, filter; }
+    .av-ft-sat.s1 { animation:adlSatFloat 3.6s ease-in-out infinite; }
+    .av-ft-sat.s2 { animation:adlSatFloat 4.1s .9s ease-in-out infinite; }
+    .av-ft-sat.s3 { animation:adlSatFloat 3.8s 1.7s ease-in-out infinite; }
+    .av-ft-emblem:hover .av-ft-hex-outer { animation-duration:12s; }
+    .av-ft-emblem:hover .av-ft-hex-mid { animation-duration:9s; }
+    @media (prefers-reduced-motion:reduce) {
+      .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core, .av-ft-sat { animation:none !important; }
+    }
   </style>
 </head>
 <body>

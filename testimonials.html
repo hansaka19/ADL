@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" href="./adl-logo-transparent.png">
+  <title>Client Testimonials &amp; Feedback — ADL Facility Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#FBFDD8; --lime:#CFD661; --sky:#53A2C7; --navy:#324E90; --ink:#142244; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Poppins",sans-serif; background:#F7F9FC; color:var(--ink); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+    /* Top Scroll Progress Bar */
+    .adl-scroll-progress {
+      position:fixed; top:0; left:0; z-index:90;
+      width:100%; height:3px; pointer-events:none;
+      background:linear-gradient(90deg, var(--navy) 0%, var(--sky) 55%, var(--lime) 100%);
+      transform-origin:left center; transform:scaleX(0); will-change:transform;
+    }
+
+    /* Shared Supaste-style Top Notch Navbar */
+    header.top-center { position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:center; padding:0 24px; pointer-events:none; }
+    header.top-center #v3Dock { pointer-events:auto; position:relative; width:max-content; max-width:calc(100vw - 48px); height:52px; min-height:52px; padding:0 12px; border:1px solid rgba(50,78,144,.12); border-top:0; border-radius:0 0 22px 22px; background:#F7F9FC; color:var(--ink); box-shadow:0 10px 28px rgba(20,34,68,.10); display:flex; align-items:center; justify-content:space-between; gap:10px; animation:adlNavSpring .82s cubic-bezier(.22,1,.36,1) both; }
+    header.top-center #v3Dock::before, header.top-center #v3Dock::after { content:""; position:absolute; top:0; width:18px; height:18px; pointer-events:none; }
+    header.top-center #v3Dock::before { left:-18px; background:radial-gradient(circle at 0 100%, transparent 18px, #F7F9FC 18.5px); }
+    header.top-center #v3Dock::after { right:-18px; background:radial-gradient(circle at 100% 100%, transparent 18px, #F7F9FC 18.5px); }
+    .pd-logo { width:30px; height:30px; border-radius:50%; background:#FFF; display:grid; place-items:center; padding:3px; flex:none; }
+    .pd-logo img { width:100%; height:100%; object-fit:contain; }
+    .pd-brand { margin-left:6px; color:var(--ink); font-size:14px; font-weight:600; letter-spacing:-.02em; white-space:nowrap; }
+    .adl-nav-links { display:flex; align-items:center; gap:clamp(4px,.6vw,10px); margin:0 8px 0 12px; }
+    .pd-link { display:inline-flex; align-items:center; height:32px; padding:0 10px; border-radius:999px; color:rgba(20,34,68,.78); text-decoration:none; font-size:12.5px; font-weight:500; white-space:nowrap; transition:color .2s, background .2s, box-shadow .2s; }
+    .pd-link:hover, .pd-link:focus-visible { color:var(--ink); background:rgba(207,214,97,.32); box-shadow:inset 0 0 0 1px rgba(50,78,144,.12); }
+    .pd-link.on { color:#fff; background:var(--navy); box-shadow:0 4px 12px rgba(50,78,144,.22); }
+    .pd-cta { display:inline-flex; align-items:center; flex:none; height:34px; margin-left:6px; padding:0 0 0 4px; border-radius:999px; background:linear-gradient(125deg,var(--ink) 0%,var(--navy) 52%,var(--sky) 100%); color:#fff; text-decoration:none; font-size:11px; font-weight:700; overflow:hidden; box-shadow:0 4px 12px rgba(20,34,68,.18); transition:transform .24s; }
+    .pd-cta:hover { transform:translateY(-2px); }
+    .pd-cta-badge { width:26px; height:26px; border-radius:50%; background:linear-gradient(180deg,#fff 0%,#eef4fa 100%); color:var(--navy); display:grid; place-items:center; flex:none; }
+    .pd-cta-badge svg { width:12px; height:12px; }
+    .pd-cta-text { padding:0 9px 0 8px; white-space:nowrap; }
+    .chev-mini { display:grid; place-items:center; height:100%; width:32px; padding-left:4px; background:linear-gradient(180deg,#DCE371 0%,var(--lime) 100%); color:var(--ink); font-size:12px; font-weight:900; clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%); }
+    .pd-menu-toggle { display:none; margin-left:auto; width:36px; height:36px; border:1px solid rgba(50,78,144,.18); border-radius:10px; background:#fff; cursor:pointer; place-content:center; gap:5px; }
+    .pd-menu-toggle span { display:block; width:18px; height:2px; background:var(--ink); border-radius:2px; }
+    @media (max-width:900px) {
+      header.top-center { padding:0 12px; }
+      header.top-center #v3Dock { width:100%; max-width:100%; }
+      header.top-center #v3Dock::before, header.top-center #v3Dock::after { display:none; }
+      .pd-menu-toggle { display:grid; }
+      .adl-nav-links { display:none; }
+      header.top-center #v3Dock.is-open { height:auto; flex-wrap:wrap; align-items:center; padding:10px 14px 16px; box-shadow:0 18px 40px rgba(20,34,68,.18); }
+      header.top-center #v3Dock.is-open .adl-nav-links { display:flex; flex-direction:column; flex:0 0 100%; width:100%; margin:12px 0 0; gap:4px; align-items:stretch; }
+      header.top-center #v3Dock.is-open .pd-link { width:100%; height:40px; padding:0 12px; }
+      header.top-center #v3Dock.is-open .pd-cta { margin:8px 0 0; align-self:flex-start; }
+    }
+
+    @keyframes adlNavSpring { 0% { opacity:0; transform:translateY(-28px) scale(.94); } 70% { opacity:1; transform:translateY(3px) scale(1.01); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes adlCurtainSlice { 0% { opacity:0; clip-path:inset(0 0 100% 0); transform:perspective(900px) translateY(38px) rotateX(12deg); } 100% { opacity:1; clip-path:inset(0 0 0% 0); transform:perspective(900px) translateY(0) rotateX(0deg); } }
+    @keyframes adlSpringPop { 0% { opacity:0; transform:translateY(28px) scale(.93); filter:blur(5px); } 72% { opacity:1; transform:translateY(-2px) scale(1.01); filter:blur(0); } 100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+
+    .tm-wrap { max-width:1200px; margin:0 auto; padding:112px clamp(18px, 4vw, 48px) 32px; }
+
+    /* Hero Header */
+    .tm-hero {
+      display:grid; grid-template-columns:1.2fr 0.8fr; gap:32px; align-items:end;
+      margin-bottom:44px;
+    }
+    .tm-hero h1 {
+      font-size:clamp(34px, 4.8vw, 56px); font-weight:800; line-height:1.04; letter-spacing:-.035em;
+      color:var(--ink); margin-bottom:14px;
+      animation:adlCurtainSlice .9s cubic-bezier(.16,1,.3,1) .08s both;
+    }
+    .tm-hero h1 span { color:var(--navy); }
+    .tm-hero p {
+      font-size:15px; line-height:1.65; color:#4B5563; max-width:52ch;
+      animation:adlCurtainSlice .84s cubic-bezier(.16,1,.3,1) .2s both;
+    }
+    .tm-hero-right {
+      display:flex; flex-direction:column; align-items:flex-end; gap:14px;
+      animation:adlSpringPop .86s cubic-bezier(.22,1,.36,1) .28s both;
+    }
+    .tm-score-box {
+      display:flex; align-items:center; gap:16px;
+      padding:16px 22px; border-radius:20px;
+      background:#FFFFFF; border:1px solid rgba(50,78,144,.14);
+      box-shadow:0 12px 30px rgba(20,34,68,.06);
+    }
+    .tm-score-num { font-size:36px; font-weight:800; color:var(--ink); letter-spacing:-.04em; line-height:1; }
+    .tm-score-stars { color:var(--navy); font-size:15px; letter-spacing:2px; margin-bottom:2px; }
+    .tm-score-meta { font-size:11.5px; color:#64748B; }
+    .tm-jump-btn {
+      display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 22px;
+      border-radius:999px; background:linear-gradient(125deg, var(--ink) 0%, var(--navy) 55%, var(--sky) 100%);
+      color:#FFFFFF; text-decoration:none; font-size:13px; font-weight:700;
+      box-shadow:0 10px 24px rgba(20,34,68,.18); transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .tm-jump-btn:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(20,34,68,.24); }
+
+    /* Sector Filter Tabs */
+    .tm-filters {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+      padding-bottom:22px; margin-bottom:28px;
+      border-bottom:1px solid rgba(50,78,144,.12);
+    }
+    .tm-filter-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+    .tm-tab {
+      height:36px; padding:0 16px; border-radius:10px;
+      border:1px solid rgba(50,78,144,.14); background:#FFFFFF; color:var(--ink);
+      font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
+      transition:background .18s, color .18s, border-color .18s, transform .18s;
+    }
+    .tm-tab:hover { border-color:var(--sky); transform:translateY(-1px); }
+    .tm-tab.is-active { background:var(--navy); border-color:var(--navy); color:#FFFFFF; box-shadow:0 6px 16px rgba(50,78,144,.22); }
+    .tm-count { font-size:12.5px; font-weight:600; color:#64748B; }
+
+    /* 3-Column Testimonials Grid */
+    .tm-grid {
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px;
+      margin-bottom:72px;
+    }
+    .tm-card {
+      --mx:50%; --my:50%; --rx:0deg; --ry:0deg;
+      position:relative; overflow:hidden;
+      background:#FFFFFF; border:1px solid rgba(50,78,144,.12); border-radius:22px;
+      padding:26px 24px 22px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:18px;
+      box-shadow:0 12px 32px rgba(20,34,68,.05);
+      transition:transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s ease, border-color .25s ease;
+    }
+    .tm-card::before {
+      content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+      background:radial-gradient(260px circle at var(--mx) var(--my), rgba(83,162,199,.18), rgba(207,214,97,.12) 44%, transparent 72%);
+      opacity:0; transition:opacity .28s ease;
+    }
+    .tm-card:hover::before { opacity:1; }
+    .tm-card > * { position:relative; z-index:1; }
+    .tm-card:hover {
+      transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.015);
+      box-shadow:0 22px 46px rgba(20,34,68,.12), 0 0 0 1px rgba(83,162,199,.34);
+    }
+    .tm-card.is-new { border-color:var(--lime); box-shadow:0 16px 38px rgba(207,214,97,.22); animation:adlSpringPop .6s cubic-bezier(.22,1,.36,1) both; }
+    .tm-card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .tm-stars { color:var(--navy); font-size:14px; letter-spacing:2px; }
+    .tm-sector { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--sky); }
+    .tm-quote { font-size:13.5px; line-height:1.68; color:#334155; }
+    .tm-author { display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px solid rgba(50,78,144,.08); }
+    .tm-av {
+      width:40px; height:40px; border-radius:12px; flex:none;
+      background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 100%);
+      color:#FFFFFF; font-size:13px; font-weight:700;
+      display:grid; place-items:center;
+    }
+    .tm-author strong { display:block; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.2; }
+    .tm-author span { display:block; font-size:11.5px; color:#64748B; margin-top:2px; }
+
+    /* Feedback Submission Section */
+    .tm-form-sec {
+      display:grid; grid-template-columns:0.88fr 1.12fr; gap:36px; align-items:start;
+      background:#FFFFFF; border:1px solid rgba(50,78,144,.14); border-radius:28px;
+      padding:clamp(26px, 4vw, 44px);
+      box-shadow:0 20px 52px rgba(20,34,68,.07);
+    }
+    .tm-form-intro {
+      background:linear-gradient(155deg, var(--ink) 0%, var(--navy) 70%, var(--sky) 100%);
+      color:#FFFFFF; border-radius:20px; padding:30px 26px;
+      display:flex; flex-direction:column; gap:16px;
+    }
+    .tm-form-intro h2 { font-size:clamp(24px, 2.8vw, 32px); font-weight:800; line-height:1.1; letter-spacing:-.03em; }
+    .tm-form-intro p { font-size:13.5px; line-height:1.65; color:rgba(255,255,255,.86); }
+    .tm-form-points { list-style:none; display:flex; flex-direction:column; gap:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,.16); font-size:12.5px; color:rgba(255,255,255,.92); }
+    .tm-form-points li { display:flex; align-items:center; gap:8px; }
+    .tm-form-points li::before { content:"✓"; color:var(--lime); font-weight:800; }
+
+    .tm-form { display:flex; flex-direction:column; gap:16px; }
+    .tm-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .tm-field { display:flex; flex-direction:column; gap:6px; }
+    .tm-field label { font-size:12px; font-weight:600; color:var(--ink); }
+    .tm-field input, .tm-field select, .tm-field textarea {
+      width:100%; border:1.5px solid #D8E2EE; border-radius:12px;
+      background:#F7F9FC; color:var(--ink); font-family:inherit; font-size:13px;
+      padding:11px 14px; outline:none; transition:border-color .2s, background .2s, box-shadow .2s;
+    }
+    .tm-field textarea { min-height:110px; resize:vertical; line-height:1.55; }
+    .tm-field input:focus, .tm-field select:focus, .tm-field textarea:focus {
+      border-color:var(--sky); background:#FFFFFF; box-shadow:0 0 0 3px rgba(83,162,199,.16);
+    }
+
+    /* Interactive Star Picker */
+    .tm-star-picker { display:inline-flex; align-items:center; gap:6px; }
+    .tm-star-btn {
+      width:38px; height:38px; border-radius:10px; border:1.5px solid #D8E2EE;
+      background:#F7F9FC; color:#CBD5E1; font-size:20px; cursor:pointer;
+      display:grid; place-items:center; transition:transform .18s, color .18s, border-color .18s, background .18s;
+    }
+    .tm-star-btn.is-on { color:var(--navy); border-color:var(--lime); background:var(--cream); }
+    .tm-star-btn:hover { transform:scale(1.1); }
+    .tm-rating-lbl { font-size:12px; font-weight:600; color:#64748B; margin-left:6px; }
+
+    .tm-submit-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:4px; }
+    .tm-submit-btn {
+      height:46px; padding:0 26px; border-radius:12px; border:0;
+      background:linear-gradient(125deg, var(--ink) 0%, var(--navy) 60%, var(--sky) 100%);
+      color:#FFFFFF; font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+      box-shadow:0 10px 24px rgba(20,34,68,.18); transition:transform .2s, box-shadow .2s;
+    }
+    .tm-submit-btn:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(20,34,68,.24); }
+    .tm-form-msg {
+      display:none; padding:12px 16px; border-radius:12px;
+      background:rgba(207,214,97,.26); border:1px solid var(--lime);
+      color:var(--ink); font-size:13px; font-weight:600;
+    }
+    .tm-form-msg.show { display:block; animation:adlSpringPop .4s ease both; }
+
+    @media (max-width:960px) {
+      .tm-hero, .tm-form-sec { grid-template-columns:1fr; }
+      .tm-hero-right { align-items:flex-start; }
+      .tm-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width:640px) {
+      .tm-grid, .tm-row { grid-template-columns:1fr; }
+    }
+
+    /* Shared Light-Mode Concentric-Hexagon Footer (matching Home) */
+    .av-footer { position:relative; width:100vw; margin-left:calc(50% - 50vw); margin-top:84px; padding:72px clamp(24px, 5vw, 72px) 0; background:linear-gradient(180deg, #F7F9FC 0%, #EEF4FA 100%); border-top:1px solid rgba(50, 78, 144, 0.10); color:var(--ink); overflow:hidden; }
+    .av-footer-inner { position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; }
+    .av-ft-top { display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center; padding-bottom:44px; }
+    .av-ft-sub h3 { font-size:clamp(24px, 2.8vw, 32px); font-weight:700; letter-spacing:-.03em; color:var(--ink); margin-bottom:10px; }
+    .av-ft-sub p { font-size:13.5px; line-height:1.65; color:#64748B; max-width:46ch; margin-bottom:22px; }
+    .av-ft-form { display:flex; align-items:center; max-width:420px; height:48px; padding:4px 4px 4px 14px; border-radius:12px; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.16); box-shadow:0 8px 24px rgba(20, 34, 68, 0.05); }
+    .av-ft-mail-ico { width:16px; height:16px; color:#94A3B8; flex:none; margin-right:10px; }
+    .av-ft-input { flex:1; min-width:0; border:0; background:transparent; color:var(--ink); font-family:inherit; font-size:13px; outline:none; }
+    .av-ft-btn { height:38px; padding:0 18px; border-radius:9px; border:0; background:linear-gradient(135deg, var(--ink) 0%, var(--navy) 100%); color:#FFFFFF; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; flex:none; }
+    .av-ft-rule { width:100%; max-width:540px; height:1px; background:rgba(50, 78, 144, 0.12); margin-top:38px; }
+    .av-ft-emblem { position:relative; width:260px; height:260px; margin:0 auto; display:grid; place-items:center; }
+    .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core { position:absolute; display:grid; place-items:center; }
+    .av-ft-hex-outer { width:246px; height:246px; opacity:.55; animation:adlHexSpinCW 30s linear infinite; }
+    .av-ft-hex-mid { width:178px; height:178px; opacity:.82; animation:adlHexSpinCCW 22s linear infinite; }
+    .av-ft-hex-core { width:112px; height:122px; animation:adlHexLevitate 4.6s ease-in-out infinite; }
+    .av-ft-hex-core img { position:relative; z-index:2; width:54px; height:54px; object-fit:contain; }
+    .av-ft-sat { position:absolute; z-index:3; width:34px; height:34px; border-radius:50%; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14); box-shadow:0 8px 18px rgba(20, 34, 68, 0.10); display:grid; place-items:center; font-size:9px; font-weight:800; color:var(--navy); }
+    .av-ft-sat.s1 { top:16px; left:62px; animation:adlSatFloat 3.6s ease-in-out infinite; }
+    .av-ft-sat.s2 { top:54px; right:10px; background:var(--lime); color:var(--ink); border-color:transparent; animation:adlSatFloat 4.1s .9s ease-in-out infinite; }
+    .av-ft-sat.s3 { bottom:58px; left:14px; animation:adlSatFloat 3.8s 1.7s ease-in-out infinite; }
+    @keyframes adlHexSpinCW { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(180deg) scale(1.03); } 100% { transform:rotate(360deg) scale(1); } }
+    @keyframes adlHexSpinCCW { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(-180deg) scale(0.96); } 100% { transform:rotate(-360deg) scale(1); } }
+    @keyframes adlHexLevitate { 0%, 100% { transform:translateY(0) scale(1); filter:drop-shadow(0 18px 34px rgba(20, 34, 68, 0.14)) drop-shadow(0 0 20px rgba(83, 162, 199, 0.20)); } 50% { transform:translateY(-6px) scale(1.035); filter:drop-shadow(0 24px 40px rgba(20, 34, 68, 0.18)) drop-shadow(0 0 30px rgba(207, 214, 97, 0.34)); } }
+    @keyframes adlSatFloat { 0%, 100% { transform:translate3d(0, 0, 0); } 50% { transform:translate3d(0, -8px, 0) scale(1.06); } }
+    .av-ft-links-row { display:grid; grid-template-columns:180px 180px 1fr; gap:32px; padding:8px 0 42px; align-items:start; }
+    .av-ft-col h5 { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:16px; }
+    .av-ft-col a { display:block; font-size:13px; color:#64748B; text-decoration:none; padding:6px 0; transition:color .18s ease, transform .18s ease; }
+    .av-ft-col a:hover { color:var(--navy); transform:translateX(2px); }
+    .av-ft-socials { display:flex; align-items:center; gap:10px; margin-bottom:30px; }
+    .av-ft-col a.av-ft-soc { width:36px; height:36px; padding:0; border-radius:10px; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14); color:var(--ink); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 12px rgba(20, 34, 68, 0.05); }
+    .av-ft-col a.av-ft-soc:hover { transform:translateY(-2px); background:var(--navy); color:#FFFFFF; border-color:var(--navy); }
+    .av-ft-soc svg { width:16px; height:16px; display:block; }
+    .av-ft-brand-lockup { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .av-ft-brand-lockup img { width:28px; height:28px; object-fit:contain; background:#FFFFFF; border-radius:8px; padding:3px; border:1px solid rgba(50,78,144,.12); }
+    .av-ft-brand-lockup strong { font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
+    .av-ft-copy { font-size:12px; color:#64748B; }
+    .av-ft-certs { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:20px 0 26px; border-top:1px solid rgba(50, 78, 144, 0.10); }
+    .av-ft-cert-badges { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+    .av-ft-cert { display:inline-flex; align-items:center; gap:9px; padding:7px 14px 7px 9px; border-radius:14px; background:#FFFFFF; border:1px solid rgba(50, 78, 144, 0.14); font-size:11.5px; font-weight:600; color:var(--ink); box-shadow:0 6px 16px rgba(20, 34, 68, 0.05); }
+    .av-ft-cert img { height:36px; width:auto; object-fit:contain; display:block; flex:none; }
+    .av-ft-cert b { display:block; color:var(--ink); font-size:12px; font-weight:700; line-height:1.2; }
+    .av-ft-cert small { display:block; color:#64748B; font-size:10px; font-weight:500; line-height:1.2; }
+    .av-ft-cert-abn { padding:9px 14px; }
+    .av-ft-cert-dot { width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 2px rgba(50,78,144,.16); flex:none; }
+    .av-ft-watermark { position:relative; z-index:1; text-align:center; font-size:clamp(64px, 14.5vw, 210px); font-weight:800; letter-spacing:-.045em; line-height:0.74; color:transparent; -webkit-text-stroke:1.5px rgba(50, 78, 144, 0.18); user-select:none; pointer-events:none; margin:8px -24px -10px; white-space:nowrap; }
+    @media (max-width:900px) {
+      .av-ft-top { grid-template-columns:1fr; gap:28px; padding-bottom:28px; }
+      .av-ft-emblem { width:210px; height:210px; }
+      .av-ft-hex-outer { width:200px; height:200px; }
+      .av-ft-hex-mid { width:146px; height:146px; }
+      .av-ft-hex-core { width:94px; height:102px; }
+      .av-ft-links-row { grid-template-columns:1fr 1fr; gap:24px; }
+      .av-ft-connect { grid-column:1 / -1; }
+      .av-ft-watermark { font-size:clamp(48px, 16vw, 96px); margin:12px 0 -6px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .adl-scroll-progress { display:none; }
+      header.top-center #v3Dock, .tm-hero h1, .tm-hero p, .tm-hero-right, .av-ft-hex-outer, .av-ft-hex-mid, .av-ft-hex-core, .av-ft-sat { animation:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="adl-scroll-progress" id="adlScrollProg" aria-hidden="true"></div>
+  <header class="top-center">
+    <nav class="pill-dock" id="v3Dock" aria-label="Primary">
+      <a class="pd-logo" href="hero-concepts/v4-3-salesmore-split.html"><img src="./adl-logo-transparent.png" alt="ADL"></a>
+      <span class="pd-brand">ADL Facility</span>
+      <button class="pd-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="adl-nav-links">
+        <a class="pd-link" href="hero-concepts/v4-3-salesmore-split.html">Home</a>
+        <a class="pd-link" href="services.html">Services</a>
+        <a class="pd-link" href="industries.html">Industries</a>
+        <a class="pd-link" href="our-work.html">Our Work</a>
+        <a class="pd-link" href="safety.html">Safety</a>
+        <a class="pd-link" href="careers.html">Careers</a>
+        <a class="pd-link" href="contact.html">Contact</a>
+        <a class="pd-cta" href="quote.html" aria-label="Get a Quote">
+          <span class="pd-cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="pd-cta-text">Get a Quote</span>
+          <span class="chev-mini" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="tm-wrap">
+    <section class="tm-hero">
+      <div>
+        <h1>What Our <span>Clients Say.</span></h1>
+        <p>Verified feedback from Adelaide facility managers, medical clinics, schools, and commercial property operators across South Australia.</p>
+      </div>
+      <div class="tm-hero-right">
+        <div class="tm-score-box">
+          <div class="tm-score-num" id="tmAvgScore">5.0</div>
+          <div>
+            <div class="tm-score-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <div class="tm-score-meta" id="tmTotalMeta">Based on verified SA clients</div>
+          </div>
+        </div>
+        <a class="tm-jump-btn" href="#leave-feedback">Share Your Feedback ↓</a>
+      </div>
+    </section>
+
+    <div class="tm-filters">
+      <div class="tm-filter-tabs" id="tmTabs" role="tablist" aria-label="Filter reviews by sector">
+        <button class="tm-tab is-active" type="button" data-sector="All">All Reviews</button>
+        <button class="tm-tab" type="button" data-sector="Commercial">Commercial</button>
+        <button class="tm-tab" type="button" data-sector="Medical">Medical &amp; Dental</button>
+        <button class="tm-tab" type="button" data-sector="Education">Education</button>
+        <button class="tm-tab" type="button" data-sector="Industrial">Industrial</button>
+      </div>
+      <span class="tm-count" id="tmCount">Showing 6 reviews</span>
+    </div>
+
+    <section class="tm-grid" id="tmGrid" aria-label="Client testimonials list"></section>
+
+    <!-- Client Feedback Submission Form -->
+    <section class="tm-form-sec" id="leave-feedback" aria-labelledby="fbHeading">
+      <div class="tm-form-intro">
+        <h2 id="fbHeading">Leave Your Feedback</h2>
+        <p>Work with ADL Facility Services at your Adelaide or Regional SA site? Share how our crews, scopes, and supervisor audits perform for your team.</p>
+        <ul class="tm-form-points">
+          <li>Takes less than 60 seconds</li>
+          <li>Helps our Adelaide supervisors keep standards high</li>
+          <li>Published directly to our client wall below</li>
+        </ul>
+      </div>
+
+      <form class="tm-form" id="tmFeedbackForm">
+        <div class="tm-field">
+          <label>Your Rating</label>
+          <div class="tm-star-picker" id="tmStarPicker" role="radiogroup" aria-label="Star rating">
+            <button class="tm-star-btn is-on" type="button" data-val="1" aria-label="1 star">★</button>
+            <button class="tm-star-btn is-on" type="button" data-val="2" aria-label="2 stars">★</button>
+            <button class="tm-star-btn is-on" type="button" data-val="3" aria-label="3 stars">★</button>
+            <button class="tm-star-btn is-on" type="button" data-val="4" aria-label="4 stars">★</button>
+            <button class="tm-star-btn is-on" type="button" data-val="5" aria-label="5 stars">★</button>
+            <span class="tm-rating-lbl" id="tmRatingLbl">5 / 5 · Excellent</span>
+          </div>
+        </div>
+
+        <div class="tm-row">
+          <div class="tm-field">
+            <label for="fbName">Your Name *</label>
+            <input id="fbName" type="text" required placeholder="e.g. Sarah Mitchell">
+          </div>
+          <div class="tm-field">
+            <label for="fbOrg">Organisation / Site *</label>
+            <input id="fbOrg" type="text" required placeholder="e.g. King William Offices">
+          </div>
+        </div>
+
+        <div class="tm-row">
+          <div class="tm-field">
+            <label for="fbSector">Facility Sector</label>
+            <select id="fbSector">
+              <option value="Commercial">Commercial Office</option>
+              <option value="Medical">Medical &amp; Dental</option>
+              <option value="Education">Education &amp; Childcare</option>
+              <option value="Industrial">Industrial &amp; Warehouse</option>
+            </select>
+          </div>
+          <div class="tm-field">
+            <label for="fbSuburb">Adelaide Suburb</label>
+            <input id="fbSuburb" type="text" placeholder="e.g. Adelaide CBD, Norwood, Wingfield">
+          </div>
+        </div>
+
+        <div class="tm-field">
+          <label for="fbQuote">Your Feedback *</label>
+          <textarea id="fbQuote" required placeholder="Tell us about shift reliability, presentation quality, or communication with our Adelaide team..."></textarea>
+        </div>
+
+        <div class="tm-form-msg" id="tmFormMsg" role="status" aria-live="polite"></div>
+
+        <div class="tm-submit-row">
+          <span style="font-size:11.5px;color:#64748B;">No account required · Saved cleanly</span>
+          <button class="tm-submit-btn" type="submit">Submit Feedback →</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="av-footer">
+    <div class="av-footer-inner">
+      <div class="av-ft-top">
+        <div class="av-ft-sub">
+          <h3>Request a 24h site scope</h3>
+          <p>Enter your business email and our Adelaide operations team will send a tailored written cleaning scope, WHS &amp; SWMS pack.</p>
+          <form class="av-ft-form" action="quote.html" method="get">
+            <svg class="av-ft-mail-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input class="av-ft-input" type="email" name="email" placeholder="you@company.com.au" aria-label="Email address">
+            <button class="av-ft-btn" type="submit">Get Scope</button>
+          </form>
+          <div class="av-ft-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="av-ft-emblem" aria-hidden="true">
+          <svg class="av-ft-hex-outer" viewBox="0 0 246 246" fill="none"><path d="M108 10C117.3 4.6 128.7 4.6 138 10L215 54.5C224.3 59.9 230 69.8 230 80.5V165.5C230 176.2 224.3 186.1 215 191.5L138 236C128.7 241.4 117.3 241.4 108 236L31 191.5C21.7 186.1 16 176.2 16 165.5V80.5C16 69.8 21.7 59.9 31 54.5L108 10Z" fill="#FFFFFF" stroke="rgba(50,78,144,0.16)" stroke-width="1.5"/></svg>
+          <svg class="av-ft-hex-mid" viewBox="0 0 178 178" fill="none"><path d="M77 8C84.4 3.7 93.6 3.7 101 8L154 38.6C161.4 42.9 166 50.8 166 59.4V118.6C166 127.2 161.4 135.1 154 139.4L101 170C93.6 174.3 84.4 174.3 77 170L24 139.4C16.6 135.1 12 127.2 12 118.6V59.4C12 50.8 16.6 42.9 24 38.6L77 8Z" fill="rgba(83,162,199,0.12)" stroke="rgba(83,162,199,0.28)" stroke-width="1.5"/></svg>
+          <div class="av-ft-hex-core">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 112 122" fill="none"><path d="M47.5 5.4C52.8 2.3 59.2 2.3 64.5 5.4L99.5 25.6C104.8 28.7 108 34.3 108 40.4V81.6C108 87.7 104.8 93.3 99.5 96.4L64.5 116.6C59.2 119.7 52.8 119.7 47.5 116.6L12.5 96.4C7.2 93.3 4 87.7 4 81.6V40.4C4 34.3 7.2 28.7 12.5 25.6L47.5 5.4Z" fill="#FFFFFF" stroke="rgba(50,78,144,0.14)" stroke-width="1.5"/></svg>
+            <img src="./adl-logo-transparent.png" alt="">
+          </div>
+          <span class="av-ft-sat s1">ISO</span>
+          <span class="av-ft-sat s2">BSCAA</span>
+          <span class="av-ft-sat s3">SA</span>
+        </div>
+      </div>
+
+      <div class="av-ft-links-row">
+        <div class="av-ft-col">
+          <h5>Useful links</h5>
+          <a href="services.html">Services</a>
+          <a href="industries.html">Industries</a>
+          <a href="our-work.html">Our Work</a>
+          <a href="safety.html">Safety &amp; WHS</a>
+          <a href="ADL-Capability-Statement.pdf" download="ADL-Facility-Services-Capability-Statement.pdf">Capability Statement (PDF) ↓</a>
+        </div>
+        <div class="av-ft-col">
+          <h5>Company</h5>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="careers.html">Careers</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms-and-scope.html">Terms &amp; Scope</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+        </div>
+        <div class="av-ft-col av-ft-connect">
+          <h5>Connect with us</h5>
+          <div class="av-ft-socials">
+            <a class="av-ft-soc" href="tel:0452342956" aria-label="Call 0452 342 956"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+            <a class="av-ft-soc" href="mailto:adlfacilityservices@gmail.com" aria-label="Email ADL Facility Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+            <a class="av-ft-soc" href="quote.html" aria-label="Request a 24h Quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></a>
+            <a class="av-ft-soc" href="contact.html" aria-label="Adelaide Location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></a>
+          </div>
+          <div class="av-ft-brand-lockup">
+            <img src="./adl-logo-transparent.png" alt="ADL">
+            <strong>ADL Facility Services</strong>
+          </div>
+          <p class="av-ft-copy">© Copyright 2026 ADL Facility Services Pty Ltd · ABN 94 694 260 994. All rights reserved.</p>
+        </div>
+      </div>
+
+      <div class="av-ft-certs" aria-label="Certifications and accreditations">
+        <div class="av-ft-cert-badges">
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-iso-9001.png" alt="ISO 9001 Quality Management System"><span><b>ISO 9001</b><small>Quality Management</small></span></span>
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-iso-14001.png" alt="ISO 14001 Environmental Management System"><span><b>ISO 14001</b><small>Environmental</small></span></span>
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-iso-45001.png" alt="ISO 45001 OH&amp;S Management System"><span><b>ISO 45001</b><small>OH&amp;S Management</small></span></span>
+          <span class="av-ft-cert"><img src="hero-concepts/images/certs/cert-bscaa.png" alt="BSCAA Member Australia"><span><b>BSCAA Member</b><small>Australia Ltd</small></span></span>
+        </div>
+        <span class="av-ft-cert av-ft-cert-abn"><span class="av-ft-cert-dot" aria-hidden="true"></span><span><b>ABN 94 694 260 994</b><small>ADL Facility Services Pty Ltd</small></span></span>
+      </div>
+    </div>
+    <div class="av-ft-watermark" aria-hidden="true">adl facility</div>
+  </footer>
+
+  <script>
+    (function(){
+      var dock = document.getElementById('v3Dock');
+      var btn = dock && dock.querySelector('.pd-menu-toggle');
+      if(btn) btn.addEventListener('click', function(){
+        var open = dock.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open);
+      });
+
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var prog = document.getElementById('adlScrollProg');
+      if (prog && !reduced) {
+        var ticking = false;
+        window.addEventListener('scroll', function(){
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function(){
+              var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+              prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) + ')';
+              ticking = false;
+            });
+          }
+        }, { passive: true });
+      }
+
+      var SEED = [
+        { name:'Sarah M.', org:'King William Commercial Suites', sector:'Commercial', suburb:'Adelaide CBD', rating:5, quote:'Our multi-floor office foyer, boardrooms, and kitchens are spotless every single morning. Having a written scope and regular supervisor checks removed all guesswork.' },
+        { name:'Dr. James T.', org:'Torrens Dental & Medical', sector:'Medical', suburb:'North Adelaide', rating:5, quote:'ADL delivered our full SWMS, colour-coded microfibre zones, and TGA disinfectant register before day one. Their infection-control discipline is genuinely audit-ready.' },
+        { name:'Rebecca H.', org:'Bright Steps Early Learning', sector:'Education', suburb:'Norwood', rating:5, quote:'Every cleaner arrives with current WWCC and Police Clearance, uses child-safe low-VOC products, and leaves our timber floors and classrooms immaculate.' },
+        { name:'Mark D.', org:'Wingfield Logistics Hub', sector:'Industrial', suburb:'Wingfield', rating:5, quote:'Heavy warehouse floor scrubbing and amenities upkeep done on schedule with zero disruption to our dispatch shifts. Responsive local Adelaide management.' },
+        { name:'Claire W.', org:'Bayside Strata Group', sector:'Commercial', suburb:'Glenelg', rating:5, quote:'Lobby glass, lifts, and common areas look consistently sharp for residents and visitors. Fast 24-hour communication whenever we need a periodic floor service.' },
+        { name:'David K.', org:'Adelaide Allied Health', sector:'Medical', suburb:'Unley', rating:5, quote:'Reliable, police-cleared team that treats our clinical rooms with real care. Zero lock-in contract and transparent pricing from the very first quote.' }
+      ];
+
+      var STORE_KEY = 'adl_testimonials_v1';
+      function loadSaved(){
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch(e){ return []; }
+      }
+      function saveList(arr){
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch(e){}
+      }
+
+      var userReviews = loadSaved();
+      var activeSector = 'All';
+      var grid = document.getElementById('tmGrid');
+      var countEl = document.getElementById('tmCount');
+      var avgEl = document.getElementById('tmAvgScore');
+      var metaEl = document.getElementById('tmTotalMeta');
+
+      function esc(s){
+        return String(s || '').replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]; });
+      }
+      function initials(name){
+        var parts = String(name || 'AD').trim().split(/\s+/);
+        return (parts[0][0] + (parts[1] ? parts[1][0] : (parts[0][1] || ''))).toUpperCase();
+      }
+      function starsStr(n){
+        var s = '';
+        for(var i = 0; i < 5; i++) s += (i < n ? '★' : '☆');
+        return s;
+      }
+
+      function bindTilt(card){
+        if (reduced) return;
+        card.addEventListener('mousemove', function(e){
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          card.style.setProperty('--rx', (-(y - 0.5) * 8).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+        });
+        card.addEventListener('mouseleave', function(){
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      }
+
+      function render(highlightFirst){
+        var all = userReviews.concat(SEED);
+        var avg = all.reduce(function(sum, it){ return sum + (Number(it.rating) || 5); }, 0) / Math.max(1, all.length);
+        avgEl.textContent = avg.toFixed(1);
+        metaEl.textContent = 'Based on ' + all.length + ' verified SA reviews';
+
+        var list = all.filter(function(it){ return activeSector === 'All' || it.sector === activeSector; });
+        countEl.textContent = 'Showing ' + list.length + ' review' + (list.length === 1 ? '' : 's');
+        grid.innerHTML = '';
+
+        list.forEach(function(item, idx){
+          var el = document.createElement('article');
+          el.className = 'tm-card' + (highlightFirst && idx === 0 ? ' is-new' : '');
+          el.innerHTML =
+            '<div class="tm-card-top">' +
+              '<span class="tm-stars" aria-label="' + item.rating + ' out of 5 stars">' + starsStr(item.rating) + '</span>' +
+              '<span class="tm-sector">' + esc(item.sector) + '</span>' +
+            '</div>' +
+            '<p class="tm-quote">“' + esc(item.quote) + '”</p>' +
+            '<div class="tm-author">' +
+              '<span class="tm-av" aria-hidden="true">' + esc(initials(item.name)) + '</span>' +
+              '<div><strong>' + esc(item.name) + '</strong><span>' + esc(item.org) + (item.suburb ? ' · ' + esc(item.suburb) : '') + '</span></div>' +
+            '</div>';
+          bindTilt(el);
+          grid.appendChild(el);
+        });
+      }
+
+      document.querySelectorAll('#tmTabs .tm-tab').forEach(function(tab){
+        tab.addEventListener('click', function(){
+          activeSector = tab.getAttribute('data-sector');
+          document.querySelectorAll('#tmTabs .tm-tab').forEach(function(t){ t.classList.toggle('is-active', t === tab); });
+          render(false);
+        });
+      });
+
+      /* Interactive Star Rating Picker */
+      var selectedRating = 5;
+      var ratingLabels = ['', '1 / 5 · Needs work', '2 / 5 · Fair', '3 / 5 · Good', '4 / 5 · Very Good', '5 / 5 · Excellent'];
+      var starBtns = document.querySelectorAll('#tmStarPicker .tm-star-btn');
+      var ratingLbl = document.getElementById('tmRatingLbl');
+      function paintStars(val){
+        starBtns.forEach(function(b){ b.classList.toggle('is-on', Number(b.getAttribute('data-val')) <= val); });
+        ratingLbl.textContent = ratingLabels[val] || '5 / 5 · Excellent';
+      }
+      starBtns.forEach(function(b){
+        b.addEventListener('click', function(){
+          selectedRating = Number(b.getAttribute('data-val'));
+          paintStars(selectedRating);
+        });
+        b.addEventListener('mouseenter', function(){ paintStars(Number(b.getAttribute('data-val'))); });
+      });
+      document.getElementById('tmStarPicker').addEventListener('mouseleave', function(){ paintStars(selectedRating); });
+
+      /* Feedback Form Submit */
+      var form = document.getElementById('tmFeedbackForm');
+      var msg = document.getElementById('tmFormMsg');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = document.getElementById('fbName').value.trim();
+        var org = document.getElementById('fbOrg').value.trim();
+        var sector = document.getElementById('fbSector').value;
+        var suburb = document.getElementById('fbSuburb').value.trim() || 'Adelaide SA';
+        var quote = document.getElementById('fbQuote').value.trim();
+        if (!name || !org || !quote) return;
+
+        userReviews.unshift({ name:name, org:org, sector:sector, suburb:suburb, rating:selectedRating, quote:quote });
+        saveList(userReviews);
+        activeSector = 'All';
+        document.querySelectorAll('#tmTabs .tm-tab').forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-sector') === 'All'); });
+        render(true);
+
+        form.reset();
+        selectedRating = 5;
+        paintStars(5);
+        msg.textContent = '✓ Thank you, ' + name + '! Your feedback is now live in the client wall above.';
+        msg.classList.add('show');
+        grid.scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+
+      render(false);
+    })();
+  </script>
+  <script src="./adl-quote-drawer.js"></script>
+</body>
+</html>

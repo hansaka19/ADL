@@ -1589,7 +1589,14 @@
       white-space:nowrap;
     }
     @media (max-width:900px) {
-      .av-ft-top { grid-template-columns:1fr; gap:28px; padding-bottom:28px; }
+      .av-footer { padding:52px 18px 0; }
+      .av-ft-top { grid-template-columns:minmax(0, 1fr); gap:28px; padding-bottom:28px; }
+      .av-ft-sub { min-width:0; max-width:100%; }
+      .av-ft-sub p { max-width:100%; }
+      .av-ft-form { width:100%; max-width:100%; box-sizing:border-box; padding:4px 4px 4px 12px; }
+      .av-ft-mail-ico { margin-right:8px; }
+      .av-ft-input { width:0; flex:1 1 0%; min-width:0; font-size:12.5px; }
+      .av-ft-btn { padding:0 14px; font-size:12px; white-space:nowrap; }
       .av-ft-emblem { width:210px; height:210px; }
       .av-ft-hex-outer { width:200px; height:200px; }
       .av-ft-hex-mid { width:146px; height:146px; }
